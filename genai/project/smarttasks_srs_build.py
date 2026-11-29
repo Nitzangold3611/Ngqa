@@ -139,7 +139,7 @@ pre{{direction:ltr;text-align:left;background:#f8fafc;border:1px solid #e2e8f0;b
 <h3>1.2 דרישות פונקציונליות</h3>{''.join(fr(f) for f in FR)}
 <h3>1.3 דרישות לא פונקציונליות</h3>{''.join(f'<div class="box nfr"><span class="bd">{a} {b}</span><p>{E(x)}</p></div>' for a,b,c,d,e,x in NFR)}
 <table><tr><th>מזהה</th><th>קטגוריה</th><th>דרישה</th><th>ערך יעד</th></tr>{''.join(f'<tr><td dir="ltr" style="text-align:right">{a}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>' for a,b,c,d,e,x in NFR)}</table></div>
-<div class="pb"><h2 class="sec">2. User Stories</h2><div class="note">גרסה 1.1 כוללת 12 סיפורי משתמש. בפרויקט הגמר כל צוות בוחר 5 מהם.</div>{''.join(us(u) for u in US)}
+<div class="pb"><h2 class="sec">2. User Stories</h2><div class="note">גרסה 1.1 כוללת 12 סיפורי משתמש. בפרויקט הגמר כל סטודנט בוחר 5 מהם.</div>{''.join(us(u) for u in US)}
 <h3>מיפוי User Stories לדרישות פונקציונליות</h3><table><tr><th>User Story</th><th>כותרת</th><th>דרישות מקושרות</th><th>תפקיד</th></tr>{''.join(f'<tr><td dir="ltr" style="text-align:right">{u[0]}</td><td>{E(u[1])}</td><td dir="ltr" style="text-align:right">{u[6]}</td><td dir="ltr" style="text-align:right">{u[2]}</td></tr>' for u in US)}</table></div>
 <div class="pb wf"><h2 class="sec">3. Wireframes / Mockups</h2><p>להלן מבני מסכים ראשוניים (Low-Fidelity Wireframes) לממשק משתמש מערכת SmartTasks.</p>
 {''.join(f'<h3 dir="ltr" style="text-align:right">{a}</h3><p class="d">{E(b)}</p><pre>{E(c)}</pre>' for a,b,c in WF)}

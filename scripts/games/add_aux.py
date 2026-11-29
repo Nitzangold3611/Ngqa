@@ -43,7 +43,7 @@ def cards(cid):
              [('קריאה', 'book/', ''), ('הורדת PDF', 'pdf/NGQA-CT-GenAI-book.pdf', ' download="NGQA-CT-GenAI-book.pdf"'), ('הדפסה', 'book/?print=1', ' target="_blank" rel="noopener"')])
     pj = ROOT / 'site/courses' / cid / 'project'
     if (pj / 'smarttasks/index.html').exists():
-        card('proj', 'פרויקט גמר', 'הנחיות הפרויקט, מסמך האפיון של SmartTasks (12 סיפורי משתמש — כל צוות בוחר 5) וסביבת בדיקות של המערכת להרצת הבדיקות ומציאת באגים.',
+        card('proj', 'פרויקט גמר', 'הנחיות הפרויקט, מסמך האפיון של SmartTasks (12 סיפורי משתמש — כל סטודנט בוחר 5) וסביבת בדיקות של המערכת להרצת הבדיקות ומציאת באגים.',
              [('הנחיות הפרויקט', '#ch7', ''), ('מסמך האפיון', 'project/NGQA-CT-GenAI-SmartTasks-SRS.pdf', ' target="_blank" rel="noopener"'),
               ('סביבת הבדיקות SmartTasks', 'project/smarttasks/', ' target="_blank" rel="noopener"')])
     qz = quiz_info(cid)
