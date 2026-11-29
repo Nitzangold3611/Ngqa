@@ -6,6 +6,7 @@ import re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 ICON = {
+    'proj': '<path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/><path d="M8 14h8M8 17.5h5"/>',
  'book': '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7M8 11h7"/>',
  'quiz': '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/>',
  'escape': '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/>',
@@ -40,6 +41,11 @@ def cards(cid):
     if cid == 'genai':
         card('book', 'ספר מסכם לקורס', 'כל החומר לפי פרקים ותתי-פרקים, עם מושגים והסברים בסוף כל פרק וסיכום במילים פשוטות.',
              [('קריאה', 'book/', ''), ('הורדת PDF', 'pdf/NGQA-CT-GenAI-book.pdf', ' download="NGQA-CT-GenAI-book.pdf"'), ('הדפסה', 'book/?print=1', ' target="_blank" rel="noopener"')])
+    pj = ROOT / 'site/courses' / cid / 'project'
+    if (pj / 'NGQA-CT-GenAI-ECommerce-SRS.pdf').exists():
+        card('proj', 'פרויקט גמר', 'הנחיות הפרויקט ושני מסמכי אפיון לבחירה: אתר מסחר מקוון (60 סיפורי משתמש) ומערכת SmartTasks לניהול משימות עם AI.',
+             [('הנחיות הפרויקט', '#ch7', ''), ('אפיון E-Commerce', 'project/NGQA-CT-GenAI-ECommerce-SRS.pdf', ' target="_blank" rel="noopener"'),
+              ('אפיון SmartTasks', 'project/NGQA-CT-GenAI-SmartTasks-SRS.pdf', ' target="_blank" rel="noopener"')])
     qz = quiz_info(cid)
     if qz:
         card('quiz', 'שאלות חזרה בין פרק לפרק', f'{qz[1]} שאלות אמריקאיות לכל פרק, עם הסבר לכל תשובה, ציון ותרגול חוזר של הטעויות. אפשר גם להדפיס.',
@@ -174,7 +180,7 @@ def info_html(cid):
     if (base / 'pdf').is_dir(): mats.append('PDF של כל פרק להורדה ולהדפסה')
     if nex: mats.append(f'{nex} תרגילים מעשיים עם פתרונות')
     if exams: mats.append(f'{"מבחן לדוגמא" if len(exams) == 1 else str(len(exams)) + " מבחנים לדוגמא"} במבנה הבחינה הרשמית')
-    if projs: mats.append('פרויקט גמר עם הנחיות')
+    if projs: mats.append('פרויקט גמר עם הנחיות' + (' ושני מסמכי אפיון לבחירה' if (base / 'project').is_dir() else ''))
     if cid == 'genai':
         mats += ['ספר מסכם לקורס — לקריאה, PDF והדפסה']
     qz = quiz_info(cid)
