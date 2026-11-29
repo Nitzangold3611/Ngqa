@@ -43,8 +43,8 @@ def cards(cid):
              [('קריאה', 'book/', ''), ('הורדת PDF', 'pdf/NGQA-CT-GenAI-book.pdf', ' download="NGQA-CT-GenAI-book.pdf"'), ('הדפסה', 'book/?print=1', ' target="_blank" rel="noopener"')])
     pj = ROOT / 'site/courses' / cid / 'project'
     if (pj / 'NGQA-CT-GenAI-ECommerce-SRS.pdf').exists():
-        card('proj', 'פרויקט גמר', 'הנחיות הפרויקט ושני מסמכי אפיון לבחירה: אתר מסחר מקוון (60 סיפורי משתמש) ומערכת SmartTasks לניהול משימות עם AI.',
-             [('הנחיות הפרויקט', '#ch7', ''), ('אפיון E-Commerce', 'project/NGQA-CT-GenAI-ECommerce-SRS.pdf', ' target="_blank" rel="noopener"'),
+        card('proj', 'פרויקט גמר', 'הנחיות הפרויקט, שני מסמכי אפיון לבחירה — אתר מסחר מקוון (60 סיפורי משתמש) ומערכת SmartTasks — וסביבת בדיקות של SmartTasks להרצת הבדיקות ומציאת באגים.',
+             [('הנחיות הפרויקט', '#ch7', ''), ('סביבת הבדיקות SmartTasks', 'project/smarttasks/', ' target="_blank" rel="noopener"'), ('אפיון E-Commerce', 'project/NGQA-CT-GenAI-ECommerce-SRS.pdf', ' target="_blank" rel="noopener"'),
               ('אפיון SmartTasks', 'project/NGQA-CT-GenAI-SmartTasks-SRS.pdf', ' target="_blank" rel="noopener"')])
     qz = quiz_info(cid)
     if qz:
@@ -180,7 +180,7 @@ def info_html(cid):
     if (base / 'pdf').is_dir(): mats.append('PDF של כל פרק להורדה ולהדפסה')
     if nex: mats.append(f'{nex} תרגילים מעשיים עם פתרונות')
     if exams: mats.append(f'{"מבחן לדוגמא" if len(exams) == 1 else str(len(exams)) + " מבחנים לדוגמא"} במבנה הבחינה הרשמית')
-    if projs: mats.append('פרויקט גמר עם הנחיות' + (' ושני מסמכי אפיון לבחירה' if (base / 'project').is_dir() else ''))
+    if projs: mats.append('פרויקט גמר עם הנחיות' + (', שני מסמכי אפיון לבחירה וסביבת בדיקות להרצה ולמציאת באגים' if (base / 'project').is_dir() else ''))
     if cid == 'genai':
         mats += ['ספר מסכם לקורס — לקריאה, PDF והדפסה']
     qz = quiz_info(cid)
