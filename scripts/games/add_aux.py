@@ -42,10 +42,10 @@ def cards(cid):
         card('book', 'ספר מסכם לקורס', 'כל החומר לפי פרקים ותתי-פרקים, עם מושגים והסברים בסוף כל פרק וסיכום במילים פשוטות.',
              [('קריאה', 'book/', ''), ('הורדת PDF', 'pdf/NGQA-CT-GenAI-book.pdf', ' download="NGQA-CT-GenAI-book.pdf"'), ('הדפסה', 'book/?print=1', ' target="_blank" rel="noopener"')])
     pj = ROOT / 'site/courses' / cid / 'project'
-    if (pj / 'NGQA-CT-GenAI-ECommerce-SRS.pdf').exists():
-        card('proj', 'פרויקט גמר', 'הנחיות הפרויקט, שני מסמכי אפיון לבחירה — אתר מסחר מקוון (60 סיפורי משתמש) ומערכת SmartTasks — וסביבת בדיקות של SmartTasks להרצת הבדיקות ומציאת באגים.',
-             [('הנחיות הפרויקט', '#ch7', ''), ('סביבת הבדיקות SmartTasks', 'project/smarttasks/', ' target="_blank" rel="noopener"'), ('אפיון E-Commerce', 'project/NGQA-CT-GenAI-ECommerce-SRS.pdf', ' target="_blank" rel="noopener"'),
-              ('אפיון SmartTasks', 'project/NGQA-CT-GenAI-SmartTasks-SRS.pdf', ' target="_blank" rel="noopener"')])
+    if (pj / 'smarttasks/index.html').exists():
+        card('proj', 'פרויקט גמר', 'הנחיות הפרויקט, מסמך האפיון של SmartTasks (12 סיפורי משתמש — כל צוות בוחר 5) וסביבת בדיקות של המערכת להרצת הבדיקות ומציאת באגים.',
+             [('הנחיות הפרויקט', '#ch7', ''), ('מסמך האפיון', 'project/NGQA-CT-GenAI-SmartTasks-SRS.pdf', ' target="_blank" rel="noopener"'),
+              ('סביבת הבדיקות SmartTasks', 'project/smarttasks/', ' target="_blank" rel="noopener"')])
     qz = quiz_info(cid)
     if qz:
         card('quiz', 'שאלות חזרה בין פרק לפרק', f'{qz[1]} שאלות אמריקאיות לכל פרק, עם הסבר לכל תשובה, ציון ותרגול חוזר של הטעויות. אפשר גם להדפיס.',
@@ -180,7 +180,7 @@ def info_html(cid):
     if (base / 'pdf').is_dir(): mats.append('PDF של כל פרק להורדה ולהדפסה')
     if nex: mats.append(f'{nex} תרגילים מעשיים עם פתרונות')
     if exams: mats.append(f'{"מבחן לדוגמא" if len(exams) == 1 else str(len(exams)) + " מבחנים לדוגמא"} במבנה הבחינה הרשמית')
-    if projs: mats.append('פרויקט גמר עם הנחיות' + (', שני מסמכי אפיון לבחירה וסביבת בדיקות להרצה ולמציאת באגים' if (base / 'project').is_dir() else ''))
+    if projs: mats.append('פרויקט גמר עם הנחיות' + (', מסמך אפיון וסביבת בדיקות להרצה ולמציאת באגים' if (base / 'project').is_dir() else ''))
     if cid == 'genai':
         mats += ['ספר מסכם לקורס — לקריאה, PDF והדפסה']
     qz = quiz_info(cid)
