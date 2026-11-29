@@ -175,7 +175,7 @@ function shell(){
   $('main').innerHTML=`
   <section class="tiles" id="tiles" aria-label="סיכום"></section>
   <section class="card" aria-labelledby="h2">
-    <div class="toolbar"><h2 id="h2">תלמידים</h2><span class="stats" id="stats"></span><button class="btn pri" type="button" id="invB">＋ הזמנת תלמיד</button></div>
+    <div class="toolbar"><h2 id="h2">תלמידים</h2><span class="stats" id="stats"></span><button class="btn ghost" type="button" id="impB">⇪ ייבוא מקובץ CSV</button><button class="btn pri" type="button" id="invB">＋ הזמנת תלמיד</button></div>
     <div class="filters"><input class="search" id="q" type="search" placeholder="חיפוש לפי שם, מייל או טלפון" aria-label="חיפוש"><select class="flt" id="flt" aria-label="סינון לפי סטטוס"></select><select class="flt" id="cflt" aria-label="סינון לפי קורס ורמת גישה"></select></div>
     <div class="bulk" id="bulk"><b id="bulkN"></b><span>שינוי לנבחרים:</span><select id="bC" aria-label="קורס"></select><select id="bL" aria-label="רמת גישה"></select><select id="bM" aria-label="תוקף"><option value="">בלי לשנות תאריך</option><option value="3">+3 חודשים</option><option value="6">+6 חודשים</option><option value="12">+12 חודשים</option><option value="clear">ללא הגבלת זמן</option></select><button class="btn" type="button" id="bGo">החלה</button><button class="btn ghost" type="button" id="bX">ניקוי הבחירה</button></div>
     <div class="list" id="list"></div>
@@ -355,11 +355,12 @@ document.addEventListener('click',async e=>{
   const i=A.info(await A.session());
   if(!i){location.replace('/?login=1&next='+encodeURIComponent('/admin/'));return}
   try{const d=await api('GET');users=d.users;courses=d.courses||courses;recC=d.rec||recC;meEmail=d.me;shell();list();
-    window.boUsers=()=>users;window.boSetRec=r=>{recC=r;shell();list()};window.boApi=api;window.boToast=toast;document.dispatchEvent(new Event('bo:ready'))}
+    window.boUsers=()=>users;window.boSetRec=r=>{recC=r;shell();list()};window.boRec=()=>recC;window.boReload=async()=>{const d=await api('GET');users=d.users;list()};window.boApi=api;window.boToast=toast;document.dispatchEvent(new Event('bo:ready'))}
   catch(x){$('main').innerHTML=`<div class="card gate"><h2>אין גישה לדף הניהול</h2><p>${esc(x.message)}</p><p><a href="/">חזרה לאתר</a></p></div>`}
 })();
 }
 </script>
 <script src="bo.js"></script>
+<script src="import.js"></script>
 </body>
 </html>
