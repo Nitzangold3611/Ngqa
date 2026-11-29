@@ -60,7 +60,11 @@
       <label>סיסמה<input name="pass" type="password" autocomplete="current-password" dir="ltr"></label>
       <div class="row"><button class="btn" type="submit">כניסה</button><span class="sp"></span><a href="#forgot">שכחתי סיסמה</a></div></form>
       <p style="margin:16px 0 0">אין לך חשבון? <a href="#register">יצירת חשבון</a></p>
-      <div class="demo"><b>משתמשי הדגמה:</b><br>מנהלת צוות: <code>sarah@smarttasks.test</code> / <code>Manager123</code><br>חברי צוות: <code>john@smarttasks.test</code>, <code>david@smarttasks.test</code> / <code>Member123</code></div></div>`;
+      <div class="demo"><b>משתמשי הדגמה</b> — לחיצה על שורה ממלאת את הפרטים בטופס
+      <table class="dt"><thead><tr><th>משתמש</th><th>שם משתמש (דוא״ל)</th><th>סיסמה</th></tr></thead><tbody>
+      ${[['Sarah Cohen', 'מנהלת צוות', 'sarah@smarttasks.test', 'Manager123'], ['John Smith', 'חבר צוות', 'john@smarttasks.test', 'Member123'], ['David Levi', 'חבר צוות', 'david@smarttasks.test', 'Member123']]
+        .map(([n, r, e, pw]) => `<tr data-e="${e}" data-p="${pw}" tabindex="0"><td>${n}<div class="mut" style="font-size:12px">${r}</div></td><td dir="ltr">${e}</td><td dir="ltr">${pw}</td></tr>`).join('')}</tbody></table></div></div>`;
+    document.querySelectorAll('.dt tr[data-e]').forEach(tr => { tr.onclick = () => { $('#f').email.value = tr.dataset.e; $('#f').pass.value = tr.dataset.p; $('#f').pass.focus(); }; tr.onkeydown = e => { if (e.key === 'Enter') tr.click(); }; });
     $('#f').onsubmit = async e => {
       e.preventDefault(); const f = e.target, email = f.email.value.trim(), pass = f.pass.value;
       if (!email || !pass) return login(msg('err', 'יש להזין דוא״ל וסיסמה.'));
