@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script src="/auth.js"></script>
+<script>document.documentElement.style.visibility='hidden';NGQAAuth.guard('ctfl').then(ok=>{if(ok)document.documentElement.style.visibility=''}).catch(()=>{document.documentElement.style.visibility=''});</script>
+<script>try{const t=localStorage.getItem('ngqa-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ספר מסכם · CTFL 4.0 | NGQA</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#121133;--teal:#14DACD;--teal-d:#0E9F97;--orange:#F38911;
+--bg:light-dark(#f4f6fb,#0b0a24);--card:light-dark(#fff,#18173f);--ink:light-dark(#121133,#eef0ff);--mute:light-dark(#5d5c7c,#a9a8cf);--line:light-dark(#e1e3ef,#2a2960);--soft:light-dark(#eef9f8,#14304a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.bar{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;gap:10px;align-items:center;padding:10px max(3vw,14px);flex-wrap:wrap}
+.bar b{flex:1;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){.bar{gap:6px;padding:8px 10px}.bar b{font-size:15px}.bar a,.bar button{padding:5px 10px!important;font-size:13.5px!important}}
+.bar a,.bar button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:7px 14px;font:inherit;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.bar a:hover,.bar button:hover{background:rgba(255,255,255,.2)}
+.bar .pri{background:var(--orange);border-color:var(--orange)}
+.lay{display:grid;grid-template-columns:320px minmax(0,1fr);gap:36px;max-width:1560px;margin:auto;padding:28px max(3vw,14px)}
+@media(max-width:900px){.lay{grid-template-columns:1fr}.side{position:sticky!important;top:58px;z-index:10;max-height:70vh!important}}
+.side{position:sticky;top:70px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.side summary{font-weight:800;font-size:16px;cursor:pointer;margin-bottom:8px}.side details:not([open]) summary{margin:0}
+.side ol{list-style:none;margin:0 0 10px;padding:0}
+.side li a{display:block;text-decoration:none;padding:3px 6px;border-radius:6px;font-size:14px;line-height:1.4}
+.side li a:hover,.side li a.on{background:var(--soft);color:var(--teal-d)}
+.side li.l1 a{font-weight:800;font-size:15px;margin-top:6px}
+.side li.l3 a{padding-inline-start:20px;color:var(--mute)}
+article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,48px)}
+.cover{background:var(--navy);color:#fff;border-radius:18px;padding:clamp(28px,6vw,64px);margin-bottom:28px;position:relative;overflow:hidden}
+.cover img{width:150px;display:block;margin-bottom:18px}
+.cover h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 10px;color:#fff;border:0;padding:0}
+.cover .tag{color:var(--teal);font-weight:700}
+.cover p{color:#c9cbf0;margin:6px 0;max-width:60ch}
+.cover .ed{margin-top:18px;font-size:14px;color:#a9abda}
+.how{border:1px dashed var(--line);border-radius:14px;padding:14px 18px;margin-bottom:28px;font-size:15.5px}
+.how b{color:var(--orange)}
+section.ch{margin-bottom:56px}
+h1{font-size:30px;line-height:1.25;margin:0 0 4px;color:var(--ink);border-bottom:4px solid var(--teal);padding-bottom:10px}
+p.en{margin:6px 0 18px;color:var(--mute);direction:ltr;text-align:right;font-style:italic}
+h2{font-size:24px;margin:36px 0 10px;color:var(--teal-d)}
+h3{font-size:20px;margin:26px 0 8px}
+h4{font-size:17.5px;margin:20px 0 6px;color:var(--mute)}
+p,li{margin:8px 0}
+ul,ol{padding-inline-start:24px}
+strong{color:light-dark(#0c0b33,#fff)}
+code{direction:ltr;unicode-bidi:isolate;background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.9em}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.5}
+th{background:var(--navy);color:#fff;text-align:start;padding:9px 12px;font-weight:700}
+td{border-bottom:1px solid var(--line);padding:8px 12px;vertical-align:top}
+tr:nth-child(even) td{background:light-dark(#f8f9fd,#1d1c48)}
+.exam{background:light-dark(#fff4e6,#3a2a12);border-inline-start:5px solid var(--orange);border-radius:10px;padding:10px 16px;margin:14px 0;font-weight:500}
+.exam::before{content:"דגש לבחינה · ";font-weight:800;color:var(--orange)}
+.plain{background:var(--soft);border-inline-start:5px solid var(--teal);border-radius:12px;padding:6px 20px;font-size:17.5px}
+h2[id]+.plain{margin-top:6px}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:22px}
+footer .ver{display:block;margin-top:4px}
+@media print{
+  @page{size:A4;margin:16mm 15mm 18mm}
+  :root{color-scheme:light}
+  body{background:#fff;color:#121133;font-size:11.5pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar,.side,.how,footer{display:none!important}
+  .lay{display:block;padding:0;max-width:none}
+  article{border:0;padding:0;border-radius:0;background:#fff}
+  .cover{border-radius:0;margin:0 0 0;min-height:250mm;display:flex;flex-direction:column;justify-content:center;break-after:page}
+  .ptoc{display:block!important;break-after:page}
+  section.ch{break-before:page;margin:0}
+  h1,h2,h3,h4{break-after:avoid}
+  table,.exam,.plain,tr{break-inside:avoid}
+  .tw{overflow:visible}
+  a{text-decoration:none}
+}
+.ptoc{display:none}
+.ptoc h2{margin-top:0}
+.ptoc ol{list-style:none;padding:0;margin:0 0 8px}
+.ptoc li{margin:2px 0;font-size:11pt}
+.ptoc li.l1{font-weight:800;margin-top:10px;font-size:12.5pt}
+.ptoc li.l3{padding-inline-start:18px;color:#5d5c7c}
+.ptoc a{text-decoration:none}
+</style>
+</head>
+<body>
+<div class="bar"><b>ספר מסכם · CTFL 4.0</b>
+  <a href="../">חזרה לקורס</a>
+  <button type="button" id="prt">הדפסה</button>
+  <a class="pri" href="../pdf/NGQA-CTFL-book.pdf" download="NGQA-CTFL-book.pdf">הורדת PDF</a>
+</div>
+<div class="lay">
+<nav class="side" aria-label="תוכן העניינים"><details open><summary>תוכן העניינים</summary><ol><li class="l1"><a href="#c1-1">פרק 1 — מבוא לבדיקות תוכנה</a></li><li class="l2"><a href="#c1-2">1.1 מהן בדיקות תוכנה?</a></li><li class="l3"><a href="#c1-4">1.1.1 מטרות הבדיקות</a></li><li class="l3"><a href="#c1-5">1.1.2 בדיקות וניפוי באגים (Debugging)</a></li><li class="l2"><a href="#c1-6">1.2 מדוע בדיקות נחוצות?</a></li><li class="l3"><a href="#c1-7">1.2.1 התרומה של הבדיקות להצלחה</a></li><li class="l3"><a href="#c1-8">1.2.2 בדיקות והבטחת איכות</a></li><li class="l3"><a href="#c1-9">1.2.3 טעות, פגם, כשל ושורש הבעיה</a></li><li class="l3"><a href="#c1-10">1.2.4 גורמים נפוצים לתקלות</a></li><li class="l2"><a href="#c1-11">1.3 שבעת עקרונות הבדיקה</a></li><li class="l2"><a href="#c1-12">1.4 תהליך הבדיקות</a></li><li class="l3"><a href="#c1-13">1.4.1 פעילויות תהליך הבדיקות</a></li><li class="l3"><a href="#c1-14">1.4.2 התהליך בהקשר</a></li><li class="l3"><a href="#c1-15">1.4.3 תוצרי הבדיקות (Testware)</a></li><li class="l3"><a href="#c1-16">1.4.4 עקיבות (Traceability)</a></li><li class="l3"><a href="#c1-17">1.4.5 תפקידים בבדיקות</a></li><li class="l2"><a href="#c1-18">1.5 מיומנויות חיוניות ושיטות עבודה טובות</a></li><li class="l3"><a href="#c1-19">1.5.1 מיומנויות כלליות של בודק</a></li><li class="l3"><a href="#c1-21">1.5.2 גישת הצוות השלם (Whole Team Approach)</a></li><li class="l3"><a href="#c1-22">1.5.3 עצמאות הבדיקות</a></li><li class="l2"><a href="#c1-23">דגשים לבחינה</a></li><li class="l2"><a href="#c1-24">מושגים והסברים</a></li><li class="l2"><a href="#c1-25">בקצרה — במילים פשוטות</a></li></ol><ol><li class="l1"><a href="#c2-1">פרק 2 — בדיקות לאורך מחזור חיי התוכנה</a></li><li class="l2"><a href="#c2-2">2.1 בדיקות בהקשר של מחזור חיי הפיתוח</a></li><li class="l3"><a href="#c2-3">2.1.1 ההשפעה של מודל הפיתוח על הבדיקות</a></li><li class="l3"><a href="#c2-6">2.1.2 פרקטיקות טובות בכל מודל</a></li><li class="l2"><a href="#c2-7">2.2 פיתוח אג׳ילי</a></li><li class="l2"><a href="#c2-13">2.3 בדיקות כמנוע לפיתוח, DevOps ו-Shift-Left</a></li><li class="l3"><a href="#c2-14">2.3.1 גישות של בדיקות תחילה (Test-First)</a></li><li class="l3"><a href="#c2-15">2.3.2 DevOps ובדיקות</a></li><li class="l3"><a href="#c2-16">2.3.3 הזזה שמאלה (Shift-Left)</a></li><li class="l3"><a href="#c2-17">2.3.4 רטרוספקטיבות ושיפור תהליכים</a></li><li class="l2"><a href="#c2-18">2.4 רמות בדיקה (Test Levels)</a></li><li class="l2"><a href="#c2-21">2.5 סוגי בדיקה (Test Types)</a></li><li class="l3"><a href="#c2-22">2.5.1 בדיקות פונקציונליות ולא פונקציונליות</a></li><li class="l3"><a href="#c2-23">2.5.2 קופסה שחורה וקופסה לבנה</a></li><li class="l3"><a href="#c2-24">2.5.3 בדיקות אישור ורגרסיה</a></li><li class="l2"><a href="#c2-25">2.6 בדיקות תחזוקה (Maintenance Testing)</a></li><li class="l2"><a href="#c2-26">דגשים לבחינה</a></li><li class="l2"><a href="#c2-27">מושגים והסברים</a></li><li class="l2"><a href="#c2-28">בקצרה — במילים פשוטות</a></li></ol><ol><li class="l1"><a href="#c3-1">פרק 3 — בדיקות סטטיות</a></li><li class="l2"><a href="#c3-2">3.1 יסודות הבדיקות הסטטיות</a></li><li class="l3"><a href="#c3-3">3.1.1 מה אפשר לבדוק סטטית?</a></li><li class="l3"><a href="#c3-4">3.1.2 הערך של בדיקות סטטיות</a></li><li class="l3"><a href="#c3-5">3.1.3 משוב מוקדם ותכוף</a></li><li class="l3"><a href="#c3-6">3.1.4 ההבדלים בין בדיקות סטטיות לדינמיות</a></li><li class="l2"><a href="#c3-7">3.2 תהליך הסקירה</a></li><li class="l3"><a href="#c3-8">3.2.1 פעילויות תהליך הסקירה</a></li><li class="l3"><a href="#c3-9">3.2.2 תפקידים בסקירה</a></li><li class="l3"><a href="#c3-10">3.2.3 סוגי סקירות</a></li><li class="l2"><a href="#c3-11">3.3 גורמים להצלחת הסקירות</a></li><li class="l2"><a href="#c3-12">דגשים לבחינה</a></li><li class="l2"><a href="#c3-13">מושגים והסברים</a></li><li class="l2"><a href="#c3-14">בקצרה — במילים פשוטות</a></li></ol><ol><li class="l1"><a href="#c4-1">פרק 4 — טכניקות בדיקה</a></li><li class="l2"><a href="#c4-2">4.1 קטגוריות של טכניקות בדיקה</a></li><li class="l2"><a href="#c4-3">4.2 טכניקות קופסה שחורה</a></li><li class="l3"><a href="#c4-4">4.2.1 חלוקה לקבוצות שקילות (Equivalence Partitioning — EP)</a></li><li class="l3"><a href="#c4-5">4.2.2 ניתוח ערכי קצה (Boundary Value Analysis — BVA)</a></li><li class="l3"><a href="#c4-6">4.2.3 טבלאות החלטה (Decision Tables)</a></li><li class="l3"><a href="#c4-7">4.2.4 מעבר בין מצבים (State Transition Testing)</a></li><li class="l2"><a href="#c4-8">4.3 טכניקות קופסה לבנה</a></li><li class="l3"><a href="#c4-9">4.3.1 כיסוי הצהרות (Statement Coverage)</a></li><li class="l3"><a href="#c4-10">4.3.2 כיסוי ענפים (Branch Coverage)</a></li><li class="l3"><a href="#c4-11">4.3.3 הערך של בדיקות קופסה לבנה</a></li><li class="l2"><a href="#c4-12">4.4 טכניקות מבוססות ניסיון</a></li><li class="l3"><a href="#c4-13">4.4.1 ניחוש שגיאות (Error Guessing)</a></li><li class="l3"><a href="#c4-14">4.4.2 בדיקות חוקרות (Exploratory Testing)</a></li><li class="l3"><a href="#c4-15">4.4.3 בדיקות מבוססות רשימת תיוג (Checklist-based)</a></li><li class="l2"><a href="#c4-16">4.5 גישות בדיקה מבוססות שיתוף פעולה</a></li><li class="l3"><a href="#c4-17">4.5.1 כתיבה משותפת של סיפורי משתמש</a></li><li class="l3"><a href="#c4-18">4.5.2 קריטריוני קבלה</a></li><li class="l3"><a href="#c4-19">4.5.3 פיתוח מונחה בדיקות קבלה (ATDD)</a></li><li class="l2"><a href="#c4-20">דגשים לבחינה</a></li><li class="l2"><a href="#c4-21">מושגים והסברים</a></li><li class="l2"><a href="#c4-22">בקצרה — במילים פשוטות</a></li></ol><ol><li class="l1"><a href="#c5-1">פרק 5 — ניהול בדיקות</a></li><li class="l2"><a href="#c5-2">5.1 תכנון בדיקות</a></li><li class="l3"><a href="#c5-3">5.1.1 מטרה ותוכן של תוכנית הבדיקות</a></li><li class="l3"><a href="#c5-4">5.1.2 תרומת הבודק לתכנון איטרציה ושחרור</a></li><li class="l3"><a href="#c5-5">5.1.3 קריטריוני כניסה ויציאה</a></li><li class="l3"><a href="#c5-6">5.1.4 טכניקות הערכת מאמץ</a></li><li class="l3"><a href="#c5-7">5.1.5 תעדוף מקרי בדיקה</a></li><li class="l3"><a href="#c5-8">5.1.6 פירמידת הבדיקות</a></li><li class="l3"><a href="#c5-9">5.1.7 רבעי הבדיקות (Testing Quadrants)</a></li><li class="l2"><a href="#c5-10">5.2 ניהול סיכונים</a></li><li class="l3"><a href="#c5-11">5.2.1 הגדרת סיכון ומאפייניו</a></li><li class="l3"><a href="#c5-12">5.2.2 סיכוני פרויקט וסיכוני מוצר</a></li><li class="l3"><a href="#c5-13">5.2.3 ניתוח סיכוני מוצר</a></li><li class="l3"><a href="#c5-14">5.2.4 בקרת סיכוני מוצר</a></li><li class="l2"><a href="#c5-15">5.3 ניטור, בקרה והשלמת הבדיקות</a></li><li class="l3"><a href="#c5-16">5.3.1 מדדים בבדיקות</a></li><li class="l3"><a href="#c5-17">5.3.2 דוחות בדיקה</a></li><li class="l3"><a href="#c5-18">5.3.3 העברת מידע על סטטוס הבדיקות</a></li><li class="l2"><a href="#c5-19">5.4 ניהול תצורה (Configuration Management)</a></li><li class="l2"><a href="#c5-20">5.5 ניהול פגמים</a></li><li class="l2"><a href="#c5-21">דגשים לבחינה</a></li><li class="l2"><a href="#c5-22">מושגים והסברים</a></li><li class="l2"><a href="#c5-23">בקצרה — במילים פשוטות</a></li></ol><ol><li class="l1"><a href="#c6-1">פרק 6 — כלי בדיקה</a></li><li class="l2"><a href="#c6-2">6.1 כלים תומכי בדיקות</a></li><li class="l2"><a href="#c6-4">6.2 תועלות וסיכונים של אוטומציה</a></li><li class="l2"><a href="#c6-6">דגשים לבחינה</a></li><li class="l2"><a href="#c6-7">מושגים והסברים</a></li><li class="l2"><a href="#c6-8">בקצרה — במילים פשוטות</a></li></ol></details></nav>
+<article>
+<div class="cover"><img src="../logo.png" alt="NGQA">
+<span class="tag">CTFL 4.0 · ISTQB Certified Tester Foundation Level</span>
+<h1>ספר מסכם — בודק תוכנה מוסמך, רמת יסוד</h1>
+<p>סיכום מלא של כל ששת פרקי הקורס לפי פרקים ותתי-פרקים, עם דגשים לבחינה, מושגים והסברים בסוף כל פרק, וסיכום במילים פשוטות.</p>
+<p class="ed">מהדורה 1.0 · 01.12.2026 · NGQA ייעוץ והדרכה בבדיקות תוכנה</p></div>
+<div class="how">איך להשתמש בספר: כל פרק בנוי כמו המצגות — תתי-פרקים, טבלאות ודוגמאות. <b>דגש לבחינה</b> מסמן נקודות שחוזרות בשאלות, ובסוף כל פרק יש <b>דגשים לבחינה</b>, טבלת <b>מושגים והסברים</b> ו<b>סיכום במילים פשוטות</b>.</div>
+<div class="ptoc"><h2>תוכן העניינים</h2><ol><li class="l1"><a href="#c1-1">פרק 1 — מבוא לבדיקות תוכנה</a></li><li class="l2"><a href="#c1-2">1.1 מהן בדיקות תוכנה?</a></li><li class="l3"><a href="#c1-4">1.1.1 מטרות הבדיקות</a></li><li class="l3"><a href="#c1-5">1.1.2 בדיקות וניפוי באגים (Debugging)</a></li><li class="l2"><a href="#c1-6">1.2 מדוע בדיקות נחוצות?</a></li><li class="l3"><a href="#c1-7">1.2.1 התרומה של הבדיקות להצלחה</a></li><li class="l3"><a href="#c1-8">1.2.2 בדיקות והבטחת איכות</a></li><li class="l3"><a href="#c1-9">1.2.3 טעות, פגם, כשל ושורש הבעיה</a></li><li class="l3"><a href="#c1-10">1.2.4 גורמים נפוצים לתקלות</a></li><li class="l2"><a href="#c1-11">1.3 שבעת עקרונות הבדיקה</a></li><li class="l2"><a href="#c1-12">1.4 תהליך הבדיקות</a></li><li class="l3"><a href="#c1-13">1.4.1 פעילויות תהליך הבדיקות</a></li><li class="l3"><a href="#c1-14">1.4.2 התהליך בהקשר</a></li><li class="l3"><a href="#c1-15">1.4.3 תוצרי הבדיקות (Testware)</a></li><li class="l3"><a href="#c1-16">1.4.4 עקיבות (Traceability)</a></li><li class="l3"><a href="#c1-17">1.4.5 תפקידים בבדיקות</a></li><li class="l2"><a href="#c1-18">1.5 מיומנויות חיוניות ושיטות עבודה טובות</a></li><li class="l3"><a href="#c1-19">1.5.1 מיומנויות כלליות של בודק</a></li><li class="l3"><a href="#c1-21">1.5.2 גישת הצוות השלם (Whole Team Approach)</a></li><li class="l3"><a href="#c1-22">1.5.3 עצמאות הבדיקות</a></li><li class="l2"><a href="#c1-23">דגשים לבחינה</a></li><li class="l2"><a href="#c1-24">מושגים והסברים</a></li><li class="l2"><a href="#c1-25">בקצרה — במילים פשוטות</a></li></ol><ol><li class="l1"><a href="#c2-1">פרק 2 — בדיקות לאורך מחזור חיי התוכנה</a></li><li class="l2"><a href="#c2-2">2.1 בדיקות בהקשר של מחזור חיי הפיתוח</a></li><li class="l3"><a href="#c2-3">2.1.1 ההשפעה של מודל הפיתוח על הבדיקות</a></li><li class="l3"><a href="#c2-6">2.1.2 פרקטיקות טובות בכל מודל</a></li><li class="l2"><a href="#c2-7">2.2 פיתוח אג׳ילי</a></li><li class="l2"><a href="#c2-13">2.3 בדיקות כמנוע לפיתוח, DevOps ו-Shift-Left</a></li><li class="l3"><a href="#c2-14">2.3.1 גישות של בדיקות תחילה (Test-First)</a></li><li class="l3"><a href="#c2-15">2.3.2 DevOps ובדיקות</a></li><li class="l3"><a href="#c2-16">2.3.3 הזזה שמאלה (Shift-Left)</a></li><li class="l3"><a href="#c2-17">2.3.4 רטרוספקטיבות ושיפור תהליכים</a></li><li class="l2"><a href="#c2-18">2.4 רמות בדיקה (Test Levels)</a></li><li class="l2"><a href="#c2-21">2.5 סוגי בדיקה (Test Types)</a></li><li class="l3"><a href="#c2-22">2.5.1 בדיקות פונקציונליות ולא פונקציונליות</a></li><li class="l3"><a href="#c2-23">2.5.2 קופסה שחורה וקופסה לבנה</a></li><li class="l3"><a href="#c2-24">2.5.3 בדיקות אישור ורגרסיה</a></li><li class="l2"><a href="#c2-25">2.6 בדיקות תחזוקה (Maintenance Testing)</a></li><li class="l2"><a href="#c2-26">דגשים לבחינה</a></li><li class="l2"><a href="#c2-27">מושגים והסברים</a></li><li class="l2"><a href="#c2-28">בקצרה — במילים פשוטות</a></li></ol><ol><li class="l1"><a href="#c3-1">פרק 3 — בדיקות סטטיות</a></li><li class="l2"><a href="#c3-2">3.1 יסודות הבדיקות הסטטיות</a></li><li class="l3"><a href="#c3-3">3.1.1 מה אפשר לבדוק סטטית?</a></li><li class="l3"><a href="#c3-4">3.1.2 הערך של בדיקות סטטיות</a></li><li class="l3"><a href="#c3-5">3.1.3 משוב מוקדם ותכוף</a></li><li class="l3"><a href="#c3-6">3.1.4 ההבדלים בין בדיקות סטטיות לדינמיות</a></li><li class="l2"><a href="#c3-7">3.2 תהליך הסקירה</a></li><li class="l3"><a href="#c3-8">3.2.1 פעילויות תהליך הסקירה</a></li><li class="l3"><a href="#c3-9">3.2.2 תפקידים בסקירה</a></li><li class="l3"><a href="#c3-10">3.2.3 סוגי סקירות</a></li><li class="l2"><a href="#c3-11">3.3 גורמים להצלחת הסקירות</a></li><li class="l2"><a href="#c3-12">דגשים לבחינה</a></li><li class="l2"><a href="#c3-13">מושגים והסברים</a></li><li class="l2"><a href="#c3-14">בקצרה — במילים פשוטות</a></li></ol><ol><li class="l1"><a href="#c4-1">פרק 4 — טכניקות בדיקה</a></li><li class="l2"><a href="#c4-2">4.1 קטגוריות של טכניקות בדיקה</a></li><li class="l2"><a href="#c4-3">4.2 טכניקות קופסה שחורה</a></li><li class="l3"><a href="#c4-4">4.2.1 חלוקה לקבוצות שקילות (Equivalence Partitioning — EP)</a></li><li class="l3"><a href="#c4-5">4.2.2 ניתוח ערכי קצה (Boundary Value Analysis — BVA)</a></li><li class="l3"><a href="#c4-6">4.2.3 טבלאות החלטה (Decision Tables)</a></li><li class="l3"><a href="#c4-7">4.2.4 מעבר בין מצבים (State Transition Testing)</a></li><li class="l2"><a href="#c4-8">4.3 טכניקות קופסה לבנה</a></li><li class="l3"><a href="#c4-9">4.3.1 כיסוי הצהרות (Statement Coverage)</a></li><li class="l3"><a href="#c4-10">4.3.2 כיסוי ענפים (Branch Coverage)</a></li><li class="l3"><a href="#c4-11">4.3.3 הערך של בדיקות קופסה לבנה</a></li><li class="l2"><a href="#c4-12">4.4 טכניקות מבוססות ניסיון</a></li><li class="l3"><a href="#c4-13">4.4.1 ניחוש שגיאות (Error Guessing)</a></li><li class="l3"><a href="#c4-14">4.4.2 בדיקות חוקרות (Exploratory Testing)</a></li><li class="l3"><a href="#c4-15">4.4.3 בדיקות מבוססות רשימת תיוג (Checklist-based)</a></li><li class="l2"><a href="#c4-16">4.5 גישות בדיקה מבוססות שיתוף פעולה</a></li><li class="l3"><a href="#c4-17">4.5.1 כתיבה משותפת של סיפורי משתמש</a></li><li class="l3"><a href="#c4-18">4.5.2 קריטריוני קבלה</a></li><li class="l3"><a href="#c4-19">4.5.3 פיתוח מונחה בדיקות קבלה (ATDD)</a></li><li class="l2"><a href="#c4-20">דגשים לבחינה</a></li><li class="l2"><a href="#c4-21">מושגים והסברים</a></li><li class="l2"><a href="#c4-22">בקצרה — במילים פשוטות</a></li></ol><ol><li class="l1"><a href="#c5-1">פרק 5 — ניהול בדיקות</a></li><li class="l2"><a href="#c5-2">5.1 תכנון בדיקות</a></li><li class="l3"><a href="#c5-3">5.1.1 מטרה ותוכן של תוכנית הבדיקות</a></li><li class="l3"><a href="#c5-4">5.1.2 תרומת הבודק לתכנון איטרציה ושחרור</a></li><li class="l3"><a href="#c5-5">5.1.3 קריטריוני כניסה ויציאה</a></li><li class="l3"><a href="#c5-6">5.1.4 טכניקות הערכת מאמץ</a></li><li class="l3"><a href="#c5-7">5.1.5 תעדוף מקרי בדיקה</a></li><li class="l3"><a href="#c5-8">5.1.6 פירמידת הבדיקות</a></li><li class="l3"><a href="#c5-9">5.1.7 רבעי הבדיקות (Testing Quadrants)</a></li><li class="l2"><a href="#c5-10">5.2 ניהול סיכונים</a></li><li class="l3"><a href="#c5-11">5.2.1 הגדרת סיכון ומאפייניו</a></li><li class="l3"><a href="#c5-12">5.2.2 סיכוני פרויקט וסיכוני מוצר</a></li><li class="l3"><a href="#c5-13">5.2.3 ניתוח סיכוני מוצר</a></li><li class="l3"><a href="#c5-14">5.2.4 בקרת סיכוני מוצר</a></li><li class="l2"><a href="#c5-15">5.3 ניטור, בקרה והשלמת הבדיקות</a></li><li class="l3"><a href="#c5-16">5.3.1 מדדים בבדיקות</a></li><li class="l3"><a href="#c5-17">5.3.2 דוחות בדיקה</a></li><li class="l3"><a href="#c5-18">5.3.3 העברת מידע על סטטוס הבדיקות</a></li><li class="l2"><a href="#c5-19">5.4 ניהול תצורה (Configuration Management)</a></li><li class="l2"><a href="#c5-20">5.5 ניהול פגמים</a></li><li class="l2"><a href="#c5-21">דגשים לבחינה</a></li><li class="l2"><a href="#c5-22">מושגים והסברים</a></li><li class="l2"><a href="#c5-23">בקצרה — במילים פשוטות</a></li></ol><ol><li class="l1"><a href="#c6-1">פרק 6 — כלי בדיקה</a></li><li class="l2"><a href="#c6-2">6.1 כלים תומכי בדיקות</a></li><li class="l2"><a href="#c6-4">6.2 תועלות וסיכונים של אוטומציה</a></li><li class="l2"><a href="#c6-6">דגשים לבחינה</a></li><li class="l2"><a href="#c6-7">מושגים והסברים</a></li><li class="l2"><a href="#c6-8">בקצרה — במילים פשוטות</a></li></ol></div>
+<section class="ch" id="ch1"><h1 id="c1-1">פרק 1 — מבוא לבדיקות תוכנה</h1>
+<p class="en">Fundamentals of Testing</p>
+
+<p>מערכות תוכנה נמצאות כמעט בכל תחום בחיינו — בנקים, רכבים, תקשורת, מכשור רפואי ומערכות ביטחוניות. כשמערכת לא פועלת כמצופה, התוצאה יכולה להיות הפסד כספי, בזבוז זמן, פגיעה במוניטין ובמקרים קיצוניים — פגיעה בבני אדם. הפרק הראשון מניח את היסודות: מהן בדיקות ולמה הן נחוצות, מה ההבדל בין טעות, פגם וכשל, שבעת עקרונות הבדיקה, תהליך הבדיקות ופעילויותיו, ומה נדרש מבודק טוב.</p>
+<h2 id="c1-2">1.1 מהן בדיקות תוכנה?</h2>
+<p><strong>בדיקות תוכנה</strong> הן קבוצה של פעילויות שמטרתן לגלות פגמים ולהעריך את האיכות של תוצרי תוכנה. אלה לא רק "הרצת התוכנה" — הבדיקות כוללות גם סקירה של מסמכים ודרישות, תכנון, ניתוח, דיווח וניהול.</p>
+<p>הבדיקות כוללות שני היבטים:
+- <strong>אימות (Verification)</strong> — האם המוצר עומד בדרישות שהוגדרו? ("בנינו את המוצר נכון?")
+- <strong>תיקוף (Validation)</strong> — האם המוצר עונה על הצרכים של המשתמשים בסביבה האמיתית שלהם? ("בנינו את המוצר הנכון?")</p>
+<h3 id="c1-3">בדיקות דינמיות ובדיקות סטטיות</h3>
+<ul>
+<li><strong>בדיקות דינמיות</strong> — מריצים את התוכנה ובודקים את ההתנהגות שלה.</li>
+<li><strong>בדיקות סטטיות</strong> — בוחנים תוצרים בלי להריץ אותם: סקירות של דרישות וקוד, וניתוח סטטי בעזרת כלים.</li>
+</ul>
+<h3 id="c1-4">1.1.1 מטרות הבדיקות</h3>
+<p>המטרות האופייניות של בדיקות:
+- להעריך תוצרי עבודה — דרישות, סיפורי משתמש, עיצוב וקוד;
+- לגרום לכשלים ולמצוא פגמים;
+- להשיג את הכיסוי הנדרש של מושא הבדיקה;
+- להקטין את רמת הסיכון לאיכות לא מספקת;
+- לוודא שהדרישות מולאו, ולתקף שהמערכת עובדת כפי שבעלי העניין מצפים;
+- לוודא עמידה בדרישות חוזיות, חוקיות ורגולטוריות;
+- לספק מידע לבעלי העניין כדי שיוכלו לקבל החלטות מושכלות;
+- לבנות אמון ברמת האיכות של המוצר.</p>
+<p>המטרות <strong>תלויות בהקשר</strong>: בבדיקות רכיבים המטרה העיקרית היא למצוא כמה שיותר פגמים מוקדם; בבדיקות קבלה — לבנות אמון ולוודא שהמערכת מוכנה לשימוש.</p>
+<h3 id="c1-5">1.1.2 בדיקות וניפוי באגים (Debugging)</h3>
+<p><strong>בדיקות</strong> מגלות כשלים או פגמים. <strong>ניפוי באגים</strong> הוא פעילות פיתוח: איתור הגורם לכשל, ניתוחו, תיקונו — ואחר כך בדיקה שהתיקון עובד. אחרי התיקון הבודק מבצע <strong>בדיקות אישור (Confirmation Testing)</strong> כדי לוודא שהפגם תוקן, ו<strong>בדיקות רגרסיה</strong> כדי לוודא שהתיקון לא שבר דבר אחר.</p>
+<div class="exam">בדיקות מגלות פגמים; ניפוי באגים מאתר את הגורם ומתקן אותו. אלה שתי פעילויות שונות.</div>
+
+<h2 id="c1-6">1.2 מדוע בדיקות נחוצות?</h2>
+<p>בדיקות הן דרך יעילה לגלות פגמים, והן מסייעות להשגת מטרות הפרויקט בתוך לוח הזמנים, התקציב והאיכות הנדרשת. <strong>ככל שפגם מתגלה מוקדם יותר — התיקון שלו זול יותר.</strong> פגם בדרישה שמתגלה בסקירה עולה מעט; אותו פגם שמתגלה אחרי שחרור לייצור עולה פי כמה, כולל נזק ללקוחות ולמוניטין.</p>
+<h3 id="c1-7">1.2.1 התרומה של הבדיקות להצלחה</h3>
+<ul>
+<li>גילוי פגמים בדרישות, בעיצוב ובקוד מוקדם ככל האפשר;</li>
+<li>הפחתת הסיכון לכשלים בשטח;</li>
+<li>עמידה בדרישות חוזיות, משפטיות ותקינה;</li>
+<li>ייצוג המשתמשים — הבודק מסתכל על המערכת מנקודת המבט שלהם.</li>
+</ul>
+<h3 id="c1-8">1.2.2 בדיקות והבטחת איכות</h3>
+<p><strong>ניהול האיכות (Quality Management)</strong> כולל שני חלקים:
+- <strong>הבטחת איכות (QA)</strong> — מתמקדת ב<strong>תהליכים</strong>: מוודאת שכל שלב בפיתוח מתבצע לפי הסטנדרטים, כדי <strong>למנוע</strong> תקלות. זו אחריות של כל מי שמשתתף בפרויקט.
+- <strong>בקרת איכות (QC)</strong> — מתמקדת ב<strong>מוצר</strong>: בודקת את התוצרים (קוד, תוכנה, מסמכים) כדי <strong>לזהות ולתקן</strong> תקלות לפני שהם מגיעים ללקוח. <strong>בדיקות הן צורה של בקרת איכות.</strong></p>
+<div class="exam">QA = תהליך ומניעה. QC = מוצר ותיקון. בדיקות שייכות ל-QC.</div>
+
+<h3 id="c1-9">1.2.3 טעות, פגם, כשל ושורש הבעיה</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>מושג</th>
+<th>מה זה</th>
+<th>דוגמה מהקורס</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>טעות אנוש (Error / Mistake)</td>
+<td>פעולה אנושית שגויה</td>
+<td>הדרישה "ילדים עד גיל 5 לא משלמים" לא הגדירה אם ילד בן 5 משלם</td>
+</tr>
+<tr>
+<td>פגם / תקלת תוכנה (Defect / Bug / Fault)</td>
+<td>ליקוי בקוד, בדרישה או במסמך</td>
+<td>המפתח כתב ‎If age&lt;=5‎ במקום ‎If age&lt;5‎</td>
+</tr>
+<tr>
+<td>כשל (Failure)</td>
+<td>התנהגות שגויה שנצפית בזמן הרצה</td>
+<td>המחיר שהתקבל הוא 0 ש״ח במקום 10 ש״ח</td>
+</tr>
+<tr>
+<td>שורש הבעיה (Root Cause)</td>
+<td>הסיבה הבסיסית שגרמה לטעות</td>
+<td>כותב הדרישות לא עבר הכשרה בניסוח דרישות מדויקות</td>
+</tr>
+</tbody>
+</table></div>
+<p>השרשרת: <strong>טעות אנוש ← פגם ← כשל</strong> (כשהקוד הפגום מורץ). לא כל פגם יגרום לכשל — רק אם הקוד הפגום מורץ בתנאים המתאימים. כשל יכול להיגרם גם מתנאי סביבה, כמו קרינה או שדה מגנטי.</p>
+<p><strong>ניתוח שורש הבעיה</strong> מאפשר למנוע פגמים דומים בעתיד, למשל בעזרת הכשרה או שיפור תהליך.</p>
+<h3 id="c1-10">1.2.4 גורמים נפוצים לתקלות</h3>
+<ul>
+<li>תקשורת לקויה בין חברי הצוות;</li>
+<li>לחץ זמן ומשאבים;</li>
+<li>דרישות לא מדויקות או לא ברורות;</li>
+<li>תכנון ועיצוב לקויים, ואינטגרציות מורכבות;</li>
+<li>טעויות קידוד;</li>
+<li>בדיקות לא מספקות;</li>
+<li>שינויים בטכנולוגיות, בספריות ובסביבות ההרצה.</li>
+</ul>
+<h2 id="c1-11">1.3 שבעת עקרונות הבדיקה</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>עיקרון</th>
+<th>המשמעות</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>בדיקות מראות נוכחות פגמים, לא היעדרם</td>
+<td>בדיקות מקטינות את ההסתברות לפגמים שלא התגלו, אבל לא מוכיחות שאין פגמים</td>
+</tr>
+<tr>
+<td>2</td>
+<td>בדיקות ממצות אינן אפשריות</td>
+<td>אי אפשר לבדוק את כל הצירופים (לדוגמה: כל הסיסמאות האפשריות לפי כללי סיסמה) — לכן מתעדפים לפי סיכון ומשתמשים בטכניקות</td>
+</tr>
+<tr>
+<td>3</td>
+<td>בדיקות מוקדמות חוסכות זמן וכסף</td>
+<td>פגם שמתגלה מוקדם זול לתיקון ולא גורר פגמים נגזרים (Shift-Left)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>פגמים מתקבצים יחד</td>
+<td>מספר קטן של רכיבים מכיל בדרך כלל את רוב הפגמים (בדומה לעיקרון פארטו)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>פרדוקס ההדברה (הבדיקות נשחקות)</td>
+<td>אם מריצים שוב ושוב את אותן בדיקות, הן מפסיקות למצוא פגמים חדשים — צריך לחדש אותן</td>
+</tr>
+<tr>
+<td>6</td>
+<td>הבדיקות תלויות בהקשר</td>
+<td>אין גישה אחת לכל המערכות: מערכת רפואית נבדקת אחרת מאפליקציית משחק</td>
+</tr>
+<tr>
+<td>7</td>
+<td>הכשל של היעדר שגיאות</td>
+<td>מערכת בלי פגמים עדיין יכולה להיכשל אם היא לא עונה על הצרכים של המשתמשים</td>
+</tr>
+</tbody>
+</table></div>
+<div class="exam">שאלות רבות בבחינה מתארות מקרה ושואלות איזה עיקרון בא לידי ביטוי. כדאי להכיר דוגמה לכל עיקרון.</div>
+
+<h2 id="c1-12">1.4 תהליך הבדיקות</h2>
+<p>אין תהליך בדיקות אחד שמתאים לכל מקום, אבל יש קבוצת פעילויות משותפת. הפעילויות לא חייבות להתבצע ברצף קשיח — חלקן חוזרות או מתבצעות במקביל, במיוחד בפיתוח איטרטיבי.</p>
+<h3 id="c1-13">1.4.1 פעילויות תהליך הבדיקות</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>פעילות</th>
+<th>מה עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>תכנון (Test Planning)</td>
+<td>מגדירים מטרות בדיקה וגישה, משאבים ולוח זמנים — ומתעדים בתוכנית הבדיקות</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ניטור ובקרה (Monitoring &amp; Control)</td>
+<td>עוקבים כל הזמן אחרי ההתקדמות מול התוכנית (למשל ב-Dashboard), ונוקטים פעולות מתקנות כשצריך</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ניתוח (Test Analysis)</td>
+<td>מנתחים את בסיס הבדיקות, מזהים תכונות לבדיקה ומגדירים <strong>תנאי בדיקה</strong> — "מה לבדוק". גם מגלים פגמים בבסיס הבדיקות</td>
+</tr>
+<tr>
+<td>4</td>
+<td>עיצוב (Test Design)</td>
+<td>הופכים תנאי בדיקה ל<strong>מקרי בדיקה</strong> — "איך לבדוק"; מזהים נתוני בדיקה וסביבה נדרשת</td>
+</tr>
+<tr>
+<td>5</td>
+<td>יישום (Test Implementation)</td>
+<td>מכינים נהלי בדיקה, נתונים וסביבה, ומארגנים מקרי בדיקה ל<strong>מנות הרצה (Test Suites)</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>ביצוע (Test Execution)</td>
+<td>מריצים את הבדיקות, משווים תוצאה בפועל לתוצאה צפויה, מתעדים ומדווחים על חריגות</td>
+</tr>
+<tr>
+<td>7</td>
+<td>השלמה (Test Completion)</td>
+<td>מסכמים, מאחסנים את ה-Testware לשימוש חוזר, מפיקים לקחים וכותבים <strong>דוח סיכום</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c1-14">1.4.2 התהליך בהקשר</h3>
+<p>ההקשר משפיע על תהליך הבדיקות: בעלי העניין, כישורי הצוות, תחום העסק, מגבלות טכניות, תקציב ולוח זמנים, מודל הפיתוח, מורכבות המוצר ודרישות רגולציה.</p>
+<h3 id="c1-15">1.4.3 תוצרי הבדיקות (Testware)</h3>
+<p>כל פעילות מייצרת תוצרים: תוכנית בדיקות, לוחות זמנים, תנאי בדיקה, מקרי בדיקה, נתונים, נהלים וסקריפטים, דוחות פגמים, דוחות התקדמות ודוח סיכום. את התוצרים צריך לנהל (ניהול תצורה).</p>
+<h3 id="c1-16">1.4.4 עקיבות (Traceability)</h3>
+<p><strong>עקיבות</strong> היא הקשר בין בסיס הבדיקות לבין תוצרי הבדיקות ותוצאותיהן — למשל דרישה ← תנאי בדיקה ← מקרה בדיקה ← תוצאה ← פגם. עקיבות טובה:
+- מאפשרת להעריך <strong>כיסוי</strong>;
+- עוזרת ב<strong>ניתוח השפעה</strong> של שינויים;
+- מאפשרת דיווח בשפה של בעלי העניין ("כמה מהדרישות כבר נבדקו?");
+- תומכת בביקורות ובעמידה בתקינה.</p>
+<h3 id="c1-17">1.4.5 תפקידים בבדיקות</h3>
+<ul>
+<li><strong>תפקיד ניהול הבדיקות</strong> — אחריות על התהליך, הצוות והובלת פעילויות התכנון, הניטור, הבקרה וההשלמה.</li>
+<li><strong>תפקיד הבדיקות</strong> — אחריות על ההיבט ההנדסי: ניתוח, עיצוב, יישום וביצוע.</li>
+</ul>
+<p>אותו אדם יכול למלא את שני התפקידים, והחלוקה תלויה בהקשר.</p>
+<h2 id="c1-18">1.5 מיומנויות חיוניות ושיטות עבודה טובות</h2>
+<h3 id="c1-19">1.5.1 מיומנויות כלליות של בודק</h3>
+<ul>
+<li>ידע בבדיקות ובתחום העסקי;</li>
+<li>יסודיות, תשומת לב לפרטים וסקרנות;</li>
+<li>חשיבה ביקורתית ויצירתית;</li>
+<li><strong>מיומנויות תקשורת</strong> — הקשבה, עבודת צוות ודיווח ענייני;</li>
+<li>ידע טכני וכישורים אנליטיים.</li>
+</ul>
+<h3 id="c1-20">הפסיכולוגיה של הבדיקות</h3>
+<p>דיווח על פגם עלול להיתפס כביקורת על המפתח או על המוצר. לכן חשוב לתקשר בצורה <strong>בונה ועניינית</strong>: להתמקד בעובדות ולא באדם, להציג את הממצאים כתרומה למטרה המשותפת — מוצר איכותי — ולוודא שהצד השני הבין.</p>
+<h3 id="c1-21">1.5.2 גישת הצוות השלם (Whole Team Approach)</h3>
+<p>האחריות לאיכות משותפת לכל הצוות. הבודקים עובדים צמוד עם המפתחים ונציגי העסק — למשל בניסוח קריטריוני קבלה ובתכנון אוטומציה — ותורמים את המומחיות שלהם לכל הצוות.</p>
+<h3 id="c1-22">1.5.3 עצמאות הבדיקות</h3>
+<p>בודק עצמאי מוצא סוגים אחרים של פגמים, כי אין לו את ההנחות וההטיות של הכותב. רמות עצמאות: הכותב בודק את עצמו ← עמית מאותו צוות ← צוות בדיקות בארגון ← גורם חיצוני.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>יתרונות</th>
+<th>חסרונות</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>נקודת מבט שונה, פחות הטיות</td>
+<td>בידוד מצוות הפיתוח ופגיעה בתקשורת</td>
+</tr>
+<tr>
+<td>ממצאים אובייקטיביים</td>
+<td>הבודקים עלולים להפוך לצוואר בקבוק</td>
+</tr>
+<tr>
+<td>אפשרות לערער על הנחות</td>
+<td>המפתחים עלולים לאבד תחושת אחריות לאיכות</td>
+</tr>
+</tbody>
+</table></div>
+<div class="exam">הגישה המומלצת היא שילוב: גם בדיקות של מפתחים וגם רמות עצמאות גבוהות יותר, לפי הסיכון.</div>
+
+<h2 id="c1-23">דגשים לבחינה</h2>
+<ul>
+<li>בדיקות כוללות פעילויות סטטיות ודינמיות, אימות ותיקוף.</li>
+<li>בדיקות מגלות פגמים; ניפוי באגים מתקן אותם; אחרי התיקון — בדיקות אישור ורגרסיה.</li>
+<li>טעות אנוש ← פגם ← כשל. שורש הבעיה הוא הסיבה לטעות.</li>
+<li>QA = תהליך; QC = מוצר; בדיקות הן חלק מ-QC.</li>
+<li>שבעת העקרונות — לזהות כל עיקרון לפי דוגמה.</li>
+<li>שבע פעילויות התהליך: תכנון, ניטור ובקרה, ניתוח ("מה"), עיצוב ("איך"), יישום, ביצוע, השלמה.</li>
+<li>עקיבות מאפשרת כיסוי, ניתוח השפעה ודיווח.</li>
+<li>לעצמאות יש יתרונות וחסרונות.</li>
+</ul>
+<h2 id="c1-24">מושגים והסברים</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>מושג</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verification — אימות</td>
+<td>בדיקה שהמוצר עומד בדרישות שהוגדרו</td>
+</tr>
+<tr>
+<td>Validation — תיקוף</td>
+<td>בדיקה שהמוצר עונה על צורכי המשתמשים בסביבתם</td>
+</tr>
+<tr>
+<td>Static Testing — בדיקות סטטיות</td>
+<td>בחינת תוצרים בלי להריץ אותם</td>
+</tr>
+<tr>
+<td>Dynamic Testing — בדיקות דינמיות</td>
+<td>בדיקה שמריצה את התוכנה</td>
+</tr>
+<tr>
+<td>Debugging — ניפוי באגים</td>
+<td>איתור הגורם לכשל ותיקונו</td>
+</tr>
+<tr>
+<td>Confirmation Testing — בדיקות אישור</td>
+<td>בדיקה שהפגם שתוקן אכן תוקן</td>
+</tr>
+<tr>
+<td>Regression Testing — בדיקות רגרסיה</td>
+<td>בדיקה ששינוי לא גרם לתקלות במקומות אחרים</td>
+</tr>
+<tr>
+<td>Error / Mistake — טעות אנוש</td>
+<td>פעולה אנושית שגויה</td>
+</tr>
+<tr>
+<td>Defect / Bug — פגם, תקלה</td>
+<td>ליקוי בתוצר שעלול לגרום לכשל</td>
+</tr>
+<tr>
+<td>Failure — כשל</td>
+<td>התנהגות שגויה בזמן הרצה</td>
+</tr>
+<tr>
+<td>Root Cause — שורש הבעיה</td>
+<td>הסיבה הבסיסית להיווצרות הפגם</td>
+</tr>
+<tr>
+<td>QA — הבטחת איכות</td>
+<td>בקרה על תהליכים כדי למנוע תקלות</td>
+</tr>
+<tr>
+<td>QC — בקרת איכות</td>
+<td>בקרה על המוצר כדי לזהות ולתקן תקלות</td>
+</tr>
+<tr>
+<td>Test Basis — בסיס הבדיקות</td>
+<td>המסמכים שמהם גוזרים בדיקות: דרישות, סיפורי משתמש, עיצוב</td>
+</tr>
+<tr>
+<td>Test Condition — תנאי בדיקה</td>
+<td>היבט שאפשר לבדוק — "מה לבדוק"</td>
+</tr>
+<tr>
+<td>Test Case — מקרה בדיקה</td>
+<td>תנאים מוקדמים, קלטים, פעולות ותוצאה צפויה — "איך לבדוק"</td>
+</tr>
+<tr>
+<td>Test Suite — מנת הרצה</td>
+<td>אוסף מקרי בדיקה שמורצים יחד</td>
+</tr>
+<tr>
+<td>Testware</td>
+<td>כל התוצרים של תהליך הבדיקות</td>
+</tr>
+<tr>
+<td>Traceability — עקיבות</td>
+<td>הקשר בין בסיס הבדיקות לתוצרי הבדיקות</td>
+</tr>
+<tr>
+<td>Whole Team Approach</td>
+<td>גישה שבה כל הצוות אחראי לאיכות</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="c1-25">בקצרה — במילים פשוטות</h2>
+<div class="plain">
+<p>בדיקות תוכנה הן הרבה יותר מ"ללחוץ על כפתורים": קוראים דרישות ומוצאים בהן חורים, מתכננים מה לבדוק ואיך, מריצים, ומדווחים בצורה שתעזור לכולם לקבל החלטות. המטרה היא לא להוכיח שאין באגים — זה בלתי אפשרי — אלא להקטין את הסיכון ולבנות אמון במוצר.</p>
+<p>חשוב להבחין בין השלבים: אדם טועה, הטעות יוצרת פגם בקוד או במסמך, וכשמריצים את הקוד הפגום — מקבלים כשל שאפשר לראות. ככל שמוצאים את הבעיה מוקדם יותר, למשל כבר בדרישות, התיקון זול יותר.</p>
+<p>בודק טוב הוא סקרן, יסודי ויודע לתקשר: הוא מדווח על בעיות בצורה עניינית, עובד יחד עם המפתחים ונציגי העסק, ומבין שהאיכות היא אחריות של כל הצוות.</p>
+</div></section><section class="ch" id="ch2"><h1 id="c2-1">פרק 2 — בדיקות לאורך מחזור חיי התוכנה</h1>
+<p class="en">Testing Throughout the Software Development Lifecycle</p>
+
+<p>הבדיקות לא מתקיימות בחלל ריק: הן חלק ממחזור חיי הפיתוח (SDLC), והאופן שבו הארגון מפתח קובע מתי בודקים, כמה מתעדים ואיזה טכניקות משמשות. הפרק סוקר את מודלי הפיתוח — מפל המים, מודל ה-V, השיטות האג׳יליות (Scrum, ‏XP, ‏Kanban) — את DevOps ו-Shift-Left, ואת רמות הבדיקה, סוגי הבדיקה ובדיקות התחזוקה.</p>
+<h2 id="c2-2">2.1 בדיקות בהקשר של מחזור חיי הפיתוח</h2>
+<h3 id="c2-3">2.1.1 ההשפעה של מודל הפיתוח על הבדיקות</h3>
+<p>מודל הפיתוח משפיע על:
+- <strong>ההיקף והתזמון</strong> של פעילויות הבדיקה (למשל, רמות בדיקה וסוגי בדיקה);
+- <strong>רמת הפירוט</strong> של התיעוד;
+- <strong>בחירת הטכניקות</strong> וגישת הבדיקות;
+- <strong>היקף האוטומציה</strong>;
+- <strong>התפקיד והאחריות</strong> של הבודק.</p>
+<h3 id="c2-4">מודלים סדרתיים (Sequential)</h3>
+<p><strong>מודל מפל המים (Waterfall)</strong> — כל שלב מתחיל רק אחרי שהקודם הסתיים: דרישות ← עיצוב ← מימוש ← בדיקות ← הטמעה. החיסרון המרכזי לבדיקות: <strong>הבדיקות הדינמיות מגיעות רק בסוף</strong>, ופגמים בדרישות מתגלים מאוחר ויקר. בשלבים הראשונים אפשר לבצע רק בדיקות סטטיות (סקירות).</p>
+<p><strong>מודל ה-V</strong> — הרחבה של מפל המים: לכל שלב פיתוח (צד שמאל של ה-V) יש רמת בדיקה מקבילה (צד ימין): דרישות עסקיות ↔ בדיקות קבלה, דרישות מערכת ↔ בדיקות מערכת, עיצוב ארכיטקטוני ↔ בדיקות אינטגרציה, עיצוב מפורט ↔ בדיקות רכיבים. המודל מדגיש <strong>אימות ותיקוף</strong>, ומאפשר להתחיל לתכנן בדיקות כבר בשלבים המוקדמים.</p>
+<h3 id="c2-5">מודלים איטרטיביים ומצטברים (Iterative / Incremental)</h3>
+<p>המערכת נבנית בחלקים, וכל איטרציה מספקת חלק עובד. בכל איטרציה מבצעים בדיקות סטטיות ודינמיות בכל הרמות, ומכיוון שהמערכת משתנה כל הזמן — יש צורך ב<strong>רגרסיה מהירה, לרוב אוטומטית</strong>.</p>
+<h3 id="c2-6">2.1.2 פרקטיקות טובות בכל מודל</h3>
+<ul>
+<li>לכל פעילות פיתוח יש פעילות בדיקה מתאימה;</li>
+<li>לכל רמת בדיקה יש מטרות ייחודיות, כדי למנוע כפילויות;</li>
+<li>ניתוח ועיצוב הבדיקות לרמה מסוימת מתחילים כבר בשלב הפיתוח המקביל;</li>
+<li>הבודקים משתתפים בסקירת טיוטות של מסמכים — מוקדם ככל האפשר.</li>
+</ul>
+<h2 id="c2-7">2.2 פיתוח אג׳ילי</h2>
+<h3 id="c2-8">מניפסט האג׳ייל — ארבעת הערכים</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>מעדיפים</th>
+<th>על פני</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>אנשים ואינטראקציות</td>
+<td>תהליכים וכלים</td>
+</tr>
+<tr>
+<td>תוכנה עובדת</td>
+<td>תיעוד מקיף</td>
+</tr>
+<tr>
+<td>שיתוף פעולה עם הלקוח</td>
+<td>משא ומתן על חוזה</td>
+</tr>
+<tr>
+<td>תגובה לשינוי</td>
+<td>היצמדות לתוכנית</td>
+</tr>
+</tbody>
+</table></div>
+<p>לצד הערכים יש <strong>12 עקרונות</strong>, ביניהם: אספקה מוקדמת ורציפה של תוכנה בעלת ערך, קבלת שינויים גם מאוחר, אספקה בתדירות גבוהה, עבודה יומיומית משותפת של אנשי העסק והמפתחים, ושיפור מתמיד.</p>
+<h3 id="c2-9">Scrum</h3>
+<ul>
+<li><strong>ספרינטים</strong> — איטרציות קבועות (בדרך כלל 2–4 שבועות) שבסופן תוצר עובד.</li>
+<li><strong>תפקידים:</strong> בעל המוצר (Product Owner) — אחראי לערך ולתעדוף; ‏Scrum Master — מסייע לצוות ומסיר חסמים; צוות הפיתוח — כולל בודקים.</li>
+<li><strong>תוצרים:</strong> ‏Product Backlog — רשימת כל הדרישות לפי עדיפות; ‏Sprint Backlog — מה שנבחר לספרינט; ‏Increment — התוצר בסוף הספרינט.</li>
+<li><strong>טקסים:</strong> תכנון ספרינט, פגישה יומית (Daily), סקירת ספרינט ורטרוספקטיבה.</li>
+<li><strong>Burn-down Chart</strong> — גרף שמראה כמה עבודה נשארה עד סוף הספרינט.</li>
+</ul>
+<h3 id="c2-10">XP (eXtreme Programming)</h3>
+<p>שיטה שמתמקדת בפרקטיקות הנדסיות: תכנות בזוגות, פיתוח מונחה בדיקות (TDD), אינטגרציה רציפה, שחרורים קטנים, ריפקטורינג ותקני קוד משותפים.</p>
+<h3 id="c2-11">Kanban וניהול רזה (Lean)</h3>
+<p><strong>Kanban</strong> — לוח שמציג את זרימת העבודה בעמודות (לביצוע, בעבודה, בבדיקה, הושלם), עם <strong>הגבלת כמות העבודה בכל שלב (WIP Limit)</strong>. המטרה: זרימה רציפה בלי ספרינטים קבועים. <strong>Lean</strong> מתמקד בצמצום <strong>בזבוז</strong> — עבודה חלקית, המתנה, תכונות מיותרות, מעברים ופגמים.</p>
+<h3 id="c2-12">סיפורי משתמש (User Stories)</h3>
+<p>דרישה בפורמט: "<strong>כ</strong>[תפקיד], <strong>אני רוצה</strong> [יכולת], <strong>כדי ש</strong>[תועלת]", עם <strong>קריטריוני קבלה</strong>. סיפור טוב עומד בכללי <strong>INVEST</strong>: עצמאי, ניתן למשא ומתן, בעל ערך, ניתן להערכה, קטן ובר-בדיקה.</p>
+<h2 id="c2-13">2.3 בדיקות כמנוע לפיתוח, DevOps ו-Shift-Left</h2>
+<h3 id="c2-14">2.3.1 גישות של בדיקות תחילה (Test-First)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>גישה</th>
+<th>מה כותבים קודם</th>
+<th>מי ובאיזו רמה</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TDD — פיתוח מונחה בדיקות</td>
+<td>בדיקות יחידה, לפני הקוד: בדיקה נכשלת ← קוד שעובר ← שיפור (Refactor)</td>
+<td>מפתחים, רמת רכיב</td>
+</tr>
+<tr>
+<td>ATDD — פיתוח מונחה בדיקות קבלה</td>
+<td>בדיקות שנגזרות מקריטריוני הקבלה, כחלק מעיצוב הדרישה</td>
+<td>הצוות עם הלקוח</td>
+</tr>
+<tr>
+<td>BDD — פיתוח מונחה התנהגות</td>
+<td>תרחישים בשפה טבעית בפורמט Given / When / Then</td>
+<td>כל בעלי העניין; אפשר להפוך לבדיקות אוטומטיות</td>
+</tr>
+</tbody>
+</table></div>
+<p>בשלוש הגישות הבדיקות נכתבות <strong>לפני</strong> הקוד, הן מגדירות את ההתנהגות הרצויה, ונשמרות לבדיקות רגרסיה עתידיות.</p>
+<h3 id="c2-15">2.3.2 DevOps ובדיקות</h3>
+<p>DevOps מחבר בין פיתוח לתפעול, עם <strong>אינטגרציה רציפה (CI)</strong> ו<strong>אספקה רציפה (CD)</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>תועלות לבדיקות</th>
+<th>סיכונים ואתגרים</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>משוב מהיר על איכות הקוד</td>
+<td>צריך להגדיר ולתחזק Pipeline</td>
+</tr>
+<tr>
+<td>בדיקות סטטיות ורגרסיה אוטומטיות בכל שינוי</td>
+<td>צריך כלי CI/CD ומשאבים לאוטומציה</td>
+</tr>
+<tr>
+<td>פחות בדיקות רגרסיה ידניות</td>
+<td>עדיין צריך בדיקות ידניות מנקודת מבט המשתמש</td>
+</tr>
+<tr>
+<td>נראות של מאפיינים לא פונקציונליים</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c2-16">2.3.3 הזזה שמאלה (Shift-Left)</h3>
+<p>להתחיל לבדוק <strong>מוקדם יותר</strong> במחזור החיים: סקירת דרישות מנקודת מבט של בדיקות, כתיבת בדיקות לפני הקוד, CI עם משוב מהיר, ניתוח סטטי של הקוד, ובדיקות לא פונקציונליות כבר ברמת הרכיב. השקעה מוקדמת חוסכת מאמץ ועלות בהמשך.</p>
+<h3 id="c2-17">2.3.4 רטרוספקטיבות ושיפור תהליכים</h3>
+<p>בסוף איטרציה או פרויקט דנים במה הצליח, מה לא ומה לשפר — וממירים את התובנות לפעולות. גם תהליך הבדיקות משתפר כך: יעילות, איכות מקרי הבדיקה, אוטומציה ושיתוף הפעולה.</p>
+<div class="exam">TDD, ‏ATDD ו-BDD הן גישות "בדיקות תחילה". רטרוספקטיבה משפרת תהליכים — היא לא הערכת עובדים.</div>
+
+<h2 id="c2-18">2.4 רמות בדיקה (Test Levels)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>רמה</th>
+<th>מושא הבדיקה</th>
+<th>מבצעים טיפוסיים</th>
+<th>דגשים</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>בדיקות רכיבים / יחידה (Component)</td>
+<td>רכיב בודד, בבידוד</td>
+<td>מפתחים</td>
+<td>לרוב אוטומטיות; נדרשים תותבים (Stubs) ודרייברים</td>
+</tr>
+<tr>
+<td>אינטגרציה בין רכיבים (Component Integration)</td>
+<td>הממשקים בין רכיבים</td>
+<td>מפתחים / בודקים</td>
+<td>אסטרטגיה: מלמטה למעלה, מלמעלה למטה או Big Bang</td>
+</tr>
+<tr>
+<td>בדיקות מערכת (System)</td>
+<td>המערכת כולה — פונקציונלי ולא פונקציונלי</td>
+<td>צוות בדיקות עצמאי</td>
+<td>סביבה דומה ככל האפשר לייצור</td>
+</tr>
+<tr>
+<td>אינטגרציה בין מערכות (System Integration)</td>
+<td>ממשקים למערכות ושירותים חיצוניים</td>
+<td>בודקים</td>
+<td>קישוריות, העברת נתונים, תזמון, ובדיקות קצה לקצה (E2E)</td>
+</tr>
+<tr>
+<td>בדיקות קבלה (Acceptance)</td>
+<td>מוכנות לשימוש ותיקוף צורכי העסק</td>
+<td>משתמשים, לקוח, תפעול</td>
+<td>מטרה עיקרית: אמון, לא מציאת פגמים</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c2-19">גישות לבדיקות אינטגרציה של ממשק</h3>
+<ul>
+<li><strong>Bottom-Up</strong> — מתחילים מהרמה הנמוכה: קישוריות (Ping), שליחת נתונים, יצירת הנתונים בצד השולח, קבלתם בצד המקבל, תזמון — ועד קצה לקצה.</li>
+<li><strong>Top-Down</strong> — מתחילים בבדיקת קצה לקצה, ויורדים לרמות הנמוכות רק אם יש תקלה, כדי לבודד אותה.</li>
+</ul>
+<h3 id="c2-20">סוגי בדיקות קבלה</h3>
+<ul>
+<li><strong>קבלת משתמשים (UAT)</strong> — האם המערכת עונה על צורכי המשתמשים.</li>
+<li><strong>קבלה תפעולית (OAT)</strong> — גיבוי ושחזור, התאוששות מאסון, התקנה, תחזוקה ואבטחה.</li>
+<li><strong>קבלה חוזית ורגולטורית</strong> — עמידה בתנאי החוזה, בחוקים ובתקנים.</li>
+<li><strong>בדיקות אלפא</strong> — משתמשים בודקים באתר של הארגון המפתח.</li>
+<li><strong>בדיקות בטא</strong> — משתמשים בודקים בסביבה שלהם, מחוץ לארגון.</li>
+</ul>
+<h2 id="c2-21">2.5 סוגי בדיקה (Test Types)</h2>
+<h3 id="c2-22">2.5.1 בדיקות פונקציונליות ולא פונקציונליות</h3>
+<ul>
+<li><strong>פונקציונליות</strong> — <strong>מה</strong> המערכת עושה: האם החישוב נכון, האם ההזמנה נשמרת.</li>
+<li><strong>לא פונקציונליות</strong> — <strong>כמה טוב</strong> היא עושה את זה. מאפייני האיכות לפי ISO 25010: יעילות ביצועים, תאימות, שימושיות, אמינות, אבטחה, תחזוקתיות, ניידות (ובגרסה החדשה גם בטיחות).</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>בדיקת ביצועים</th>
+<th>מה בודקים</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>עומס (Load)</td>
+<td>התנהגות תחת עומס צפוי — למשל 1,000 משתמשים בו-זמנית</td>
+</tr>
+<tr>
+<td>מאמץ (Stress)</td>
+<td>התנהגות מעבר לעומס המתוכנן, ונקודת השבירה</td>
+</tr>
+<tr>
+<td>נפח (Volume)</td>
+<td>התנהגות עם כמויות גדולות של נתונים</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>שימושיות (Usability)</strong> — כמה קל ונוח להשתמש במערכת. <strong>ניידות (Portability)</strong> — התקנה והתאמה לסביבות שונות, דפדפנים ומכשירים. <strong>תחזוקתיות (Maintainability)</strong> — כמה קל לשנות ולתקן את המערכת.</p>
+<div class="exam">בדיקות לא פונקציונליות אפשר וכדאי לבצע בכל רמות הבדיקה, ומוקדם ככל האפשר.</div>
+
+<h3 id="c2-23">2.5.2 קופסה שחורה וקופסה לבנה</h3>
+<ul>
+<li><strong>קופסה שחורה (Black-box)</strong> — הבדיקות נגזרות מהמפרט ומההתנהגות החיצונית, בלי להתייחס למימוש.</li>
+<li><strong>קופסה לבנה (White-box)</strong> — הבדיקות נגזרות מהמבנה הפנימי: קוד, ארכיטקטורה, זרימת נתונים.</li>
+</ul>
+<p>כל סוג בדיקה אפשר לבצע בכל רמת בדיקה.</p>
+<h3 id="c2-24">2.5.3 בדיקות אישור ורגרסיה</h3>
+<ul>
+<li><strong>אישור (Confirmation)</strong> — אחרי תיקון פגם: האם הפגם המקורי תוקן?</li>
+<li><strong>רגרסיה (Regression)</strong> — אחרי כל שינוי (בקוד, בסביבה או בתצורה): האם השינוי לא שבר דבר אחר? חבילות רגרסיה גדלות ומורצות שוב ושוב — ולכן הן <strong>מועמדות מצוינות לאוטומציה</strong>.</li>
+</ul>
+<h2 id="c2-25">2.6 בדיקות תחזוקה (Maintenance Testing)</h2>
+<p>אחרי שהמערכת עולה לייצור היא ממשיכה להשתנות. <strong>טריגרים לבדיקות תחזוקה:</strong>
+- <strong>שינויים</strong> — תיקונים (כולל תיקונים חמים), שיפורים ושדרוגים;
+- <strong>שדרוג או הגירה (Migration)</strong> — מעבר לסביבה, פלטפורמה או מסד נתונים אחר, כולל המרת נתונים;
+- <strong>גריעה (Retirement)</strong> — הוצאת מערכת משימוש: בודקים ארכוב נתונים ויכולת לשחזר אותם.</p>
+<p><strong>ניתוח השפעה (Impact Analysis)</strong> מזהה אילו חלקים עלולים להיות מושפעים מהשינוי, וכך קובעים את היקף בדיקות הרגרסיה. היקף בדיקות התחזוקה תלוי בסיכון של השינוי, בגודל המערכת ובגודל השינוי.</p>
+<h2 id="c2-26">דגשים לבחינה</h2>
+<ul>
+<li>מודל הפיתוח משפיע על תזמון, היקף, תיעוד, טכניקות ואוטומציה של הבדיקות.</li>
+<li>במודל רציף בדיקות דינמיות מגיעות מאוחר; במודל איטרטיבי בודקים בכל איטרציה ויש צורך ברגרסיה מהירה.</li>
+<li>TDD (יחידה), ‏ATDD (קבלה), ‏BDD (Given/When/Then) — כולן בדיקות תחילה.</li>
+<li>DevOps: משוב מהיר ואוטומציה, אבל עלות הקמה ותחזוקה של ה-Pipeline.</li>
+<li>חמש רמות בדיקה — לדעת מושא, מבצעים ומטרות של כל אחת.</li>
+<li>אלפא = אצל המפתח; בטא = אצל המשתמשים.</li>
+<li>פונקציונלי = "מה"; לא פונקציונלי = "כמה טוב".</li>
+<li>אישור = הפגם תוקן; רגרסיה = לא נשבר משהו אחר.</li>
+<li>טריגרים לתחזוקה: שינוי, הגירה, גריעה. ניתוח השפעה קובע את היקף הבדיקות.</li>
+</ul>
+<h2 id="c2-27">מושגים והסברים</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>מושג</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SDLC — מחזור חיי פיתוח תוכנה</td>
+<td>המודל שלפיו הארגון מפתח תוכנה</td>
+</tr>
+<tr>
+<td>Waterfall — מפל המים</td>
+<td>מודל סדרתי: כל שלב מתחיל אחרי שהקודם הסתיים</td>
+</tr>
+<tr>
+<td>V-Model — מודל ה-V</td>
+<td>מודל סדרתי שבו לכל שלב פיתוח יש רמת בדיקה מקבילה</td>
+</tr>
+<tr>
+<td>Iterative / Incremental</td>
+<td>פיתוח בחלקים, באיטרציות קצרות</td>
+</tr>
+<tr>
+<td>Agile Manifesto</td>
+<td>ארבעה ערכים ו-12 עקרונות של פיתוח אג׳ילי</td>
+</tr>
+<tr>
+<td>Scrum</td>
+<td>שיטה אג׳ילית עם ספרינטים, תפקידים וטקסים קבועים</td>
+</tr>
+<tr>
+<td>Product Backlog</td>
+<td>רשימת הדרישות של המוצר, לפי עדיפות</td>
+</tr>
+<tr>
+<td>Kanban</td>
+<td>ניהול זרימת עבודה בלוח עמודות עם הגבלת WIP</td>
+</tr>
+<tr>
+<td>User Story — סיפור משתמש</td>
+<td>דרישה מנקודת מבט המשתמש, עם קריטריוני קבלה</td>
+</tr>
+<tr>
+<td>TDD / ATDD / BDD</td>
+<td>גישות שבהן כותבים בדיקות לפני הקוד</td>
+</tr>
+<tr>
+<td>CI/CD</td>
+<td>אינטגרציה ואספקה רציפות — בנייה ובדיקה אוטומטית בכל שינוי</td>
+</tr>
+<tr>
+<td>Shift-Left — הזזה שמאלה</td>
+<td>התחלת הבדיקות מוקדם יותר במחזור החיים</td>
+</tr>
+<tr>
+<td>Retrospective — רטרוספקטיבה</td>
+<td>פגישת לקחים לשיפור תהליכים</td>
+</tr>
+<tr>
+<td>Test Level — רמת בדיקה</td>
+<td>קבוצת פעילויות בדיקה לשלב מסוים: רכיב, אינטגרציה, מערכת, קבלה</td>
+</tr>
+<tr>
+<td>Stub — תותב</td>
+<td>רכיב דמה שמחליף רכיב שהרכיב הנבדק קורא לו</td>
+</tr>
+<tr>
+<td>Driver — דרייבר</td>
+<td>רכיב שמפעיל את הרכיב הנבדק</td>
+</tr>
+<tr>
+<td>UAT / OAT</td>
+<td>בדיקות קבלה של משתמשים / תפעוליות</td>
+</tr>
+<tr>
+<td>Alpha / Beta Testing</td>
+<td>קבלה אצל המפתח / אצל המשתמשים</td>
+</tr>
+<tr>
+<td>Test Type — סוג בדיקה</td>
+<td>פונקציונלי, לא פונקציונלי, קופסה שחורה, קופסה לבנה</td>
+</tr>
+<tr>
+<td>Load / Stress / Volume</td>
+<td>בדיקות עומס, מאמץ ונפח</td>
+</tr>
+<tr>
+<td>Maintenance Testing — בדיקות תחזוקה</td>
+<td>בדיקות של מערכת קיימת אחרי שינוי, הגירה או גריעה</td>
+</tr>
+<tr>
+<td>Impact Analysis — ניתוח השפעה</td>
+<td>זיהוי החלקים שעלולים להיות מושפעים משינוי</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="c2-28">בקצרה — במילים פשוטות</h2>
+<div class="plain">
+<p>איך שהארגון מפתח — ככה גם בודקים. כשמפתחים "במפל" — קודם הכול מתכננים, אחר כך כותבים קוד ורק בסוף בודקים — הבעיות מתגלות מאוחר. בשיטות האג׳יליות עובדים בסבבים קצרים, ובכל סבב גם בודקים, ולכן חשוב שיהיו בדיקות אוטומטיות שרצות מהר.</p>
+<p>יש גם שיטות שבהן כותבים את הבדיקה עוד לפני הקוד: ברמת הקוד (TDD), ברמת הדרישה מול הלקוח (ATDD), או בשפה פשוטה של "בהינתן — כאשר — אז" (BDD). בעולם של DevOps כל שינוי עובר בנייה ובדיקות אוטומטיות, וכך מקבלים משוב מהר.</p>
+<p>בודקים ברמות שונות — מרכיב קטן, דרך החיבורים בין רכיבים ומערכות, ועד המערכת השלמה ובדיקות הקבלה של המשתמשים. בודקים גם מה המערכת עושה וגם כמה טוב היא עושה את זה, ואחרי כל שינוי מוודאים שהתיקון עבד ושלא נשבר משהו אחר.</p>
+</div></section><section class="ch" id="ch3"><h1 id="c3-1">פרק 3 — בדיקות סטטיות</h1>
+<p class="en">Static Testing</p>
+
+<p>לא צריך להריץ קוד כדי למצוא פגמים. בדיקות סטטיות — סקירות וניתוח סטטי — מוצאות בעיות כבר בדרישות, בעיצוב ובקוד, כשהתיקון עוד זול. הפרק עוסק במה אפשר לבדוק סטטית ומה הערך של זה, בתהליך הסקירה, בתפקידים, בסוגי הסקירות ובגורמי ההצלחה.</p>
+<h2 id="c3-2">3.1 יסודות הבדיקות הסטטיות</h2>
+<h3 id="c3-3">3.1.1 מה אפשר לבדוק סטטית?</h3>
+<p>כמעט כל תוצר שאפשר לקרוא ולהבין: מסמכי דרישות, סיפורי משתמש וקריטריוני קבלה, עיצוב ומודלים, קוד מקור, תוכניות בדיקה, מקרי בדיקה וסקריפטים, מסמכי משתמש, חוזים ותוכניות פרויקט. תוצרים שקשה לפרש — למשל קוד שהודר — מתאימים פחות.</p>
+<p>בדיקות סטטיות מתבצעות בשתי דרכים:
+- <strong>סקירה (Review)</strong> — בדיקה ידנית על ידי אנשים;
+- <strong>ניתוח סטטי (Static Analysis)</strong> — בדיקה בעזרת כלים, בלי להריץ את הקוד: הפרות תקני קידוד, משתנים שלא הוגדרו, קוד שלא ניתן להגיע אליו, מורכבות גבוהה ופגיעויות אבטחה.</p>
+<h3 id="c3-4">3.1.2 הערך של בדיקות סטטיות</h3>
+<ul>
+<li><strong>גילוי מוקדם</strong> של פגמים — לפני שיש קוד להריץ — כשהתיקון זול בהרבה (במודל ה-V, בדיקות סטטיות מתבצעות כבר בצד השמאלי);</li>
+<li>גילוי פגמים ש<strong>קשה למצוא בבדיקות דינמיות</strong>: דרישות סותרות, חסרות או עמומות, קוד מת, חוסר עקביות בעיצוב;</li>
+<li><strong>הבנה משותפת</strong> בין בעלי העניין, ותקשורת טובה יותר;</li>
+<li>שיפור <strong>בדיקתיות (Testability)</strong> של הדרישות;</li>
+<li>הקטנת עלויות הפיתוח והבדיקות לאורך הפרויקט.</li>
+</ul>
+<h3 id="c3-5">3.1.3 משוב מוקדם ותכוף</h3>
+<p>משוב מוקדם מבעלי העניין מונע אי-הבנות בדרישות, ומאפשר לתקן כיוון לפני שהשינוי יקר. בלי משוב, הצוות עלול לבנות משהו שלא נדרש.</p>
+<h3 id="c3-6">3.1.4 ההבדלים בין בדיקות סטטיות לדינמיות</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>בדיקות סטטיות</th>
+<th>בדיקות דינמיות</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>לא מריצים את התוכנה</td>
+<td>מריצים את התוכנה</td>
+</tr>
+<tr>
+<td>מוצאות <strong>פגמים</strong> ישירות</td>
+<td>גורמות ל<strong>כשלים</strong>, ומהם מגיעים לפגמים</td>
+</tr>
+<tr>
+<td>מתאימות לכל תוצר, גם בלי קוד</td>
+<td>דורשות קוד שאפשר להריץ</td>
+</tr>
+<tr>
+<td>מוצאות: סתירות בדרישות, קוד מת, הפרות תקנים, פגיעויות</td>
+<td>מוצאות: זמני תגובה, דליפות זיכרון, תאימות, כשלים בזמן ריצה</td>
+</tr>
+<tr>
+<td>בודקות גם קוד שלא ניתן להגיע אליו בהרצה</td>
+<td>בודקות רק את מה שמורץ בפועל</td>
+</tr>
+</tbody>
+</table></div>
+<div class="exam">לשתיהן אותה מטרה — לגלות פגמים ולהעריך איכות — אבל הן מוצאות סוגים שונים של בעיות. הן משלימות זו את זו.</div>
+
+<h2 id="c3-7">3.2 תהליך הסקירה</h2>
+<p>המיקוד של סקירה תלוי במטרות המוסכמות שלה: מציאת פגמים, הבנה, לימוד (למשל של חברי צוות חדשים), או דיון וקבלת החלטה בהסכמה.</p>
+<h3 id="c3-8">3.2.1 פעילויות תהליך הסקירה</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>פעילות</th>
+<th>מה עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>תכנון (Planning)</td>
+<td>מגדירים היקף, מטרה, התוצרים לסקירה ומאפייני האיכות; מעריכים מאמץ וזמן; בוחרים סוג סקירה ומשתתפים; מגדירים קריטריוני כניסה ויציאה</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ייזום (Initiation)</td>
+<td>מפיצים את התוצר, מסבירים את המטרות, התהליך והתפקידים, ועונים על שאלות — כדי שכולם יהיו מוכנים</td>
+</tr>
+<tr>
+<td>3</td>
+<td>סקירה אישית (Individual Review)</td>
+<td>כל סוקר בוחן את התוצר לבד, לרוב לפי רשימת תיוג או תרחישים, ורושם ממצאים, שאלות והמלצות</td>
+</tr>
+<tr>
+<td>4</td>
+<td>תקשורת וניתוח (Communication &amp; Analysis)</td>
+<td>דנים בממצאים, מחליטים על הסטטוס, הבעלים והפעולה לכל ממצא, ומחליטים אם עמדו בקריטריוני היציאה</td>
+</tr>
+<tr>
+<td>5</td>
+<td>תיקון ודיווח (Fixing &amp; Reporting)</td>
+<td>יוצרים דוחות פגמים, הכותב מתקן, מעדכנים סטטוס, ומוודאים שקריטריוני היציאה התקיימו</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c3-9">3.2.2 תפקידים בסקירה</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>תפקיד</th>
+<th>אחריות</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>מנהל (Manager)</td>
+<td>מחליט מה ייסקר, ומקצה משאבים — אנשים וזמן</td>
+</tr>
+<tr>
+<td>כותב (Author)</td>
+<td>יוצר את התוצר הנסקר ומתקן את הפגמים</td>
+</tr>
+<tr>
+<td>מנחה (Moderator / Facilitator)</td>
+<td>מנהל את פגישות הסקירה, מתווך בין דעות ודואג לסביבה בטוחה</td>
+</tr>
+<tr>
+<td>רושם (Scribe / Recorder)</td>
+<td>מרכז ומתעד את הממצאים, ההחלטות והנקודות הפתוחות</td>
+</tr>
+<tr>
+<td>סוקר (Reviewer)</td>
+<td>בוחן את התוצר ומעלה ממצאים — מומחה, בעל עניין או חבר צוות</td>
+</tr>
+<tr>
+<td>מוביל הסקירה (Review Leader)</td>
+<td>אחראי כולל על הסקירה: מי משתתף, מתי ואיפה</td>
+</tr>
+</tbody>
+</table></div>
+<p>בסקירות פחות פורמליות אדם אחד יכול למלא כמה תפקידים.</p>
+<h3 id="c3-10">3.2.3 סוגי סקירות</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>סוג</th>
+<th>פורמליות</th>
+<th>מוביל</th>
+<th>מטרות עיקריות</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>סקירה בלתי פורמלית (Informal)</td>
+<td>הכי נמוכה — בלי תהליך מוגדר ובלי חובת תיעוד</td>
+<td>—</td>
+<td>גילוי אנומליות מהר ובזול (למשל Pair Review)</td>
+</tr>
+<tr>
+<td>דיון מודרך (Walkthrough)</td>
+<td>נמוכה–בינונית</td>
+<td><strong>הכותב</strong></td>
+<td>לימוד, הבנה משותפת, הסכמה, וגם מציאת פגמים</td>
+</tr>
+<tr>
+<td>סקירה טכנית (Technical Review)</td>
+<td>בינונית–גבוהה</td>
+<td>מנחה</td>
+<td>הסכמה וקבלת החלטות בבעיה טכנית, בעזרת מומחים</td>
+</tr>
+<tr>
+<td>ביקורת (Inspection)</td>
+<td><strong>הכי גבוהה</strong> — תהליך מלא, קריטריונים ומדדים</td>
+<td>מנחה (לא הכותב)</td>
+<td>מציאת מקסימום פגמים, ואיסוף מדדים לשיפור התהליך</td>
+</tr>
+</tbody>
+</table></div>
+<div class="exam">ב-Inspection הכותב לא יכול להיות המנחה או הרושם. ב-Walkthrough הכותב מוביל.</div>
+
+<h2 id="c3-11">3.3 גורמים להצלחת הסקירות</h2>
+<p><strong>גורמי הצלחה ארגוניים:</strong>
+- מטרות ברורות וקריטריוני יציאה מדידים;
+- בחירת סוג סקירה שמתאים למטרות, לתוצר ולמשתתפים;
+- תמיכה של ההנהלה, וזמן מוקצה להכנה;
+- סקירה של חלקים קטנים — לא מסמך ענק בפגישה אחת;
+- הכשרה של המשתתפים, במיוחד בסוגים הפורמליים.</p>
+<p><strong>גורמי הצלחה אנושיים:</strong>
+- המשתתפים המתאימים — למשל בודקים בסקירת דרישות, כי הם מזהים דרישות שאי אפשר לבדוק;
+- אווירה של אמון: מתמקדים בתוצר, לא באדם;
+- <strong>אסור להשתמש בממצאי סקירה להערכת ביצועים של הכותב</strong> — זה פוגע באמון ובאפקטיביות;
+- שימוש ברשימות תיוג (Checklists) המבוססות על פגמים נפוצים;
+- מעקב ולמידה — שיפור התהליך לפי הלקחים.</p>
+<h2 id="c3-12">דגשים לבחינה</h2>
+<ul>
+<li>בדיקות סטטיות לא מריצות את התוכנה, ומתאימות כמעט לכל תוצר שאפשר לקרוא.</li>
+<li>סקירה = ידנית; ניתוח סטטי = בעזרת כלי.</li>
+<li>סטטית מוצאים פגמים ישירות; דינמית מוצאים כשלים.</li>
+<li>חמש פעילויות הסקירה: תכנון, ייזום, סקירה אישית, תקשורת וניתוח, תיקון ודיווח.</li>
+<li>שישה תפקידים: מנהל, כותב, מנחה, רושם, סוקר, מוביל סקירה.</li>
+<li>ארבעה סוגי סקירה, מהבלתי פורמלית ועד הביקורת (Inspection).</li>
+<li>אסור להשתמש בתוצאות סקירה להערכת עובדים.</li>
+</ul>
+<h2 id="c3-13">מושגים והסברים</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>מושג</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Static Testing — בדיקות סטטיות</td>
+<td>בדיקה בלי להריץ את התוכנה</td>
+</tr>
+<tr>
+<td>Review — סקירה</td>
+<td>בחינה ידנית של תוצר על ידי אנשים</td>
+</tr>
+<tr>
+<td>Static Analysis — ניתוח סטטי</td>
+<td>בדיקת קוד או מודלים בעזרת כלי, בלי הרצה</td>
+</tr>
+<tr>
+<td>Testability — בדיקתיות</td>
+<td>עד כמה קל לבדוק דרישה או מערכת</td>
+</tr>
+<tr>
+<td>Individual Review — סקירה אישית</td>
+<td>שלב שבו כל סוקר בוחן את התוצר לבד</td>
+</tr>
+<tr>
+<td>Moderator / Facilitator — מנחה</td>
+<td>מי שמנהל את פגישת הסקירה</td>
+</tr>
+<tr>
+<td>Scribe — רושם</td>
+<td>מי שמתעד את הממצאים</td>
+</tr>
+<tr>
+<td>Author — כותב</td>
+<td>יוצר התוצר הנסקר</td>
+</tr>
+<tr>
+<td>Review Leader — מוביל הסקירה</td>
+<td>אחראי על ארגון הסקירה</td>
+</tr>
+<tr>
+<td>Informal Review — סקירה בלתי פורמלית</td>
+<td>סקירה בלי תהליך מוגדר</td>
+</tr>
+<tr>
+<td>Walkthrough — דיון מודרך</td>
+<td>סקירה שהכותב מוביל, ללימוד והבנה</td>
+</tr>
+<tr>
+<td>Technical Review — סקירה טכנית</td>
+<td>סקירה של מומחים לקבלת החלטות טכניות</td>
+</tr>
+<tr>
+<td>Inspection — ביקורת</td>
+<td>הסוג הפורמלי ביותר, עם תהליך ומדדים</td>
+</tr>
+<tr>
+<td>Checklist — רשימת תיוג</td>
+<td>רשימת נקודות לבדיקה, מבוססת ניסיון ופגמים נפוצים</td>
+</tr>
+<tr>
+<td>Exit Criteria — קריטריוני יציאה</td>
+<td>התנאים להכרזה שהסקירה הסתיימה</td>
+</tr>
+<tr>
+<td>Dead Code — קוד מת</td>
+<td>קוד שלא ניתן להגיע אליו בהרצה</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="c3-14">בקצרה — במילים פשוטות</h2>
+<div class="plain">
+<p>אפשר למצוא הרבה באגים בלי להריץ שום דבר: קוראים את הדרישות, את העיצוב ואת הקוד ומחפשים סתירות, חורים ודברים לא ברורים. זה זול ומהיר, וחוסך המון עבודה בהמשך — כי בעיה בדרישה שמתגלה מוקדם לא הופכת לבאג בקוד.</p>
+<p>סקירה טובה היא תהליך מסודר: מתכננים מה לסקור, נותנים לכל אחד לעבור על החומר לבד, נפגשים לדון בממצאים, ואז מתקנים ומוודאים שהכול טופל. יש סקירות קלילות של "תעיף מבט", ויש ביקורות רשמיות עם מנחה, רושם ומדדים.</p>
+<p>הכי חשוב: סקירה בודקת את התוצר, לא את האדם. כשאנשים מרגישים בטוחים — הם משתפים, שואלים, ומוצאים יותר בעיות.</p>
+</div></section><section class="ch" id="ch4"><h1 id="c4-1">פרק 4 — טכניקות בדיקה</h1>
+<p class="en">Test Analysis and Design</p>
+
+<p>אי אפשר לבדוק הכול, ולכן צריך לבחור בחוכמה מה לבדוק. טכניקות הבדיקה עוזרות לבחור מקרי בדיקה בצורה שיטתית: מעט בדיקות שמכסות הרבה סיכונים. הפרק עוסק בשלוש קטגוריות של טכניקות — קופסה שחורה, קופסה לבנה ומבוססות ניסיון — ובגישות שמבוססות על שיתוף פעולה. זה הפרק עם הכי הרבה שאלות חישוב בבחינה.</p>
+<h2 id="c4-2">4.1 קטגוריות של טכניקות בדיקה</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>קטגוריה</th>
+<th>על מה מבוססת</th>
+<th>מאפיינים</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>קופסה שחורה (Black-box)</td>
+<td>המפרט וההתנהגות החיצונית</td>
+<td>לא תלויה במימוש; הבדיקות רלוונטיות גם אם הקוד משתנה, כל עוד ההתנהגות זהה</td>
+</tr>
+<tr>
+<td>קופסה לבנה (White-box)</td>
+<td>המבנה הפנימי — קוד וזרימה</td>
+<td>מאפשרת <strong>מדידת כיסוי</strong> אובייקטיבית; לא מגלה דרישות שלא מומשו בכלל</td>
+</tr>
+<tr>
+<td>מבוססת ניסיון (Experience-based)</td>
+<td>הידע והניסיון של הבודק</td>
+<td>מוצאת פגמים שהטכניקות הפורמליות מפספסות; תלויה מאוד באיכות הבודק</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>בחירת טכניקה</strong> תלויה ב: סוג המערכת ומורכבותה, תקנים ורגולציה, דרישות הלקוח, רמת הסיכון וסוגי הפגמים הצפויים, התיעוד הקיים, הידע והניסיון של הבודקים, הזמן והתקציב, ומודל הפיתוח. בדרך כלל משלבים כמה טכניקות.</p>
+<h2 id="c4-3">4.2 טכניקות קופסה שחורה</h2>
+<h3 id="c4-4">4.2.1 חלוקה לקבוצות שקילות (Equivalence Partitioning — EP)</h3>
+<p>מחלקים את הנתונים לקבוצות (מחיצות) שהמערכת אמורה לטפל בהן <strong>באותו אופן</strong>, ובודקים <strong>ערך אחד מכל קבוצה</strong>. ההנחה: אם ערך אחד בקבוצה עובד — גם השאר יעבדו.
+- יש <strong>קבוצות חוקיות</strong> (ערכים שהמערכת צריכה לקבל) ו<strong>קבוצות לא חוקיות</strong> (ערכים שהיא צריכה לדחות).
+- הקבוצות לא חופפות ולא ריקות.
+- <strong>כיסוי</strong> = מספר הקבוצות שנבדקו ÷ מספר כל הקבוצות.
+- ערכים לא חוקיים בודקים <strong>אחד-אחד</strong>, כדי שערך לא חוקי אחד לא יסתיר אחר.</p>
+<p><strong>דוגמה:</strong> שדה גיל מקבל מספרים שלמים 18–65.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>קבוצה</th>
+<th>טווח</th>
+<th>ערך מייצג</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>לא חוקית תחתונה</td>
+<td>17 ומטה</td>
+<td>10</td>
+</tr>
+<tr>
+<td>חוקית</td>
+<td>18–65</td>
+<td>30</td>
+</tr>
+<tr>
+<td>לא חוקית עליונה</td>
+<td>66 ומעלה</td>
+<td>70</td>
+</tr>
+</tbody>
+</table></div>
+<p>שלוש קבוצות ← <strong>3 מקרי בדיקה</strong> ל-100% כיסוי.</p>
+<h3 id="c4-5">4.2.2 ניתוח ערכי קצה (Boundary Value Analysis — BVA)</h3>
+<p>שיטה משלימה ל-EP: בודקים את <strong>הגבולות</strong> של קבוצות שקילות <strong>מסודרות</strong> (מספרים, תאריכים, אורכים). הסיבה: מפתחים טועים לעיתים קרובות בגבולות — למשל ‎&lt;‎ במקום ‎&lt;=‎.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>שיטה</th>
+<th>מה בודקים בכל גבול</th>
+<th>בשדה גיל 18–65</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>דו-ערכית (2-value)</td>
+<td>ערך הגבול והשכן הקרוב מעברו</td>
+<td>17, 18, 65, 66 — <strong>4 ערכים</strong></td>
+</tr>
+<tr>
+<td>תלת-ערכית (3-value)</td>
+<td>ערך הגבול ושני שכניו</td>
+<td>17, 18, 19, 64, 65, 66 — <strong>6 ערכים</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>השיטה התלת-ערכית יסודית יותר ויכולה לחשוף פגמים שהדו-ערכית מפספסת (למשל ‎x == 18‎ במקום ‎x &gt;= 18‎).</p>
+<div class="exam">שאלות BVA ו-EP הן הנפוצות ביותר בבחינה. תמיד לזהות קודם את כל הקבוצות ואת הגבולות, ורק אז לספור.</div>
+
+<h3 id="c4-6">4.2.3 טבלאות החלטה (Decision Tables)</h3>
+<p>מתאימות לכללים עסקיים עם <strong>צירופים של תנאים</strong>. בטבלה: שורות לתנאים ולפעולות, ועמודה לכל צירוף (כלל). עם <strong>n תנאים בוליאניים</strong> יש <strong>2ⁿ</strong> צירופים.</p>
+<p><strong>דוגמה מהקורס — ביטוח דירה:</strong>
+- C1: דירה קטנה (פחות מ-2 חדרים); C2: דירה גדולה (יותר מ-5 חדרים); C3: מותקנת אזעקה.
+- A1: שיעור ביטוח נמוך (אם הדירה קטנה <strong>או</strong> שיש אזעקה); A2: שיעור ביטוח גבוה (אם הדירה גדולה).
+- 3 תנאים ← 2³ = <strong>8 כללים</strong>. חלק מהצירופים בלתי אפשריים (דירה לא יכולה להיות גם קטנה וגם גדולה) — מסמנים אותם ומשמיטים.</p>
+<p><strong>כיסוי טבלת החלטה</strong> = הכללים שנבדקו ÷ כל הכללים האפשריים (אחרי מיזוג או השמטה של צירופים לא אפשריים). טבלאות החלטה חושפות גם <strong>פערים וסתירות בדרישות</strong> — צירופים שהדרישה לא מגדירה.</p>
+<h3 id="c4-7">4.2.4 מעבר בין מצבים (State Transition Testing)</h3>
+<p>מתאים כשהתגובה של המערכת תלויה ב<strong>מצב הנוכחי</strong> וב<strong>אירועים שקרו קודם</strong>. מתארים את המערכת בתרשים או בטבלת מצבים: מצבים, אירועים, מעברים, תנאים (Guards) ופעולות.</p>
+<p><strong>דוגמה:</strong> כניסה עם קוד: שלושה ניסיונות שגויים ← החשבון ננעל. מצבים: "ממתין לקוד", "ניסיון שני", "ניסיון שלישי", "נעול", "מחובר".</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>רמת כיסוי</th>
+<th>מה נדרש</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>כל המצבים (All States)</td>
+<td>לבקר בכל מצב לפחות פעם אחת — הכי חלש</td>
+</tr>
+<tr>
+<td>מעברים חוקיים (Valid Transitions, ‏0-switch)</td>
+<td>לבצע כל מעבר חוקי לפחות פעם אחת — הנפוץ ביותר</td>
+</tr>
+<tr>
+<td>כל המעברים (All Transitions)</td>
+<td>כל המעברים החוקיים, <strong>וגם</strong> ניסיון לבצע מעברים לא חוקיים — כל תא בטבלת המצבים</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="c4-8">4.3 טכניקות קופסה לבנה</h2>
+<p>הטכניקות מבוססות על <strong>תרשים זרימה (Control Flow)</strong> של הקוד: צמתים להצהרות ולהחלטות, וקשתות למעברים. כדאי להכיר גם את סוגי הלולאות (while, ‏do-while, ‏for), כי הן יוצרות ענפים.</p>
+<h3 id="c4-9">4.3.1 כיסוי הצהרות (Statement Coverage)</h3>
+<p><strong>כיסוי הצהרות</strong> = ההצהרות שהורצו ÷ כל ההצהרות ההרצתיות בקוד. 100% אומר שכל שורה הורצה לפחות פעם אחת — אבל לא שכל ההחלטות נבדקו בשני הכיוונים.</p>
+<h3 id="c4-10">4.3.2 כיסוי ענפים (Branch Coverage)</h3>
+<p><strong>ענף</strong> הוא מעבר שליטה — מותנה (תוצאת "אמת" או "שקר" של החלטה) או לא מותנה. <strong>כיסוי ענפים</strong> = הענפים שהורצו ÷ כל הענפים.</p>
+<p><strong>דוגמה:</strong> "אם a&gt;10 אז x=1. אם b&gt;5 אז y=2." (בלי else)</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>מטרה</th>
+<th>מינימום בדיקות</th>
+<th>איך</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100% כיסוי הצהרות</td>
+<td><strong>1</strong></td>
+<td>a=11, ‏b=6 — שתי ההצהרות רצות</td>
+</tr>
+<tr>
+<td>100% כיסוי ענפים</td>
+<td><strong>2</strong></td>
+<td>בדיקה עם שני התנאים "אמת" + בדיקה עם שני התנאים "שקר"</td>
+</tr>
+</tbody>
+</table></div>
+<div class="exam">100% כיסוי ענפים מבטיח 100% כיסוי הצהרות — ולא להפך.</div>
+
+<h3 id="c4-11">4.3.3 הערך של בדיקות קופסה לבנה</h3>
+<ul>
+<li>מדידה <strong>אובייקטיבית</strong> של מה שנבדק בקוד, וחשיפת קוד שלא נבדק;</li>
+<li>אפשר להשתמש בהן גם בבדיקות סטטיות (למשל בסקירת קוד);</li>
+<li><strong>חולשה:</strong> הן לא יכולות לגלות <strong>דרישות שלא מומשו כלל</strong> — אם הקוד חסר, אין ענף שיחשוף את החוסר. לכן משלבים אותן עם קופסה שחורה.</li>
+</ul>
+<h2 id="c4-12">4.4 טכניקות מבוססות ניסיון</h2>
+<h3 id="c4-13">4.4.1 ניחוש שגיאות (Error Guessing)</h3>
+<p>צופים מראש <strong>טעויות, פגמים וכשלים</strong> על סמך ניסיון — מה השתבש בעבר, אילו טעויות מפתחים נוטים לעשות — ומעצבים בדיקות שיחשפו אותם. גישה שיטתית: <strong>מתקפת תקלות (Fault Attack)</strong> — בונים רשימה של תקלות אפשריות ועוברים עליה. דוגמאות: שדה ריק, חלוקה באפס, קלט ארוך מדי, תווים מיוחדים, תאריך 29 בפברואר.</p>
+<h3 id="c4-14">4.4.2 בדיקות חוקרות (Exploratory Testing)</h3>
+<p>עיצוב, ביצוע, למידה והערכה <strong>במקביל</strong> — הבודק לומד את המערכת תוך כדי בדיקה. לרוב עובדים ב<strong>מפגשים מוגבלים בזמן (Session-based)</strong> עם <strong>אמנה (Test Charter)</strong> שמגדירה מטרה והיקף, ומתעדים את הממצאים. שימושי במיוחד כשהמפרט דל, כשיש לחץ זמן, או כהשלמה לטכניקות פורמליות.</p>
+<h3 id="c4-15">4.4.3 בדיקות מבוססות רשימת תיוג (Checklist-based)</h3>
+<p>הבודק מעצב ומבצע בדיקות לפי <strong>רשימה של תנאים לבדיקה</strong> שנבנתה מניסיון, מהבנת מה שחשוב למשתמשים ומהסיבות לכשלים. הרשימה צריכה להתעדכן — אחרת היא נשחקת (פרדוקס ההדברה).</p>
+<h2 id="c4-16">4.5 גישות בדיקה מבוססות שיתוף פעולה</h2>
+<h3 id="c4-17">4.5.1 כתיבה משותפת של סיפורי משתמש</h3>
+<p>סיפור משתמש מורכב משלושה רכיבים — <strong>3C</strong>:
+- <strong>כרטיס (Card)</strong> — תיאור קצר: "כ[תפקיד] אני רוצה [יכולת] כדי ש[תועלת]";
+- <strong>שיחה (Conversation)</strong> — הסבר והבנה משותפת בין בעלי העניין;
+- <strong>אישור (Confirmation)</strong> — קריטריוני הקבלה.</p>
+<p>כותבים אותם יחד — נציג העסק, המפתח והבודק — לפעמים בסדנה של "שלושת האמיגוס".</p>
+<h3 id="c4-18">4.5.2 קריטריוני קבלה</h3>
+<p>התנאים שבהם המימוש חייב לעמוד כדי שהסיפור יתקבל. שני פורמטים נפוצים:
+- <strong>מוכוון תרחיש</strong> — Given / When / Then (כמו ב-BDD);
+- <strong>מוכוון כללים</strong> — רשימת כללים או תבליטים, או טבלת קלט-פלט.</p>
+<h3 id="c4-19">4.5.3 פיתוח מונחה בדיקות קבלה (ATDD)</h3>
+<p>גישת בדיקות תחילה: הצוות והלקוח גוזרים מקריטריוני הקבלה מקרי בדיקה <strong>לפני המימוש</strong>. מתחילים בבדיקות חיוביות, ממשיכים לשליליות ולמאפיינים לא פונקציונליים. הבדיקות כתובות כך שבעלי העניין מבינים אותן, ולעיתים הופכות לבדיקות אוטומטיות.</p>
+<h2 id="c4-20">דגשים לבחינה</h2>
+<ul>
+<li>שלוש קטגוריות: קופסה שחורה, קופסה לבנה, מבוססות ניסיון (ובנוסף — גישות שיתוף פעולה).</li>
+<li>EP: ערך אחד מכל קבוצה; לספור גם קבוצות לא חוקיות.</li>
+<li>BVA דו-ערכי: גבול + שכן מבחוץ; תלת-ערכי: גבול + שני שכנים.</li>
+<li>טבלת החלטה: 2ⁿ צירופים לתנאים בוליאניים; כיסוי = עמודות שנבדקו.</li>
+<li>מעבר בין מצבים: כל המצבים ⊂ מעברים חוקיים ⊂ כל המעברים (כולל לא חוקיים).</li>
+<li>כיסוי ענפים חזק יותר מכיסוי הצהרות ומכיל אותו.</li>
+<li>קופסה לבנה לא מוצאת דרישות שלא מומשו.</li>
+<li>3C: כרטיס, שיחה, אישור. ATDD: בדיקות מקריטריוני הקבלה לפני הקוד.</li>
+</ul>
+<h2 id="c4-21">מושגים והסברים</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>מושג</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Equivalence Partitioning — קבוצות שקילות</td>
+<td>חלוקת הנתונים לקבוצות שמטופלות באותו אופן, ובדיקת ערך מכל קבוצה</td>
+</tr>
+<tr>
+<td>Boundary Value Analysis — ערכי קצה</td>
+<td>בדיקת הגבולות של קבוצות מסודרות</td>
+</tr>
+<tr>
+<td>Decision Table — טבלת החלטה</td>
+<td>טבלה של צירופי תנאים והפעולות שנובעות מהם</td>
+</tr>
+<tr>
+<td>State Transition — מעבר בין מצבים</td>
+<td>בדיקת מערכת שההתנהגות שלה תלויה במצב ובאירועים</td>
+</tr>
+<tr>
+<td>0-switch Coverage</td>
+<td>כיסוי כל המעברים החוקיים הבודדים</td>
+</tr>
+<tr>
+<td>Control Flow — תרשים זרימה</td>
+<td>ייצוג של מבנה השליטה בקוד</td>
+</tr>
+<tr>
+<td>Statement Coverage — כיסוי הצהרות</td>
+<td>אחוז ההצהרות שהורצו</td>
+</tr>
+<tr>
+<td>Branch Coverage — כיסוי ענפים</td>
+<td>אחוז הענפים (אמת ושקר) שהורצו</td>
+</tr>
+<tr>
+<td>Error Guessing — ניחוש שגיאות</td>
+<td>עיצוב בדיקות לפי טעויות צפויות, על סמך ניסיון</td>
+</tr>
+<tr>
+<td>Fault Attack — מתקפת תקלות</td>
+<td>עבודה שיטתית לפי רשימת תקלות אפשריות</td>
+</tr>
+<tr>
+<td>Exploratory Testing — בדיקות חוקרות</td>
+<td>עיצוב, ביצוע ולמידה במקביל</td>
+</tr>
+<tr>
+<td>Test Charter — אמנת בדיקה</td>
+<td>מטרה והיקף של מפגש בדיקות חוקרות</td>
+</tr>
+<tr>
+<td>Checklist-based Testing</td>
+<td>בדיקות לפי רשימת תנאים מבוססת ניסיון</td>
+</tr>
+<tr>
+<td>3C — Card, Conversation, Confirmation</td>
+<td>שלושת הרכיבים של סיפור משתמש</td>
+</tr>
+<tr>
+<td>Acceptance Criteria — קריטריוני קבלה</td>
+<td>התנאים לקבלת סיפור משתמש</td>
+</tr>
+<tr>
+<td>ATDD</td>
+<td>פיתוח מונחה בדיקות קבלה</td>
+</tr>
+<tr>
+<td>Coverage — כיסוי</td>
+<td>המידה שבה הבדיקות מכסות פריטים מסוימים, באחוזים</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="c4-22">בקצרה — במילים פשוטות</h2>
+<div class="plain">
+<p>במקום לבדוק כל ערך אפשרי, מחלקים את הערכים לקבוצות שמתנהגות אותו דבר ובודקים נציג מכל קבוצה. בנוסף בודקים את הגבולות — כי שם המפתחים טועים הכי הרבה. כשיש כמה תנאים שמשפיעים יחד על התוצאה, בונים טבלה של כל הצירופים. וכשהמערכת "זוכרת" מה קרה קודם — כמו נעילה אחרי שלוש סיסמאות שגויות — משרטטים את המצבים והמעברים.</p>
+<p>כשמסתכלים על הקוד עצמו, מודדים כמה ממנו הורץ: כל שורה (הצהרות), או כל כיוון של כל "אם" (ענפים). זה מראה מה לא נבדק — אבל לא יגלה דבר שבכלל לא נכתב.</p>
+<p>והניסיון של הבודק חשוב לא פחות: לנחש איפה יהיו באגים, לחקור את המערכת בחופשיות, לעבוד לפי רשימת תיוג — ולשבת עם הלקוח והמפתחים כדי להסכים מראש מה נחשב "עובד".</p>
+</div></section><section class="ch" id="ch5"><h1 id="c5-1">פרק 5 — ניהול בדיקות</h1>
+<p class="en">Managing the Test Activities</p>
+
+<p>בדיקות טובות צריכות ניהול: תוכנית, הערכת מאמץ, סדר עדיפויות, ניהול סיכונים, מעקב ודיווח, וטיפול מסודר בפגמים. הפרק עוסק בתכנון הבדיקות, בניהול סיכונים, בניטור ובקרה, בניהול תצורה ובניהול פגמים.</p>
+<h2 id="c5-2">5.1 תכנון בדיקות</h2>
+<h3 id="c5-3">5.1.1 מטרה ותוכן של תוכנית הבדיקות</h3>
+<p><strong>תוכנית הבדיקות (Test Plan)</strong> מתארת את המטרות, המשאבים והתהליכים של פרויקט הבדיקות. היא מתעדת את האמצעים ולוח הזמנים להשגת המטרות, עוזרת לוודא שהבדיקות יעמדו בקריטריונים, משמשת בסיס לתקשורת עם הצוות ובעלי העניין, ומראה שהבדיקות יתנהלו לפי המדיניות והאסטרטגיה של הארגון.</p>
+<p>תוכן אופייני:
+- <strong>הקשר הבדיקות</strong> — היקף, מטרות, אילוצים ובסיס הבדיקות;
+- <strong>הנחות ואילוצים</strong>;
+- <strong>בעלי עניין</strong> — תפקידים ואחריות;
+- <strong>תקשורת</strong> — אופן ותדירות הדיווח;
+- <strong>רישום סיכונים</strong> — סיכוני מוצר ופרויקט;
+- <strong>גישת הבדיקות</strong> — רמות, סוגים, טכניקות, תוצרים, קריטריוני כניסה ויציאה, עצמאות, מדדים ונתונים;
+- <strong>תקציב ולוח זמנים</strong>.</p>
+<h3 id="c5-4">5.1.2 תרומת הבודק לתכנון איטרציה ושחרור</h3>
+<ul>
+<li><strong>בתכנון שחרור (Release Planning):</strong> משתתף בכתיבת סיפורי משתמש וקריטריוני קבלה בני-בדיקה, בניתוח סיכוני הפרויקט והאיכות, בהערכת מאמץ הבדיקות ובתכנון גישת הבדיקות לשחרור.</li>
+<li><strong>בתכנון איטרציה:</strong> משתתף בניתוח הסיכונים המפורט של הסיפורים, בבדיקת יכולת הבדיקה שלהם, בפירוק למשימות בדיקה ובהערכת המאמץ.</li>
+</ul>
+<h3 id="c5-5">5.1.3 קריטריוני כניסה ויציאה</h3>
+<ul>
+<li><strong>קריטריוני כניסה</strong> — מתי אפשר להתחיל פעילות: זמינות משאבים, תוצרים וסביבה, ורמת איכות התחלתית (למשל: בדיקות העשן עברו).</li>
+<li><strong>קריטריוני יציאה</strong> — מתי אפשר להכריז שהפעילות הסתיימה: רמת כיסוי שהושגה, מספר פגמים פתוחים לפי חומרה, צפיפות פגמים, וכל הבדיקות המתוכננות בוצעו.</li>
+</ul>
+<p>באג׳ייל: <strong>Definition of Ready</strong> הוא המקבילה לקריטריוני כניסה לסיפור, ו-<strong>Definition of Done</strong> הוא המקבילה לקריטריוני יציאה.</p>
+<div class="exam">גם אזילת התקציב או הזמן יכולה לסיים את הבדיקות — בהסכמת בעלי העניין, ובהבנת הסיכון שנותר.</div>
+
+<h3 id="c5-6">5.1.4 טכניקות הערכת מאמץ</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>טכניקה</th>
+<th>איך עובדת</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>הערכה לפי יחסים (Ratios)</td>
+<td>לפי נתונים היסטוריים בארגון, למשל יחס מאמץ פיתוח למאמץ בדיקות</td>
+</tr>
+<tr>
+<td>אקסטרפולציה (Extrapolation)</td>
+<td>מדידה בתחילת הפרויקט הנוכחי, והערכת ההמשך לפיה</td>
+</tr>
+<tr>
+<td>Wideband Delphi</td>
+<td>מומחים מעריכים כל אחד לבד, דנים בפערים וחוזרים עד הסכמה. גרסה אג׳ילית: <strong>Planning Poker</strong></td>
+</tr>
+<tr>
+<td>הערכה תלת-נקודתית (Three-point)</td>
+<td>שלוש הערכות: אופטימית (a), הכי סבירה (m), פסימית (b)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>הנוסחה התלת-נקודתית:</strong> <code>E = (a + 4m + b) / 6</code>, וסטיית התקן <code>SD = (b − a) / 6</code>.</p>
+<p><strong>דוגמה:</strong> <code>a = 6</code>, <code>m = 9</code>, <code>b = 18</code> ימים ← <code>E = (6 + 36 + 18) / 6 = 10</code> ימים, <code>SD = (18 − 6) / 6 = 2</code> ← הערכה של <strong>10 ± 2 ימים</strong>.</p>
+<h3 id="c5-7">5.1.5 תעדוף מקרי בדיקה</h3>
+<ul>
+<li><strong>מבוסס סיכונים</strong> — קודם הבדיקות שמכסות את הסיכונים החשובים ביותר;</li>
+<li><strong>מבוסס כיסוי</strong> — קודם הבדיקות שמשיגות את הכיסוי הגבוה ביותר (למשל כיסוי הצהרות);</li>
+<li><strong>מבוסס דרישות</strong> — לפי סדר העדיפות של הדרישות שבעלי העניין קבעו.</li>
+</ul>
+<p>בפועל צריך להתחשב גם ב<strong>תלויות</strong> בין מקרי בדיקה ובזמינות משאבים — לפעמים חייבים להריץ בדיקה בעדיפות נמוכה קודם.</p>
+<h3 id="c5-8">5.1.6 פירמידת הבדיקות</h3>
+<p><strong>פירמידת הבדיקות</strong> מנחה איך לחלק את מאמץ האוטומציה: <strong>בבסיס</strong> — הרבה בדיקות קטנות, מהירות ומבודדות (יחידה); <strong>באמצע</strong> — בדיקות אינטגרציה ושירותים; <strong>בראש</strong> — מעט בדיקות גדולות ואיטיות מקצה לקצה (ממשק משתמש). ככל שעולים בפירמידה — הבדיקות איטיות, יקרות ושבירות יותר.</p>
+<h3 id="c5-9">5.1.7 רבעי הבדיקות (Testing Quadrants)</h3>
+<p>מודל של בריאן מריק שמחלק את סוגי הבדיקות לפי שני צירים: <strong>מוכוון טכנולוגיה מול מוכוון עסק</strong>, ו<strong>תמיכה בצוות מול ביקורת המוצר</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>רבע</th>
+<th>מה כולל</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1 — טכנולוגיה, תמיכה בצוות</td>
+<td>בדיקות רכיבים ואינטגרציה, לרוב אוטומטיות ו-CI</td>
+</tr>
+<tr>
+<td>Q2 — עסק, תמיכה בצוות</td>
+<td>בדיקות פונקציונליות, סיפורי משתמש, אבות טיפוס, סימולציות</td>
+</tr>
+<tr>
+<td>Q3 — עסק, ביקורת המוצר</td>
+<td>בדיקות חוקרות, שימושיות, קבלת משתמשים — לרוב ידניות</td>
+</tr>
+<tr>
+<td>Q4 — טכנולוגיה, ביקורת המוצר</td>
+<td>ביצועים, אבטחה ומאפיינים לא פונקציונליים — לרוב בכלים</td>
+</tr>
+</tbody>
+</table></div>
+<p>הרבעים עוזרים לוודא שכל סוגי הבדיקות הנדרשים מכוסים, ולתקשר את זה לבעלי העניין.</p>
+<h2 id="c5-10">5.2 ניהול סיכונים</h2>
+<h3 id="c5-11">5.2.1 הגדרת סיכון ומאפייניו</h3>
+<p><strong>סיכון</strong> הוא אירוע עתידי שעלול להתרחש ולגרום לתוצאה שלילית. רמת הסיכון נקבעת לפי שני גורמים: <strong>סבירות</strong> (הסיכוי שיתממש) ו<strong>השפעה</strong> (הנזק אם יתממש). אפשר לבטא את זה כ: <strong>רמת סיכון = סבירות × השפעה</strong>.</p>
+<h3 id="c5-12">5.2.2 סיכוני פרויקט וסיכוני מוצר</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>סיכוני פרויקט</th>
+<th>סיכוני מוצר (איכות)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>נוגעים לניהול ולביצוע הפרויקט</td>
+<td>נוגעים לאיכות המוצר</td>
+</tr>
+<tr>
+<td>ארגוניים: עיכובים, הערכות שגויות, קיצוץ</td>
+<td>פונקציונליות חסרה או שגויה</td>
+</tr>
+<tr>
+<td>אנשים: חוסר כישורים, קונפליקטים, תקשורת</td>
+<td>חישובים שגויים, כשלים בזמן ריצה</td>
+</tr>
+<tr>
+<td>טכניים: זחילת היקף, תמיכת כלים</td>
+<td>ארכיטקטורה לקויה, ביצועים נמוכים</td>
+</tr>
+<tr>
+<td>ספקים: ספק שלא מספק, פשיטת רגל</td>
+<td>חוויית משתמש גרועה, פרצות אבטחה</td>
+</tr>
+<tr>
+<td>משפיעים על לוח הזמנים, התקציב וההיקף</td>
+<td>עלולים להוביל לאי-שביעות רצון, הפסד הכנסות, נזק ואף פגיעה בבני אדם</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c5-13">5.2.3 ניתוח סיכוני מוצר</h3>
+<p>ניתוח הסיכונים כולל <strong>זיהוי</strong> (מה יכול להשתבש — בעזרת סיעור מוחות, סדנאות, ראיונות וניתוח היסטוריה) ו<strong>הערכה</strong> (סיווג, סבירות, השפעה ורמת הסיכון). הערכה יכולה להיות כמותית (מספרים) או איכותית (מטריצת סיכון: נמוך / בינוני / גבוה).</p>
+<p><strong>תוצאות הניתוח משפיעות על:</strong> היקף הבדיקות, רמות וסוגי הבדיקה, הטכניקות והכיסוי, הערכת המאמץ, סדר העדיפויות, והצורך בפעילויות נוספות שאינן בדיקות.</p>
+<h3 id="c5-14">5.2.4 בקרת סיכוני מוצר</h3>
+<ul>
+<li><strong>הפחתת סיכונים (Mitigation)</strong> — פעולות שמקטינות את הסיכון: בחירת בודקים מנוסים, רמת עצמאות מתאימה, סקירות וניתוח סטטי, טכניקות וכיסוי מתאימים, בדיקות מוקדמות ובדיקות רגרסיה.</li>
+<li><strong>ניטור סיכונים (Monitoring)</strong> — מעקב שהפעולות אפקטיביות, וזיהוי סיכונים חדשים.</li>
+</ul>
+<p>אפשרויות תגובה נוספות: <strong>קבלת הסיכון</strong>, <strong>העברתו</strong> לגורם אחר, או <strong>תוכנית מגירה</strong>.</p>
+<h2 id="c5-15">5.3 ניטור, בקרה והשלמת הבדיקות</h2>
+<h3 id="c5-16">5.3.1 מדדים בבדיקות</h3>
+<ul>
+<li><strong>התקדמות הפרויקט</strong> — עמידה במשימות, מאמץ ועלות;</li>
+<li><strong>התקדמות הבדיקות</strong> — מקרי בדיקה שהוכנו, הורצו, עברו ונכשלו;</li>
+<li><strong>איכות המוצר</strong> — זמינות, זמני תגובה, זמן ממוצע לכשל;</li>
+<li><strong>פגמים</strong> — מספר ואחוזים לפי חומרה ועדיפות, צפיפות פגמים, אחוז גילוי;</li>
+<li><strong>סיכונים</strong> — הסיכון שנותר;</li>
+<li><strong>כיסוי</strong> — דרישות, קוד וסיכונים שכוסו;</li>
+<li><strong>עלות</strong> — עלות הבדיקות ועלות האיכות.</li>
+</ul>
+<p><strong>ניטור</strong> אוסף מידע ומשווה לתוכנית; <strong>בקרה</strong> משתמשת בו כדי לנקוט פעולות מתקנות: תעדוף מחדש, הוספת משאבים, שינוי לוח הזמנים, או בדיקה מחודשת של קריטריוני כניסה ויציאה.</p>
+<h3 id="c5-17">5.3.2 דוחות בדיקה</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>דוח</th>
+<th>מתי</th>
+<th>תוכן אופייני</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>דוח התקדמות (Test Progress Report)</td>
+<td>באופן שוטף — יומי, שבועי או בסוף איטרציה</td>
+<td>תקופת הדיווח, התקדמות מול התוכנית, חסמים, מדדים, סיכונים חדשים, תוכנית לתקופה הבאה</td>
+</tr>
+<tr>
+<td>דוח סיכום (Test Completion Report)</td>
+<td>בסוף רמה, איטרציה או פרויקט</td>
+<td>סיכום מה נבדק, הערכת איכות המוצר, סטיות מהתוכנית, פגמים פתוחים, סיכונים שנותרו, לקחים</td>
+</tr>
+</tbody>
+</table></div>
+<p>הדוח מותאם ל<strong>קהל</strong>: הנהלה צריכה תמונה מסכמת והחלטות; הצוות צריך פירוט טכני.</p>
+<h3 id="c5-18">5.3.3 העברת מידע על סטטוס הבדיקות</h3>
+<p>אפשר לתקשר בעל פה, ב-Dashboard (למשל לוחות CI, לוחות משימות או גרף Burn-down), בערוצים אלקטרוניים, בתיעוד מקוון או בדוחות רשמיים. הבחירה תלויה בצורכי בעלי העניין, ולעיתים משלבים כמה ערוצים.</p>
+<h2 id="c5-19">5.4 ניהול תצורה (Configuration Management)</h2>
+<p>ניהול תצורה <strong>מזהה, מבקר ועוקב</strong> אחרי גרסאות של כל פריטי התצורה — קוד, Testware, דרישות, סביבות ותלויות. כך אפשר לשחזר בדיוק <strong>מה נבדק, באיזו גרסה ובאיזו סביבה</strong>, ולשמור על עקיבות. ב-DevOps ניהול התצורה בדרך כלל אוטומטי, כחלק מה-Pipeline.</p>
+<h2 id="c5-20">5.5 ניהול פגמים</h2>
+<p>כל אנומליה שמתגלה מדווחת ומטופלת בתהליך מסודר — מדיווח ועד סגירה. חלק מהאנומליות הן לא פגמים אמיתיים: <strong>תוצאה חיובית שגויה (False Positive)</strong> — הבדיקה נכשלה אבל הבעיה בבדיקה עצמה או בסביבה.</p>
+<p><strong>מטרות דוח פגם:</strong>
+- לתת למפתחים מספיק מידע כדי לשחזר ולתקן;
+- לאפשר מעקב אחרי איכות המוצר;
+- לספק רעיונות לשיפור תהליכי הפיתוח והבדיקות.</p>
+<p><strong>תוכן אופייני של דוח פגם:</strong> מזהה, כותרת ותיאור קצר, תאריך ומדווח, פריט הבדיקה וסביבת הבדיקה, הקשר (מקרה הבדיקה, פעילות הבדיקה), צעדים לשחזור, תוצאה צפויה ותוצאה בפועל, <strong>חומרה</strong>, <strong>עדיפות</strong>, סטטוס, ראיות (צילום מסך, לוג) והפניות.</p>
+<p><strong>חומרה מול עדיפות:</strong>
+- <strong>חומרה (Severity)</strong> — מידת ההשפעה של הפגם על המערכת;
+- <strong>עדיפות (Priority)</strong> — כמה דחוף לתקן אותו.</p>
+<p>דוגמה: שגיאת כתיב בלוגו בעמוד הבית — חומרה נמוכה, עדיפות גבוהה. קריסה בתכונה נדירה שכמעט לא בשימוש — חומרה גבוהה, ייתכן שעדיפות נמוכה יותר.</p>
+<div class="exam">ממצאי בדיקה צריכים להיות עובדתיים — דוח פגם מתאר את הבעיה, לא את האדם שגרם לה.</div>
+
+<h2 id="c5-21">דגשים לבחינה</h2>
+<ul>
+<li>תוכנית בדיקות: הקשר, הנחות, בעלי עניין, תקשורת, סיכונים, גישה, תקציב ולוח זמנים.</li>
+<li>כניסה = מתי מתחילים; יציאה = מתי מסיימים. DoR ו-DoD באג׳ייל.</li>
+<li>ארבע טכניקות הערכה; לדעת לחשב <code>(a + 4m + b) / 6</code> ו-<code>(b − a) / 6</code>.</li>
+<li>תעדוף: לפי סיכון, כיסוי או דרישות — תוך התחשבות בתלויות.</li>
+<li>פירמידה: הרבה בדיקות יחידה, מעט מקצה לקצה. רבעים: טכנולוגיה/עסק × תמיכה/ביקורת.</li>
+<li>סיכון = סבירות × השפעה. להבדיל בין סיכון פרויקט לסיכון מוצר.</li>
+<li>ניטור אוסף מידע; בקרה מתקנת.</li>
+<li>דוח התקדמות — שוטף; דוח סיכום — בסוף.</li>
+<li>ניהול תצורה מאפשר לשחזר מה נבדק.</li>
+<li>חומרה = השפעה; עדיפות = דחיפות.</li>
+</ul>
+<h2 id="c5-22">מושגים והסברים</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>מושג</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test Plan — תוכנית בדיקות</td>
+<td>מסמך שמתאר מטרות, גישה, משאבים ולוח זמנים</td>
+</tr>
+<tr>
+<td>Entry Criteria — קריטריוני כניסה</td>
+<td>התנאים להתחלת פעילות</td>
+</tr>
+<tr>
+<td>Exit Criteria — קריטריוני יציאה</td>
+<td>התנאים לסיום פעילות</td>
+</tr>
+<tr>
+<td>Definition of Ready / Done</td>
+<td>המקבילות האג׳יליות לקריטריוני כניסה ויציאה</td>
+</tr>
+<tr>
+<td>Wideband Delphi / Planning Poker</td>
+<td>הערכת מאמץ מבוססת מומחים עד הסכמה</td>
+</tr>
+<tr>
+<td>Three-point Estimation</td>
+<td>הערכה עם אופטימי, סביר ופסימי</td>
+</tr>
+<tr>
+<td>Test Pyramid — פירמידת הבדיקות</td>
+<td>מודל לחלוקת האוטומציה בין רמות</td>
+</tr>
+<tr>
+<td>Testing Quadrants — רבעי הבדיקות</td>
+<td>חלוקת סוגי בדיקות לפי עסק/טכנולוגיה ותמיכה/ביקורת</td>
+</tr>
+<tr>
+<td>Risk — סיכון</td>
+<td>אירוע עתידי עם תוצאה שלילית אפשרית</td>
+</tr>
+<tr>
+<td>Risk Level — רמת סיכון</td>
+<td>שילוב של סבירות והשפעה</td>
+</tr>
+<tr>
+<td>Project Risk — סיכון פרויקט</td>
+<td>סיכון לניהול ולביצוע הפרויקט</td>
+</tr>
+<tr>
+<td>Product Risk — סיכון מוצר</td>
+<td>סיכון לאיכות המוצר</td>
+</tr>
+<tr>
+<td>Risk-based Testing</td>
+<td>בדיקות שהיקפן וסדרן נקבעים לפי ניתוח סיכונים</td>
+</tr>
+<tr>
+<td>Mitigation — הפחתת סיכון</td>
+<td>פעולות שמקטינות את הסיכון</td>
+</tr>
+<tr>
+<td>Test Monitoring / Control</td>
+<td>מעקב אחרי ההתקדמות / נקיטת פעולות מתקנות</td>
+</tr>
+<tr>
+<td>Test Progress Report — דוח התקדמות</td>
+<td>דיווח שוטף על מצב הבדיקות</td>
+</tr>
+<tr>
+<td>Test Completion Report — דוח סיכום</td>
+<td>סיכום הבדיקות בסוף שלב או פרויקט</td>
+</tr>
+<tr>
+<td>Configuration Management — ניהול תצורה</td>
+<td>זיהוי ומעקב אחרי גרסאות של כל הפריטים</td>
+</tr>
+<tr>
+<td>Defect Report — דוח פגם</td>
+<td>תיעוד של פגם לצורך שחזור, תיקון ומעקב</td>
+</tr>
+<tr>
+<td>Severity — חומרה</td>
+<td>מידת ההשפעה של הפגם</td>
+</tr>
+<tr>
+<td>Priority — עדיפות</td>
+<td>דחיפות התיקון</td>
+</tr>
+<tr>
+<td>False Positive — חיובי שגוי</td>
+<td>דיווח על פגם שבפועל אינו פגם במערכת</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="c5-23">בקצרה — במילים פשוטות</h2>
+<div class="plain">
+<p>לפני שבודקים — מתכננים: מה בודקים, איך, מי, כמה זמן ייקח, ומתי מתחילים ומסיימים. כדי להעריך זמן משתמשים בניסיון מפרויקטים קודמים, במדידה בתחילת הדרך, בהערכה משותפת של מומחים, או בשלוש הערכות — אופטימית, סבירה ופסימית.</p>
+<p>מכיוון שאי אפשר לבדוק הכול, מתחילים במה שהכי מסוכן: איפה הכי סביר שתהיה בעיה, ואיפה בעיה תעשה הכי הרבה נזק. במהלך העבודה עוקבים אחרי ההתקדמות, מתקנים כיוון כשצריך, ומדווחים לכל קהל בשפה שלו.</p>
+<p>וכשמוצאים באג — מתעדים אותו כך שכל אחד יוכל לשחזר אותו: מה עשינו, מה ציפינו שיקרה ומה קרה בפועל, כמה זה חמור וכמה זה דחוף. כך אפשר לתקן מהר, לעקוב אחרי האיכות וללמוד לפעם הבאה.</p>
+</div></section><section class="ch" id="ch6"><h1 id="c6-1">פרק 6 — כלי בדיקה</h1>
+<p class="en">Test Tools</p>
+
+<p>כלים יכולים לחסוך זמן רב, לשפר עקביות ולאפשר בדיקות שאי אפשר לבצע ידנית — אבל הם גם עולים כסף, דורשים תחזוקה ויוצרים ציפיות. הפרק הקצר האחרון עוסק בסוגי הכלים שתומכים בבדיקות, ובתועלות ובסיכונים של אוטומציה.</p>
+<h2 id="c6-2">6.1 כלים תומכי בדיקות</h2>
+<p>כלי בדיקה תומכים בפעילויות רבות בתהליך הבדיקות. הסילבוס מונה את הקטגוריות הבאות:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>קטגוריה</th>
+<th>למה משמשת</th>
+<th>דוגמאות לשימוש</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>כלי ניהול (Management)</td>
+<td>ניהול תהליך הבדיקות, דרישות, מקרי בדיקה, פגמים ותצורה</td>
+<td>ניהול מקרי בדיקה ועקיבות, ניהול פגמים, ניהול גרסאות</td>
+</tr>
+<tr>
+<td>כלי בדיקות סטטיות</td>
+<td>תמיכה בסקירות ובניתוח סטטי</td>
+<td>כלי סקירה, ניתוח סטטי של קוד ותקני קידוד</td>
+</tr>
+<tr>
+<td>כלי עיצוב ויישום בדיקות</td>
+<td>הפקת מקרי בדיקה, נתוני בדיקה ונהלים</td>
+<td>עיצוב מבוסס מודל, הכנת נתונים, BDD</td>
+</tr>
+<tr>
+<td>כלי ביצוע וכיסוי</td>
+<td>הרצה אוטומטית של בדיקות ומדידת כיסוי</td>
+<td>הרצת בדיקות אוטומטיות, רתמות בדיקה (Test Harness), מדידת כיסוי</td>
+</tr>
+<tr>
+<td>כלי בדיקות לא פונקציונליות</td>
+<td>בדיקות שקשה או אי אפשר לבצע ידנית</td>
+<td>בדיקות עומס וביצועים, אבטחה, נגישות</td>
+</tr>
+<tr>
+<td>כלי DevOps</td>
+<td>תמיכה ב-Pipeline ובאספקה רציפה</td>
+<td>CI/CD, בנייה אוטומטית, מעקב אחרי זרימת העבודה</td>
+</tr>
+<tr>
+<td>כלי שיתוף פעולה</td>
+<td>תקשורת בין חברי הצוות</td>
+<td>ניהול משימות, צ׳אט, ויקי</td>
+</tr>
+<tr>
+<td>כלי סטנדרטיזציה ופריסה</td>
+<td>הקמת סביבות עקביות ומהירות</td>
+<td>מכונות וירטואליות, קונטיינרים, וירטואליזציה של שירותים</td>
+</tr>
+<tr>
+<td>כל כלי אחר שעוזר</td>
+<td>למשל גיליון אלקטרוני</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c6-3">גישות לאוטומציית בדיקות</h3>
+<ul>
+<li><strong>לכידה והרצה חוזרת (Capture / Playback)</strong> — מקליטים פעולות של בודק ומריצים אותן שוב. מהיר להתחלה, אבל התסריטים <strong>שבירים</strong> — שינוי קטן בממשק שובר אותם, והתחזוקה יקרה.</li>
+<li><strong>מונחה נתונים (Data-driven)</strong> — תסריט אחד מורץ עם סטים שונים של נתונים מקובץ או מטבלה. מפרידים בין הלוגיקה לנתונים, וכך מוסיפים מקרים בלי לכתוב קוד.</li>
+<li><strong>מונחה מילות מפתח (Keyword-driven)</strong> — התסריטים בנויים ממילות מפתח שמייצגות פעולות עסקיות (למשל "התחברות"), כך שגם אנשים לא טכניים יכולים לכתוב בדיקות.</li>
+</ul>
+<h2 id="c6-4">6.2 תועלות וסיכונים של אוטומציה</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>תועלות</th>
+<th>סיכונים</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>חיסכון בזמן — הפחתת עבודה ידנית חוזרת (למשל רגרסיה)</td>
+<td>ציפיות לא מציאותיות מהכלי — פונקציונליות, קלות שימוש</td>
+</tr>
+<tr>
+<td>עקביות וחזרתיות — פחות טעויות אנוש</td>
+<td>הערכה חסרה של הזמן, העלות והמאמץ להטמעה, לתחזוקה ולהדרכה</td>
+</tr>
+<tr>
+<td>הערכה אובייקטיבית — כיסוי, מדדים שקשה לחשב ידנית</td>
+<td>שימוש בכלי כשבדיקה ידנית מתאימה יותר</td>
+</tr>
+<tr>
+<td>גישה קלה למידע על הבדיקות — סטטיסטיקות, גרפים, דוחות</td>
+<td>הסתמכות יתר על הכלי — התעלמות מחשיבה ביקורתית</td>
+</tr>
+<tr>
+<td>זמני ביצוע קצרים יותר — משוב מוקדם וזמן קצר יותר להגעה לשוק</td>
+<td>תלות בספק — שעלול להפסיק לתמוך או לצאת מהשוק</td>
+</tr>
+<tr>
+<td>יותר זמן לבודקים לעצב בדיקות חדשות ומעמיקות</td>
+<td>כלי קוד פתוח שננטש, או שדורש עדכונים תכופים</td>
+</tr>
+<tr>
+<td></td>
+<td>כלי שלא מתאים לפלטפורמת הפיתוח</td>
+</tr>
+<tr>
+<td></td>
+<td>כלי שלא עומד בדרישות רגולציה או בטיחות</td>
+</tr>
+</tbody>
+</table></div>
+<div class="exam">אוטומציה לא מחליפה את הבודקים. בדיקות חוקרות, שימושיות ותרחישים חדשים עדיין דורשים שיקול דעת אנושי.</div>
+
+<h3 id="c6-5">הטמעה נכונה של כלי</h3>
+<ul>
+<li><strong>הערכה</strong> של הצרכים, של התאמת הכלי לטכנולוגיה ולתהליכים, ושל העלות הכוללת (רישוי, תחזוקה, הדרכה);</li>
+<li><strong>פרויקט פיילוט</strong> — לימוד הכלי, בדיקת ההתאמה לתהליכים ולתשתית, הגדרת דרכי עבודה סטנדרטיות, והערכת עלות ותועלת;</li>
+<li><strong>הטמעה הדרגתית</strong> בארגון, עם הדרכה, תמיכה ואיסוף לקחים;</li>
+<li><strong>אחריות ובעלות ברורה</strong> על הכלי — מי מעדכן, מתחזק ותומך.</li>
+</ul>
+<h2 id="c6-6">דגשים לבחינה</h2>
+<ul>
+<li>להכיר את קטגוריות הכלים ולזהות כלי לפי התיאור.</li>
+<li>תועלות: זמן, עקביות, מדידה אובייקטיבית, משוב מהיר.</li>
+<li>סיכונים: ציפיות לא מציאותיות, הערכת חסר של תחזוקה, הסתמכות יתר, תלות בספק.</li>
+<li>תסריטי לכידה והרצה שבירים; Data-driven ו-Keyword-driven מקטינים את התחזוקה.</li>
+<li>לפני הטמעה רחבה — פיילוט.</li>
+</ul>
+<h2 id="c6-7">מושגים והסברים</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>מושג</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test Automation — אוטומציית בדיקות</td>
+<td>שימוש בכלים להרצת בדיקות ולבדיקת תוצאות</td>
+</tr>
+<tr>
+<td>Test Management Tool — כלי ניהול בדיקות</td>
+<td>ניהול מקרי בדיקה, דרישות, פגמים ועקיבות</td>
+</tr>
+<tr>
+<td>Static Analysis Tool — כלי ניתוח סטטי</td>
+<td>בדיקת קוד בלי להריץ אותו</td>
+</tr>
+<tr>
+<td>Coverage Tool — כלי כיסוי</td>
+<td>מדידת החלק מהקוד שהורץ בבדיקות</td>
+</tr>
+<tr>
+<td>Test Harness — רתמת בדיקות</td>
+<td>סביבה עם תותבים ודרייברים להרצת רכיב בבידוד</td>
+</tr>
+<tr>
+<td>Performance Testing Tool — כלי ביצועים</td>
+<td>יצירת עומס ומדידת זמני תגובה</td>
+</tr>
+<tr>
+<td>CI/CD Tool</td>
+<td>כלי לבנייה, בדיקה ופריסה אוטומטית בכל שינוי</td>
+</tr>
+<tr>
+<td>Containers / Virtualization</td>
+<td>הקמה מהירה ועקבית של סביבות בדיקה</td>
+</tr>
+<tr>
+<td>Capture / Playback — לכידה והרצה</td>
+<td>הקלטת פעולות והרצתן מחדש</td>
+</tr>
+<tr>
+<td>Data-driven Testing</td>
+<td>הפרדה בין לוגיקת הבדיקה לנתונים</td>
+</tr>
+<tr>
+<td>Keyword-driven Testing</td>
+<td>בדיקות שבנויות ממילות מפתח עסקיות</td>
+</tr>
+<tr>
+<td>Pilot Project — פרויקט פיילוט</td>
+<td>ניסיון מבוקר של כלי לפני הטמעה רחבה</td>
+</tr>
+<tr>
+<td>Vendor Lock-in — תלות בספק</td>
+<td>סיכון שהארגון תלוי בספק אחד</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="c6-8">בקצרה — במילים פשוטות</h2>
+<div class="plain">
+<p>יש כלים כמעט לכל דבר בבדיקות: לנהל את העבודה, לבדוק קוד בלי להריץ אותו, להריץ בדיקות אוטומטיות, למדוד כמה מהקוד נבדק, לייצר עומס של אלפי משתמשים, ולהקים סביבות בדיקה בלחיצת כפתור.</p>
+<p>כלי טוב חוסך זמן ועבודה חוזרת, ונותן נתונים מדויקים. אבל הוא עולה כסף, צריך ללמוד אותו ולתחזק אותו — ותסריטים שנבנו בלי מחשבה נשברים בכל שינוי קטן במסך.</p>
+<p>לכן לא קונים כלי "כי כולם משתמשים בו": בודקים אם הוא מתאים, מנסים אותו בפיילוט קטן, מדריכים את הצוות וקובעים מי אחראי עליו. והכי חשוב — הכלי עוזר לבודק, הוא לא מחליף את החשיבה שלו.</p>
+</div></section>
+</article>
+</div>
+<footer>כל הזכויות שמורות ל-NGQA ייעוץ והדרכה בבדיקות תוכנה · החומר לשימוש אישי של משתתפי הקורס בלבד<span class="ver">ספר מסכם <bdi dir="ltr">v1.0 · 01.12.2026</bdi></span></footer>
+<script>
+document.getElementById('prt').onclick=()=>window.print();
+if(/[?&]print=1/.test(location.search))(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>window.print(),600));
+const side=document.querySelector('.side'),det=side.querySelector('details');if(matchMedia('(max-width:900px)').matches)det.open=false;
+const fixTop=()=>{side.style.top=matchMedia('(max-width:900px)').matches?(document.querySelector('.bar').offsetHeight+6)+'px':''};fixTop();addEventListener('resize',fixTop);
+side.addEventListener('click',e=>{if(e.target.closest('a')&&matchMedia('(max-width:900px)').matches)det.open=false});
+const links=[...document.querySelectorAll('.side a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('on'));const a=map.get(e.target.id);if(a){a.classList.add('on');if(side.scrollHeight>side.clientHeight+4&&getComputedStyle(side).position==='sticky'){const y=a.offsetTop;if(y<side.scrollTop||y>side.scrollTop+side.clientHeight-30)side.scrollTop=y-side.clientHeight/2}}}})},{rootMargin:'-80px 0px -70% 0px'});
+document.querySelectorAll('article h1[id],article h2[id],article h3[id]').forEach(h=>{if(map.has(h.id))io.observe(h)});
+</script>
+</body>
+</html>
