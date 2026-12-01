@@ -24,6 +24,8 @@ ESC = {
 }
 XW = 'המונחים המקצועיים של הקורס בשני משחקים דיגיטליים: תשבץ הגדרות ותשחץ עם הגדרות היגיון. אפשר גם להדפיס.'
 
+BOOK = {'genai': 'NGQA-CT-GenAI-book.pdf', 'ctfl': 'NGQA-CTFL-book.pdf'}
+
 def quiz_info(cid):
     """(chapters, questions per chapter) of the course's review quiz, read from the built page; None if there is none."""
     p = ROOT / 'site/courses' / cid / 'quiz/index.html'
@@ -38,9 +40,10 @@ def cards(cid):
     def card(kind, title, text, links):
         acts = ''.join(f'<a{" class=\"pri\"" if i == 0 else ""} href="{h}"{x}>{t}</a>' for i, (t, h, x) in enumerate(links))
         out.append(f'      <div class="ax"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">{ICON[kind]}</svg></span><div><b>{title}</b><p>{text}</p><div class="acts">{acts}</div></div></div>')
-    if cid == 'genai':
+    bk = BOOK.get(cid)
+    if bk and (ROOT / 'site/courses' / cid / 'book/index.html').exists():
         card('book', 'ספר מסכם לקורס', 'כל החומר לפי פרקים ותתי-פרקים, עם מושגים והסברים בסוף כל פרק וסיכום במילים פשוטות.',
-             [('קריאה', 'book/', ''), ('הורדת PDF', 'pdf/NGQA-CT-GenAI-book.pdf', ' download="NGQA-CT-GenAI-book.pdf"'), ('הדפסה', 'book/?print=1', ' target="_blank" rel="noopener"')])
+             [('קריאה', 'book/', ''), ('הורדת PDF', f'pdf/{bk}', f' download="{bk}"'), ('הדפסה', 'book/?print=1', ' target="_blank" rel="noopener"')])
     pj = ROOT / 'site/courses' / cid / 'project'
     if (pj / 'smarttasks/index.html').exists():
         card('proj', 'פרויקט גמר', 'הנחיות הפרויקט, מסמך האפיון של SmartTasks (12 סיפורי משתמש — כל סטודנט בוחר 5) וסביבת בדיקות של המערכת להרצת הבדיקות ומציאת באגים.',
@@ -181,7 +184,7 @@ def info_html(cid):
     if nex: mats.append(f'{nex} תרגילים מעשיים עם פתרונות')
     if exams: mats.append(f'{"מבחן לדוגמא" if len(exams) == 1 else str(len(exams)) + " מבחנים לדוגמא"} במבנה הבחינה הרשמית')
     if projs: mats.append('פרויקט גמר עם הנחיות' + (', מסמך אפיון וסביבת בדיקות להרצה ולמציאת באגים' if (base / 'project').is_dir() else ''))
-    if cid == 'genai':
+    if (base / 'book/index.html').exists():
         mats += ['ספר מסכם לקורס — לקריאה, PDF והדפסה']
     qz = quiz_info(cid)
     if qz: mats.append(f'שאלות חזרה: {qz[1]} שאלות אמריקאיות לכל פרק')
