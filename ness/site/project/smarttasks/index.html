@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartTasks · סביבת בדיקות</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--b:#2563eb;--bd:#1d4ed8;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--card:#fff;--red:#dc2626;--ok:#16a34a;--warn:#d97706}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",Arial,sans-serif}
+a{color:var(--b)}button,input,select,textarea{font:inherit}
+.top{background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px max(3vw,14px);position:sticky;top:0;z-index:5}
+.logo{font-weight:800;font-size:21px;color:var(--b);text-decoration:none;letter-spacing:-.3px}.top nav{display:flex;gap:4px;flex:1}
+.top nav a{padding:7px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}.top nav a.on{background:#eff6ff;color:var(--b)}
+.who{font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:center}.bell{position:relative;text-decoration:none;font-size:19px}
+.bell b{position:absolute;top:-6px;left:-9px;background:var(--red);color:#fff;font-size:11px;border-radius:999px;padding:0 5px;line-height:17px}
+main{max-width:1200px;margin:24px auto;padding:0 max(3vw,14px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.auth{max-width:520px;margin:40px auto}.auth h1{margin:0 0 4px;font-size:24px}.auth p.s{margin:0 0 18px;color:var(--mute)}
+label{display:grid;gap:5px;font-weight:600;font-size:14.5px;margin-bottom:12px}
+input,select,textarea{border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #bfdbfe;border-color:var(--b)}
+.btn{border:0;border-radius:9px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--b);color:#fff}.btn:hover{background:var(--bd)}
+.btn.g{background:#fff;color:var(--ink);border:1.5px solid var(--line)}.btn.r{background:#fff;color:var(--red);border:1.5px solid #fecaca}.btn.sm{padding:6px 12px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{flex:1}
+.err{background:#fef2f2;color:#991b1b;border:1px solid #fecaca;border-radius:9px;padding:9px 12px;margin-bottom:12px;font-size:15px}
+.ok{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:9px;padding:9px 12px;margin-bottom:12px;font-size:15px}
+.dt{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px;background:#fff}.dt th{background:#eff6ff;color:var(--ink);font-size:12.5px;padding:6px 8px;border:1px solid var(--line)}.dt td{padding:6px 8px;border:1px solid var(--line);color:var(--ink)}.dt td[dir=ltr]{text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:12.5px}.dt tbody tr{cursor:pointer}.dt tbody tr:hover td{background:#f8fafc}
+.demo{margin-top:16px;font-size:13.5px;color:var(--mute);background:#f8fafc;border:1px dashed var(--line);border-radius:9px;padding:10px 12px}.demo code{direction:ltr;unicode-bidi:embed}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.tools{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:10px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:start;font-size:13px;color:var(--mute);font-weight:600;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}td a{font-weight:600;text-decoration:none}
+.pr{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;display:inline-block}
+.pr.Low{background:#f1f5f9;color:#475569}.pr.Medium{background:#e0f2fe;color:#075985}.pr.High{background:#ffedd5;color:#9a3412}.pr.Critical{background:#fee2e2;color:#991b1b}
+td select{padding:4px 6px;font-size:14px;width:auto}.empty{text-align:center;color:var(--mute);padding:26px}
+.ai{background:linear-gradient(0deg,#fff,#fff);border:1.5px solid #c7d2fe}.ai h3{margin:0 0 10px;font-size:17px}
+.ai .n{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}.ai .n b{font-size:20px}
+.sug{background:#eef2ff;border:1px solid #c7d2fe;border-radius:9px;padding:10px 12px;margin:-4px 0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ul.l{list-style:none;padding:0;margin:0}ul.l li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.unread{font-weight:700}.mut{color:var(--mute);font-size:13.5px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:26px}footer button{background:none;border:0;color:var(--b);cursor:pointer;font-size:13px;text-decoration:underline}
+@media(max-width:520px){.demo{padding:8px}.dt{font-size:12px}.dt th,.dt td{padding:5px}.dt td[dir=ltr]{font-size:11px}}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1fr}.f2{grid-template-columns:1fr}.top{flex-wrap:wrap}.hide-m{display:none}}
+</style>
+</head>
+<body>
+<div class="top" id="top" hidden></div>
+<main id="app"></main>
+<footer>SmartTasks v1.0 · סביבת בדיקות לפרויקט הגמר של קורס CT-GenAI · הנתונים נשמרים רק בדפדפן שלך · <button type="button" id="reset">איפוס נתוני הסביבה</button></footer>
+<script src="app.js"></script>
+</body>
+</html>
