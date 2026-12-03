@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Build the standalone CT-GenAI practice site (no login) for the private course with Ness.
+
+Takes the live CT-GenAI course pages from site/courses/genai and writes ness/site/:
+  index.html  home page in the course design: aux cards + the final-project deck (ch7) viewer
+  book/ quiz/ escape/ puzzles/ project/  the same pages without the login guard
+Run:  python3 ness/build.py
+"""
+import json, re, shutil, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SRC = ROOT / 'site' / 'courses' / 'genai'
+OUT = ROOT / 'ness' / 'site'
+VER, DATE = '1.0', '03.12.2026'
+
+GUARD = re.compile(r'<script src="/auth\.js"></script>\s*|<script>document\.documentElement\.style\.visibility=\'hidden\';NGQAAuth\.guard\([^<]*</script>\s*')
+NOINDEX = '<meta name="robots" content="noindex, nofollow">\n'
+
+def unguard(t):
+    t, n = GUARD.subn('', t)
+    assert 'NGQAAuth.guard' not in t, 'guard left'
+    return t.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + NOINDEX, 1)
+
+def cut(t, a, b, repl=''):
+    i = t.index(a); j = t.index(b, i) + len(b)
+    return t[:i] + repl + t[j:]
+
+if OUT.exists(): shutil.rmtree(OUT)
+OUT.mkdir(parents=True)
+
+# ---- sub-pages, copied as is without the login guard ----
+for d in ['book', 'quiz', 'escape', 'puzzles', 'project']:
+    shutil.copytree(SRC / d, OUT / d)
+for p in OUT.rglob('index.html'):
+    p.write_text(unguard(p.read_text(encoding='utf-8')), encoding='utf-8')
+
+# ---- shared files ----
+for f in ['logo.png', 'favicon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']:
+    shutil.copy(SRC / f, OUT / f)
+(OUT / 'img').mkdir(); shutil.copy(SRC / 'img/ch7.jpg', OUT / 'img/ch7.jpg')
+(OUT / 'sp').mkdir()
+for f in sorted(SRC.glob('sp/ch7_*.jpg')): shutil.copy(f, OUT / 'sp' / f.name)
+(OUT / 'pdf').mkdir()
+for f in ['NGQA-CT-GenAI-book.pdf', 'NGQA-CT-GenAI-ch7.pdf', 'NGQA-CT-GenAI-escape-solutions.pdf']:
+    shutil.copy(SRC / 'pdf' / f, OUT / 'pdf' / f)
+decks = [d for d in json.loads((SRC / 'decks.json').read_text(encoding='utf-8')) if d['id'] == 'ch7']
+(OUT / 'decks.json').write_text(json.dumps(decks, ensure_ascii=False), encoding='utf-8')
+(OUT / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')
+
+# ---- home page ----
+t = (SRC / 'index.html').read_text(encoding='utf-8')
+t = unguard(t)
+t = t.replace('<script src="/search.js" defer></script>\n', '')
+t = t.replace('<script src="/wa.js" defer></script>\n', '')
+t = t.replace('<link rel="manifest" href="/manifest.webmanifest">\n', '')
+t = re.sub(r'<title>[^<]*</title>', '<title>NGQA · CT-GenAI · חומרי תרגול ופרויקט גמר</title>', t)
+t = re.sub(r'(<meta name="description" content=")[^"]*', r'\1ספר מסכם, שאלות חזרה, חדר בריחה, תשבץ ותשחץ ופרויקט גמר לקורס בינה מלאכותית יוצרת לבדיקות תוכנה (CT-GenAI) של NGQA.', t)
+t = re.sub(r'(<meta property="og:title" content=")[^"]*', r'\1NGQA · CT-GenAI – חומרי תרגול ופרויקט גמר', t)
+t = re.sub(r'(<meta property="og:description" content=")[^"]*', r'\1ספר מסכם, שאלות חזרה, חדר בריחה, תשבץ ותשחץ ופרויקט גמר.', t)
+t = t.replace('<meta property="og:image" content="img/ch1.jpg">', '<meta property="og:image" content="img/ch7.jpg">')
+# hero
+t = t.replace('        <a class="allc" href="/">→ כל הקורסים</a>\n', '')
+t = re.sub(r'(<h1>בינה מלאכותית יוצרת בבדיקות תוכנה</h1>\s*<p>)[^<]*',
+           r'\1חומרי התרגול והחזרה של הקורס במקום אחד: ספר מסכם, שאלות חזרה לכל פרק, חדר בריחה, תשבץ ותשחץ — ופרויקט הגמר עם ההנחיות, מסמך האפיון וסביבת הבדיקות.', t)
+# no course-info tab, no recordings card, no backoffice settings script
+t = cut(t, '<!--info-->', '<!--/info-->')
+t = re.sub(r'\s*<div class="ax" id="recCard" hidden>.*?</div></div></div>', '', t, flags=re.S)
+t = cut(t, '    <script>/* v3.13 site settings', '})();</script>\n')
+# aux heading + deck section heading, no search
+t = t.replace('<h2 id="auxh">חומרי עזר</h2>', '<h2 id="auxh">חומרי הקורס</h2>')
+t = re.sub(r'<div class="hsr"><h2>פרקי הקורס</h2>.*?</button></div>', '<div class="hsr"><h2>מצגת הנחיות הפרויקט</h2></div>', t, flags=re.S)
+t = re.sub(r'\s*<button class="btn" id="srchb".*?</button>', '', t, flags=re.S)
+t = t.replace("$('srchb').onclick=openSearch;$('hsrch').onclick=openSearch;", '')
+t = re.sub(r"document\.addEventListener\('keydown',e=>\{if\(window\.NGQASearch&&NGQASearch\.isOpen\(\)\)return;const t=e\.target;.*?\},true\);\n", '', t, flags=re.S)
+# a single deck: grid shows only the project card, no exercises tab, "home" wording
+t = t.replace('const CHAPTERS=[1,2,3,4,5,6,7].map(n=>({num:n}));', "const CHAPTERS=[{num:7}];")
+t = t.replace('<small>סיימתם את כל הפרקים 🎉</small>חזרה לכל הפרקים', '<small>סיימתם את המצגת 🎉</small>חזרה לעמוד הראשי')
+t = t.replace("lab:'חזרה לכל הפרקים'", "lab:'חזרה לעמוד הראשי'")
+t = t.replace('aria-label="כל הפרקים"', 'aria-label="לעמוד הראשי"').replace('<span class="lb">כל הפרקים</span>', '<span class="lb">לעמוד הראשי</span>')
+t = t.replace('</style>', '#tabE{display:none!important}.grid:has(> .ch:only-child){grid-template-columns:minmax(0,560px)}\n</style>', 1)
+# footer
+t = re.sub(r'(<span class="ver">גרסה <bdi dir="ltr">)v[\d.]+ · [\d.]+', rf'\1v{VER} · {DATE}', t)
+for bad in ['/auth.js', 'NGQAAuth.guard', 'recCard', 'id="cinfo"', 'srchb', 'hsrch', 'allc" href', 'wa.js']:
+    assert bad not in t, bad
+(OUT / 'index.html').write_text(t, encoding='utf-8')
+
+print('ok', sum(1 for _ in OUT.rglob('*') if _.is_file()), 'files,',
+      round(sum(p.stat().st_size for p in OUT.rglob('*') if p.is_file()) / 1e6, 1), 'MB')
