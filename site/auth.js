@@ -47,11 +47,21 @@
   }
   async function session() {
     let s = load(); if (!s) return null;
-    if (Date.now() > s.expires_at - 60000) {
+    if (Date.now() > s.expires_at - 10 * 60000) {
       try { s = await storeTokens(await req('/token', form({ grant_type: 'refresh_token', refresh_token: s.refresh_token }))); }
       catch (e) { if (e.status === 400 || e.status === 401) { save(null); return null; } return s; }
     } else setCookie(s);
     return s;
+  }
+  /* v3.18: the course files are locked by the nf_jwt cookie, and the token lasts one hour.
+     A page left open longer (a lecture) must renew it, or slide images that load later are refused. */
+  let kaOn = false;
+  function keepAlive() {
+    if (kaOn) return; kaOn = true;
+    const tick = () => { session().catch(() => {}); };
+    setInterval(tick, 4 * 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+    window.addEventListener('focus', tick); window.addEventListener('online', tick);
   }
   /* roles live in the token, which is renewed only once an hour. Ask the server for the current
      user on every page load; when the admin changed the roles, get a new token right away. */
@@ -161,7 +171,7 @@
     async guard(course) {
       if (!(await isEnabled())) return true;
       const i = info(await fresh());
-      if (can(i, course)) { accessNote(i, course); return true; }
+      if (can(i, course)) { accessNote(i, course); keepAlive(); return true; }
       location.replace('/?' + (i ? (i.expired ? 'expired=' + i.expires : cexpired(i, course) ? 'cexp=' + course + ':' + acc(i, course).m : 'denied=' + course) : 'login=1&next=' + encodeURIComponent(location.pathname + location.hash)));
       return false;
     },
