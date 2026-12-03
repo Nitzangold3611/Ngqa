@@ -11,7 +11,8 @@ import json, re, shutil, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / 'site' / 'courses' / 'genai'
 OUT = ROOT / 'ness' / 'site'
-VER, DATE = '1.0', '03.12.2026'
+VER, DATE = '1.1', '03.12.2026'
+DECKS = ('ch7', 'ch8')   # final-project guidelines + 100 practice questions
 
 GUARD = re.compile(r'<script src="/auth\.js"></script>\s*|<script>document\.documentElement\.style\.visibility=\'hidden\';NGQAAuth\.guard\([^<]*</script>\s*')
 NOINDEX = '<meta name="robots" content="noindex, nofollow">\n'
@@ -37,13 +38,14 @@ for p in OUT.rglob('index.html'):
 # ---- shared files ----
 for f in ['logo.png', 'favicon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']:
     shutil.copy(SRC / f, OUT / f)
-(OUT / 'img').mkdir(); shutil.copy(SRC / 'img/ch7.jpg', OUT / 'img/ch7.jpg')
+(OUT / 'img').mkdir(); [shutil.copy(SRC / f'img/{c}.jpg', OUT / f'img/{c}.jpg') for c in DECKS]
 (OUT / 'sp').mkdir()
-for f in sorted(SRC.glob('sp/ch7_*.jpg')): shutil.copy(f, OUT / 'sp' / f.name)
+for c in DECKS:
+    for f in sorted(SRC.glob(f'sp/{c}_*.jpg')): shutil.copy(f, OUT / 'sp' / f.name)
 (OUT / 'pdf').mkdir()
-for f in ['NGQA-CT-GenAI-book.pdf', 'NGQA-CT-GenAI-ch7.pdf', 'NGQA-CT-GenAI-escape-solutions.pdf']:
+for f in ['NGQA-CT-GenAI-book.pdf', 'NGQA-CT-GenAI-ch7.pdf', 'NGQA-CT-GenAI-ch8.pdf', 'NGQA-CT-GenAI-escape-solutions.pdf']:
     shutil.copy(SRC / 'pdf' / f, OUT / 'pdf' / f)
-decks = [d for d in json.loads((SRC / 'decks.json').read_text(encoding='utf-8')) if d['id'] == 'ch7']
+decks = [d for d in json.loads((SRC / 'decks.json').read_text(encoding='utf-8')) if d['id'] in DECKS]
 (OUT / 'decks.json').write_text(json.dumps(decks, ensure_ascii=False), encoding='utf-8')
 (OUT / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')
 
@@ -61,20 +63,21 @@ t = t.replace('<meta property="og:image" content="img/ch1.jpg">', '<meta propert
 # hero
 t = t.replace('        <a class="allc" href="/">→ כל הקורסים</a>\n', '')
 t = re.sub(r'(<h1>בינה מלאכותית יוצרת בבדיקות תוכנה</h1>\s*<p>)[^<]*',
-           r'\1חומרי התרגול והחזרה של הקורס במקום אחד: ספר מסכם, שאלות חזרה לכל פרק, חדר בריחה, תשבץ ותשחץ — ופרויקט הגמר עם ההנחיות, מסמך האפיון וסביבת הבדיקות.', t)
+           r'\1חומרי התרגול והחזרה של הקורס במקום אחד: ספר מסכם, שאלות חזרה לכל פרק, 100 שאלות תרגול, חדר בריחה, תשבץ ותשחץ — ופרויקט הגמר עם ההנחיות, מסמך האפיון וסביבת הבדיקות.', t)
 # no course-info tab, no recordings card, no backoffice settings script
 t = cut(t, '<!--info-->', '<!--/info-->')
 t = re.sub(r'\s*<div class="ax" id="recCard" hidden>.*?</div></div></div>', '', t, flags=re.S)
 t = cut(t, '    <script>/* v3.13 site settings', '})();</script>\n')
 # aux heading + deck section heading, no search
 t = t.replace('<h2 id="auxh">חומרי עזר</h2>', '<h2 id="auxh">חומרי הקורס</h2>')
-t = re.sub(r'<div class="hsr"><h2>פרקי הקורס</h2>.*?</button></div>', '<div class="hsr"><h2>מצגת הנחיות הפרויקט</h2></div>', t, flags=re.S)
+t = re.sub(r'<div class="hsr"><h2>פרקי הקורס</h2>.*?</button></div>', '<div class="hsr"><h2>מצגות</h2></div>', t, flags=re.S)
 t = re.sub(r'\s*<button class="btn" id="srchb".*?</button>', '', t, flags=re.S)
 t = t.replace("$('srchb').onclick=openSearch;$('hsrch').onclick=openSearch;", '')
 t = re.sub(r"document\.addEventListener\('keydown',e=>\{if\(window\.NGQASearch&&NGQASearch\.isOpen\(\)\)return;const t=e\.target;.*?\},true\);\n", '', t, flags=re.S)
 # a single deck: grid shows only the project card, no exercises tab, "home" wording
-t = t.replace('const CHAPTERS=[1,2,3,4,5,6,7].map(n=>({num:n}));', "const CHAPTERS=[{num:7}];")
-t = t.replace('<small>סיימתם את כל הפרקים 🎉</small>חזרה לכל הפרקים', '<small>סיימתם את המצגת 🎉</small>חזרה לעמוד הראשי')
+t, k = re.subn(r'const CHAPTERS=\[[\d,]+\]\.map\(n=>\(\{num:n\}\)\);', 'const CHAPTERS=' + json.dumps([{'num': int(c[2:])} for c in DECKS]).replace('"num"', 'num').replace(' ', '') + ';', t)
+assert k == 1, 'CHAPTERS'
+t = t.replace('<small>סיימתם את כל הפרקים 🎉</small>חזרה לכל הפרקים', '<small>סיימתם את כל המצגות 🎉</small>חזרה לעמוד הראשי')
 t = t.replace("lab:'חזרה לכל הפרקים'", "lab:'חזרה לעמוד הראשי'")
 t = t.replace('aria-label="כל הפרקים"', 'aria-label="לעמוד הראשי"').replace('<span class="lb">כל הפרקים</span>', '<span class="lb">לעמוד הראשי</span>')
 t = t.replace('</style>', '#tabE{display:none!important}.grid:has(> .ch:only-child){grid-template-columns:minmax(0,560px)}\n</style>', 1)

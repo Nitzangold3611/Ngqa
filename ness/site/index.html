@@ -314,7 +314,7 @@ a.chip:hover{background:light-dark(#dff5f3,#2f2e6a)}
       <div>
         <span class="tag">ISTQB · Certified Tester Testing with Generative AI · CT-GenAI</span>
         <h1>בינה מלאכותית יוצרת בבדיקות תוכנה</h1>
-        <p>חומרי התרגול והחזרה של הקורס במקום אחד: ספר מסכם, שאלות חזרה לכל פרק, חדר בריחה, תשבץ ותשחץ — ופרויקט הגמר עם ההנחיות, מסמך האפיון וסביבת הבדיקות.</p>
+        <p>חומרי התרגול והחזרה של הקורס במקום אחד: ספר מסכם, שאלות חזרה לכל פרק, 100 שאלות תרגול, חדר בריחה, תשבץ ותשחץ — ופרויקט הגמר עם ההנחיות, מסמך האפיון וסביבת הבדיקות.</p>
       </div>
       <img src="logo.png" alt="NGQA Software Testing Services">
     </div>
@@ -328,10 +328,10 @@ a.chip:hover{background:light-dark(#dff5f3,#2f2e6a)}
       <div class="ax"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg></span><div><b>חדר בריחה: ORACLE-7</b><p>שישה חדרים ו-75 דקות: טוקניזציה עם OpenAI Tokenizer, הנדסת פרומפטים וטכניקות הבדיקה מפרקים 2–3. משחק לבד, עם רמזים ומדריך פתרונות.</p><div class="acts"><a class="pri" href="escape/">כניסה לחדר</a></div></div></div>
       <div class="ax"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><div><b>תשבץ ותשחץ</b><p>המונחים המקצועיים של הקורס בשני משחקים דיגיטליים: תשבץ הגדרות ותשחץ עם הגדרות היגיון. אפשר גם להדפיס.</p><div class="acts"><a class="pri" href="puzzles/">תשבץ</a><a href="puzzles/#cryptic">תשחץ</a></div></div></div>
     </div></section>
-    <div class="hsr"><h2>מצגת הנחיות הפרויקט</h2></div>
+    <div class="hsr"><h2>מצגות</h2></div>
     <div class="grid" id="grid"></div>
   </div></main>
-  <footer>כל הזכויות שמורות ל-NGQA ייעוץ והדרכה בבדיקות תוכנה<span class="ver">גרסה <bdi dir="ltr">v1.0 · 03.12.2026</bdi></span></footer>
+  <footer>כל הזכויות שמורות ל-NGQA ייעוץ והדרכה בבדיקות תוכנה<span class="ver">גרסה <bdi dir="ltr">v1.1 · 03.12.2026</bdi></span></footer>
 </div>
 
 <div id="viewer">
@@ -378,7 +378,7 @@ a.chip:hover{background:light-dark(#dff5f3,#2f2e6a)}
 </aside>
 <script>
 {
-const CHAPTERS=[{num:7}];
+const CHAPTERS=[{num:7},{num:8}];
 const COURSE='genai';
 let decks=[],cur=null,idx=0;
 const $=id=>document.getElementById(id);
@@ -429,7 +429,7 @@ function show(n){
 
 function nextInfo(){const k=decks.indexOf(cur),n=decks[k+1];
   return n?{href:'#'+n.id,html:`<span><small>סיימתם את פרק ${cur.num}</small>לפרק הבא: ${n.lab} · ${n.title}</span><span class="ar" aria-hidden="true">←</span>`,lab:`מעבר ל${n.lab}: ${n.title}`}
-          :{href:'#home',html:`<span><small>סיימתם את המצגת 🎉</small>חזרה לעמוד הראשי</span><span class="ar" aria-hidden="true">⌂</span>`,lab:'חזרה לעמוד הראשי'}}
+          :{href:'#home',html:`<span><small>סיימתם את כל המצגות 🎉</small>חזרה לעמוד הראשי</span><span class="ar" aria-hidden="true">⌂</span>`,lab:'חזרה לעמוד הראשי'}}
 function setNext(){if(!cur)return;const x=nextInfo(),last=idx===cur.slides.length-1;
   ['nextch','nextchf'].forEach(id=>{const a=$(id);a.href=x.href;a.innerHTML=x.html;a.setAttribute('aria-label',x.lab);a.classList.toggle('on',last)})}
 ['nextch','nextchf'].forEach(id=>$(id).addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen();pfs(false)}));
