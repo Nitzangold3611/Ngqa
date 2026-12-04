@@ -93,13 +93,13 @@ function build(){const p=P[cur];St[cur]=St[cur]||{v:{},rev:{}};const v=St[cur].v
   let h='';for(let r=0;r<p.H;r++)for(let c=0;c<p.W;c++){const k=r+','+c,x=G.cells[k];
     if(!x){h+='<div class="cell"></div>';continue}
     const n=G.words.find(w=>w.r===r&&w.c===c);
-    h+=`<div class="cell on${St[cur].rev[k]?' rev':''}" data-k="${k}">${n?`<span class="nm">${n.n}</span>`:''}<input maxlength="1" inputmode="latin" autocomplete="off" autocapitalize="characters" aria-label="תא ${k}" value="${v[k]||''}"></div>`}
+    h+=`<div class="cell on${St[cur].rev[k]?' rev':''}" data-k="${k}">${n?`<span class="nm">${n.n}</span>`:''}<input maxlength="1" inputmode="latin" autocomplete="off" autocapitalize="characters" aria-label="${x.w.map(w=>w.n+(w.d==='A'?' מאוזן':' מאונך')+', אות '+(w.cells.findIndex(([rr,cc])=>rr===r&&cc===c)+1)+' מתוך '+w.len).join(' / ')}" value="${v[k]||''}"></div>`}
   g.innerHTML=h;
-  const li=d=>G.words.filter(w=>w.d===d).map(w=>`<li data-w="${w.d}${w.n}"><b>${w.n}.</b> ${w.clue} <i>(${w.len})</i></li>`).join('');
-  $('ca').innerHTML=li('A');$('cd').innerHTML=li('D');
+  const li=d=>G.words.filter(w=>w.d===d).map(w=>`<li data-w="${w.d}${w.n}" tabindex="0"><b>${w.n}.</b> ${w.clue} <i>(${w.len})</i></li>`).join('');
+  $('ca').innerHTML=li('A');$('cd').innerHTML=li('D');/*a11y-pz*/document.querySelectorAll('.clues li').forEach(l=>{l.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();l.click()}}});const ins=[...g.querySelectorAll('.cell.on input')];ins.forEach((i,j)=>i.tabIndex=j?-1:0);
   document.querySelectorAll('.clues li').forEach(l=>l.onclick=()=>{const w=G.words.find(w=>w.d+w.n===l.dataset.w);dir=w.d;focusCell(w.cells.find(([r,c])=>!v[r+','+c])||w.cells[0])});
   document.querySelectorAll('.cell.on input').forEach(inp=>{const k=inp.parentNode.dataset.k;
-    inp.onfocus=()=>{sel=k.split(',').map(Number);const ws=G.cells[k].w;if(!ws.some(w=>w.d===dir))dir=ws[0].d;hl()};
+    inp.onfocus=()=>{ins.forEach(i=>i.tabIndex=-1);inp.tabIndex=0;sel=k.split(',').map(Number);const ws=G.cells[k].w;if(!ws.some(w=>w.d===dir))dir=ws[0].d;hl()};
     inp.onmousedown=()=>{if(sel&&sel.join()===k&&G.cells[k].w.length>1){dir=dir==='A'?'D':'A';setTimeout(hl)}};
     inp.oninput=()=>{const ch=(inp.value.slice(-1)||'').toUpperCase().replace(/[^A-Z]/g,'');inp.value=ch;set(k,ch);if(ch)step(1)};
     inp.onkeydown=e=>{const [r,c]=sel;
