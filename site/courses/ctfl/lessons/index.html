@@ -15,7 +15,7 @@ NGQAAuth.guard('ctfl').then(async ok=>{if(!ok)return;const A=NGQAAuth,i=A.info(a
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--navy:#121133;--teal:#14DACD;--teal-d:#0E9F97;--orange:#F38911;
+:root{color-scheme:light dark;--navy:#121133;--teal:#14DACD;--teal-d:light-dark(#0b7c76,#0E9F97);--orange:#F38911;--orange-t:light-dark(#a75d08,#F38911);
 --bg:light-dark(#f4f6fb,#0b0a24);--card:light-dark(#fff,#18173f);--ink:light-dark(#121133,#eef0ff);--mute:light-dark(#5d5c7c,#a9a8cf);--line:light-dark(#e1e3ef,#2a2960)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,Arial,sans-serif}
@@ -24,12 +24,12 @@ a{color:inherit}
 .bar img{height:34px}.bar b{flex:1;font-size:18px}.bar a{color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:6px 14px;text-decoration:none;font-size:15px;white-space:nowrap}
 .wrap{max-width:1560px;margin:auto;padding:22px max(3vw,14px)}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:22px}
-</style>
+/*a11y-c*/</style>
 </head>
 <body>
 <div class="bar"><img src="/logo.png" alt="NGQA"><b>שיעורים מוקלטים · CTFL 4.0</b><a href="../">חזרה לקורס</a></div>
 <main class="wrap" id="ls"></main>
-<footer>כל הזכויות שמורות ל-NGQA ייעוץ והדרכה בבדיקות תוכנה</footer>
+<footer>כל הזכויות שמורות ל-NGQA ייעוץ והדרכה בבדיקות תוכנה · <a href="/accessibility/">הצהרת נגישות</a></footer>
 <script src="/lessons.js"></script>
 <script>(async()=>{let decks=[];try{decks=await (await fetch('../decks.json')).json()}catch(e){}
   NGQALessons.render(document.getElementById('ls'),{c:'ctfl',decks,only:'',base:'../',hash:true})})();</script>

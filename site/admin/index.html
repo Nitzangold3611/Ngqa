@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--navy:#121133;--teal:#14DACD;--teal-d:#0E9F97;--orange:#F38911;--red:#c0392b;--green:#1f9d6a;
+:root{color-scheme:light dark;--navy:#121133;--teal:#14DACD;--teal-d:light-dark(#0b7c76,#0E9F97);--orange:#F38911;--orange-t:light-dark(#a75d08,#F38911);--red:#c0392b;--green:#1f9d6a;
 --bg:light-dark(#f4f6fb,#0b0a24);--card:light-dark(#fff,#18173f);--ink:light-dark(#121133,#eef0ff);--mute:light-dark(#5d5c7c,#a9a8cf);--line:light-dark(#e1e3ef,#2a2960);--soft:light-dark(#eef0f8,#26255a)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -47,7 +47,7 @@ main,.view{display:grid;gap:18px;align-content:start}
 .search,.flt,dialog input,dialog select{padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 .btn{min-height:42px;padding:0 16px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}
 .btn:hover{background:var(--teal-d)}.btn[disabled]{opacity:.55;cursor:default}
-.btn.pri{background:var(--orange)}.btn.pri:hover{background:#d97706}
+.btn.pri{background:var(--orange);color:#121133}.btn.pri:hover{background:#d97706}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn.ghost:hover{border-color:var(--teal);color:var(--teal-d);background:transparent}
 .stats{color:var(--mute);font-size:14px}
@@ -58,7 +58,7 @@ main,.view{display:grid;gap:18px;align-content:start}
 .who{display:flex;gap:10px;align-items:flex-start}
 .who .pk{width:18px;height:18px;margin-top:12px;accent-color:var(--teal-d);flex:none}
 .av{flex:none;width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
-.u.adm .av{background:var(--orange)}
+.u.adm .av{background:var(--orange);color:#121133}
 .who b{display:block;font-size:16px;line-height:1.3}.who small{color:var(--mute);direction:ltr;display:block;text-align:end;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
 .chip{font-size:12px;border-radius:999px;padding:2px 9px;background:var(--soft);white-space:nowrap}
@@ -78,7 +78,7 @@ input:focus-visible+.t{outline:3px solid var(--orange);outline-offset:2px}
 input:disabled+.t{opacity:.5}
 .cp:not(.on) .tg{color:var(--mute)}
 .rec{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:700;color:#8a4b00;cursor:pointer;border-top:1px dashed var(--line);padding-top:4px}
-.rec .t{width:32px;height:18px}.rec .t::after{width:12px;height:12px}.rec input:checked+.t{background:var(--orange)}.rec input:checked+.t::after{inset-inline-start:17px}
+.rec .t{width:32px;height:18px}.rec .t::after{width:12px;height:12px}.rec input:checked+.t{background:var(--orange);color:#121133}.rec input:checked+.t::after{inset-inline-start:17px}
 /* menu */
 .more{position:relative}
 .more>button{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:20px;line-height:1}
@@ -122,7 +122,7 @@ dialog label.opt input{width:auto}
 .acr .nt{width:100%!important}
 @media(max-width:980px){.u{grid-template-columns:1fr auto}.u .sw{grid-column:1/-1;order:3}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.filters,.f2{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.acr{grid-template-columns:1fr}.acr>b{grid-row:auto}}
-</style>
+/*a11y-c*/</style>
 </head>
 <body>
 <header class="bar"><img src="/logo.png" alt="NGQA"><h1>מערכת ניהול</h1><a href="/">← לאתר הקורסים</a></header>

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--navy:#121133;--teal:#14DACD;--teal-d:#0E9F97;--orange:#F38911;--red:#e5484d;--green:#1fb57a;
+:root{color-scheme:light dark;--navy:#121133;--teal:#14DACD;--teal-d:light-dark(#0b7c76,#0E9F97);--orange:#F38911;--orange-t:light-dark(#a75d08,#F38911);--red:#e5484d;--green:#1fb57a;
 --bg:light-dark(#f4f6fb,#0b0a24);--card:light-dark(#fff,#18173f);--ink:light-dark(#121133,#eef0ff);--mute:light-dark(#5d5c7c,#a9a8cf);--line:light-dark(#e1e3ef,#2a2960);--soft:light-dark(#eef9f8,#14304a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -24,7 +24,7 @@ button{font:inherit;cursor:pointer}
 .wrap{max-width:1560px;margin:auto;padding:22px max(3vw,14px)}
 .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .tabs button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 18px;font-weight:700}
-.tabs button[aria-selected=true]{border-color:var(--orange);background:var(--orange);color:#fff}
+.tabs button[aria-selected=true]{border-color:var(--orange);background:var(--orange);color:#121133}
 .intro{color:var(--mute);margin:0 0 14px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .tools button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 14px;font-size:15px}
@@ -40,7 +40,7 @@ button{font:inherit;cursor:pointer}
 .cell input:focus{outline:none}
 .cell .nm{position:absolute;top:1px;left:2px;font:700 9.5px Arial;color:var(--mute);pointer-events:none}
 .cell.word{background:light-dark(#e6fbf9,#163b4d)}.cell.focus{background:light-dark(#ffe2bf,#5a3a10)}
-.cell.bad input{color:var(--red)}.cell.good input{color:var(--green)}.cell.rev input{color:var(--orange)}
+.cell.bad input{color:var(--red)}.cell.good input{color:var(--green)}.cell.rev input{color:var(--orange-t)}
 .cur{background:var(--navy);color:#fff;border-radius:12px;padding:10px 14px;margin-bottom:12px;min-height:46px}
 .cur b{color:var(--teal)}
 .clues{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:600px){.clues{grid-template-columns:1fr}}
@@ -49,7 +49,7 @@ button{font:inherit;cursor:pointer}
 .clues li{padding:5px 8px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1.45}
 .clues li:hover{background:var(--soft)}.clues li.on{background:light-dark(#ffe2bf,#5a3a10)}
 .clues li.done{color:var(--mute);text-decoration:line-through}
-.clues li b{display:inline-block;min-width:26px;color:var(--orange)}
+.clues li b{display:inline-block;min-width:26px;color:var(--orange-t)}
 .clues li i{font-style:normal;color:var(--mute);font-size:13px;direction:ltr;unicode-bidi:isolate}
 .done-msg{display:none;background:light-dark(#ecfbf4,#123a2c);border:2px solid var(--green);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:700}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:22px}footer .ver{display:block}
@@ -67,7 +67,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:22px}footer .v
   .clues li{padding:1px 4px;font-size:9.5pt;text-decoration:none!important;color:#121133!important;background:none!important}
   .clues{break-inside:auto}
 }
-</style>
+/*a11y-c*/</style>
 </head>
 <body>
 <div class="bar"><b>תשבץ ותשחץ · CTFL</b><a href="../">חזרה לקורס</a></div>
@@ -82,7 +82,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:22px}footer .v
 <div class="clues"><div><h3>מאוזן <small>(משמאל לימין)</small></h3><ol id="ca"></ol></div><div><h3>מאונך</h3><ol id="cd"></ol></div></div>
 </div>
 </div>
-<footer>כל הזכויות שמורות ל-NGQA ייעוץ והדרכה בבדיקות תוכנה<span class="ver">תשבץ ותשחץ <bdi dir="ltr">v1.0 · 23.11.2026</bdi></span></footer>
+<footer>כל הזכויות שמורות ל-NGQA ייעוץ והדרכה בבדיקות תוכנה · <a href="/accessibility/">הצהרת נגישות</a><span class="ver">תשבץ ותשחץ <bdi dir="ltr">v1.0 · 23.11.2026</bdi></span></footer>
 <script>
 const P={"cross": {"H": 18, "W": 18, "entries": [{"n": 3, "d": "A", "r": 1, "c": 2, "len": 6, "clue": "כיסוי ___ — כל תוצאה של כל החלטה בקוד", "a": "SENOQVJC"}, {"n": 8, "d": "A", "r": 4, "c": 2, "len": 8, "clue": "כל תוצרי הבדיקה: תוכניות, מקרים, נתונים ותסריטים", "a": "RVJBV1RTRVQ="}, {"n": 11, "d": "A", "r": 6, "c": 8, "len": 6, "clue": "מקור לקביעת התוצאה הצפויה של בדיקה (Test ___)", "a": "RUxDQVJP"}, {"n": 13, "d": "A", "r": 8, "c": 9, "len": 9, "clue": "הקדמת פעילויות בדיקה לשלבים מוקדמים במחזור החיים (מילה אחת)", "a": "VEZFTFRGSUhT"}, {"n": 16, "d": "A", "r": 10, "c": 0, "len": 12, "clue": "בדיקה חוזרת שמוודאת שפגם אכן תוקן", "a": "Tk9JVEFNUklGTk9D"}, {"n": 17, "d": "A", "r": 12, "c": 2, "len": 10, "clue": "רמת בדיקה שבה הלקוח מחליט אם לקבל את המערכת", "a": "RUNOQVRQRUNDQQ=="}, {"n": 19, "d": "A", "r": 14, "c": 11, "len": 4, "clue": "סבירות כפול השפעה", "a": "S1NJUg=="}, {"n": 20, "d": "A", "r": 15, "c": 3, "len": 6, "clue": "בדיקה בלי להריץ את הקוד", "a": "Q0lUQVRT"}, {"n": 1, "d": "D", "r": 0, "c": 3, "len": 6, "clue": "רכיב מדומה שקורא לרכיב הנבדק", "a": "UkVWSVJE"}, {"n": 2, "d": "D", "r": 0, "c": 13, "len": 7, "clue": "מה שרואים בזמן ריצה כשהמערכת לא מתנהגת כמצופה", "a": "RVJVTElBRg=="}, {"n": 4, "d": "D", "r": 1, "c": 11, "len": 10, "clue": "סוג הסקירה הפורמלי ביותר, עם מדדים ותפקידים מוגדרים", "a": "Tk9JVENFUFNOSQ=="}, {"n": 5, "d": "D", "r": 2, "c": 15, "len": 9, "clue": "רמת הבדיקה הנמוכה ביותר — יחידה בודדת בבידוד", "a": "VE5FTk9QTU9D"}, {"n": 6, "d": "D", "r": 3, "c": 5, "len": 4, "clue": "רכיב מדומה שמחליף רכיב שנקרא על ידי הרכיב הנבדק", "a": "QlVUUw=="}, {"n": 7, "d": "D", "r": 3, "c": 9, "len": 10, "clue": "בדיקה שמוודאת ששינוי לא שבר חלקים שעבדו קודם", "a": "Tk9JU1NFUkdFUg=="}, {"n": 9, "d": "D", "r": 4, "c": 17, "len": 11, "clue": "סקירה שבה הכותב מוביל ומציג את המסמך", "a": "SEdVT1JIVEtMQVc="}, {"n": 10, "d": "D", "r": 6, "c": 0, "len": 6, "clue": "פגם בתוצר העבודה — בקוד או במסמך", "a": "VENFRkVE"}, {"n": 12, "d": "D", "r": 7, "c": 2, "len": 8, "clue": "ערך ___ — הקצה של מחלקת שקילות", "a": "WVJBRE5VT0I="}, {"n": 14, "d": "D", "r": 8, "c": 13, "len": 9, "clue": "המסמכים שמהם גוזרים את הבדיקות — דרישות, עיצוב, סיפורי משתמש (מילה אחת)", "a": "U0lTQUJUU0VU"}, {"n": 15, "d": "D", "r": 9, "c": 7, "len": 9, "clue": "מחלקת שקילות באנגלית: Equivalence ___", "a": "Tk9JVElUUkFQ"}, {"n": 18, "d": "D", "r": 12, "c": 11, "len": 5, "clue": "פעולה אנושית שגויה שגורמת לפגם (שם נרדף: Mistake)", "a": "Uk9SUkU="}]}, "cryptic": {"H": 19, "W": 17, "entries": [{"n": 5, "d": "A", "r": 2, "c": 4, "len": 5, "clue": "אם יוצא ממנה עשן — אין טעם להמשיך לבדוק", "a": "RUtPTVM="}, {"n": 6, "d": "A", "r": 4, "c": 6, "len": 11, "clue": "בודק שהוא גם חוקר: לומד, מתכנן ומבצע בבת אחת", "a": "WVJPVEFST0xQWEU="}, {"n": 8, "d": "A", "r": 6, "c": 3, "len": 10, "clue": "בדיקה שתגמור את כוחות הצוות ולעולם לא תסתיים", "a": "RVZJVFNVQUhYRQ=="}, {"n": 10, "d": "A", "r": 8, "c": 3, "len": 8, "clue": "כמה זה כואב למערכת — לא כמה זה דחוף", "a": "WVRJUkVWRVM="}, {"n": 11, "d": "A", "r": 10, "c": 6, "len": 4, "clue": "קריטריון שקובע מתי אפשר להפסיק — או דלת יציאה מהחדר", "a": "VElYRQ=="}, {"n": 12, "d": "A", "r": 10, "c": 12, "len": 5, "clue": "האות הראשונה, ובדיקה שקורית אצל המפתח לפני השחרור", "a": "QUhQTEE="}, {"n": 14, "d": "A", "r": 12, "c": 6, "len": 9, "clue": "רשימה שמזכירה לבודק המנוסה מה לא לשכוח", "a": "VFNJTEtDRUhD"}, {"n": 16, "d": "A", "r": 14, "c": 5, "len": 3, "clue": "חרק קטן שמפיל מערכות גדולות", "a": "R1VC"}, {"n": 17, "d": "A", "r": 16, "c": 0, "len": 7, "clue": "מה שנכון לאפליקציית משחקים לא נכון למכשיר רפואי — הכול תלוי ב___", "a": "VFhFVE5PQw=="}, {"n": 18, "d": "A", "r": 17, "c": 6, "len": 5, "clue": "מי שמשכים לבדוק — חוסך כסף", "a": "WUxSQUU="}, {"n": 1, "d": "D", "r": 0, "c": 16, "len": 5, "clue": "קריטריון שקובע מתי מותר להתחיל", "a": "WVJUTkU="}, {"n": 2, "d": "D", "r": 1, "c": 6, "len": 8, "clue": "שמיכה שמראה איזה חלק מהקוד קיבל טיפול", "a": "RUdBUkVWT0M="}, {"n": 3, "d": "D", "r": 1, "c": 10, "len": 8, "clue": "כמה זה דחוף לתקן — לא כמה זה חמור", "a": "WVRJUk9JUlA="}, {"n": 4, "d": "D", "r": 1, "c": 12, "len": 6, "clue": "מיון באגים כמו בחדר מיון", "a": "RUdBSVJU"}, {"n": 7, "d": "D", "r": 4, "c": 8, "len": 9, "clue": "הריסוס הישן כבר לא הורג את החרקים החדשים — פרדוקס ה___", "a": "RURJQ0lUU0VQ"}, {"n": 9, "d": "D", "r": 7, "c": 16, "len": 4, "clue": "האות השנייה, ובדיקה אצל הלקוחות בשטח", "a": "QVRFQg=="}, {"n": 12, "d": "D", "r": 10, "c": 12, "len": 5, "clue": "זריז — וגם שם של שיטת פיתוח", "a": "RUxJR0E="}, {"n": 13, "d": "D", "r": 11, "c": 3, "len": 6, "clue": "ריצה קצרה שבסופה מגיע מוצר", "a": "VE5JUlBT"}, {"n": 14, "d": "D", "r": 12, "c": 6, "len": 7, "clue": "באגים אוהבים לגור באותה שכונה", "a": "UkVUU1VMQw=="}, {"n": 15, "d": "D", "r": 14, "c": 0, "len": 4, "clue": "מתחזה מקצועי שמחליף שירות אמיתי בבדיקות", "a": "S0NPTQ=="}]}},$=id=>document.getElementById(id),KEY='ngqa-xw-ctfl-v1';
 let St;try{St=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){St={}}
@@ -97,13 +97,13 @@ function build(){const p=P[cur];St[cur]=St[cur]||{v:{},rev:{}};const v=St[cur].v
   let h='';for(let r=0;r<p.H;r++)for(let c=0;c<p.W;c++){const k=r+','+c,x=G.cells[k];
     if(!x){h+='<div class="cell"></div>';continue}
     const n=G.words.find(w=>w.r===r&&w.c===c);
-    h+=`<div class="cell on${St[cur].rev[k]?' rev':''}" data-k="${k}">${n?`<span class="nm">${n.n}</span>`:''}<input maxlength="1" inputmode="latin" autocomplete="off" autocapitalize="characters" aria-label="תא ${k}" value="${v[k]||''}"></div>`}
+    h+=`<div class="cell on${St[cur].rev[k]?' rev':''}" data-k="${k}">${n?`<span class="nm">${n.n}</span>`:''}<input maxlength="1" inputmode="latin" autocomplete="off" autocapitalize="characters" aria-label="${x.w.map(w=>w.n+(w.d==='A'?' מאוזן':' מאונך')+', אות '+(w.cells.findIndex(([rr,cc])=>rr===r&&cc===c)+1)+' מתוך '+w.len).join(' / ')}" value="${v[k]||''}"></div>`}
   g.innerHTML=h;
-  const li=d=>G.words.filter(w=>w.d===d).map(w=>`<li data-w="${w.d}${w.n}"><b>${w.n}.</b> ${w.clue} <i>(${w.len})</i></li>`).join('');
-  $('ca').innerHTML=li('A');$('cd').innerHTML=li('D');
+  const li=d=>G.words.filter(w=>w.d===d).map(w=>`<li data-w="${w.d}${w.n}" tabindex="0"><b>${w.n}.</b> ${w.clue} <i>(${w.len})</i></li>`).join('');
+  $('ca').innerHTML=li('A');$('cd').innerHTML=li('D');/*a11y-pz*/document.querySelectorAll('.clues li').forEach(l=>{l.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();l.click()}}});const ins=[...g.querySelectorAll('.cell.on input')];ins.forEach((i,j)=>i.tabIndex=j?-1:0);
   document.querySelectorAll('.clues li').forEach(l=>l.onclick=()=>{const w=G.words.find(w=>w.d+w.n===l.dataset.w);dir=w.d;focusCell(w.cells.find(([r,c])=>!v[r+','+c])||w.cells[0])});
   document.querySelectorAll('.cell.on input').forEach(inp=>{const k=inp.parentNode.dataset.k;
-    inp.onfocus=()=>{sel=k.split(',').map(Number);const ws=G.cells[k].w;if(!ws.some(w=>w.d===dir))dir=ws[0].d;hl()};
+    inp.onfocus=()=>{ins.forEach(i=>i.tabIndex=-1);inp.tabIndex=0;sel=k.split(',').map(Number);const ws=G.cells[k].w;if(!ws.some(w=>w.d===dir))dir=ws[0].d;hl()};
     inp.onmousedown=()=>{if(sel&&sel.join()===k&&G.cells[k].w.length>1){dir=dir==='A'?'D':'A';setTimeout(hl)}};
     inp.oninput=()=>{const ch=(inp.value.slice(-1)||'').toUpperCase().replace(/[^A-Z]/g,'');inp.value=ch;set(k,ch);if(ch)step(1)};
     inp.onkeydown=e=>{const [r,c]=sel;
