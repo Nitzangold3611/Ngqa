@@ -11,7 +11,7 @@ import json, re, shutil, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / 'site' / 'courses' / 'genai'
 OUT = ROOT / 'ness' / 'site'
-VER, DATE = '1.2', '04.12.2026'
+VER, DATE = '1.3', '21.12.2026'
 DECKS = ('ch7', 'ch8')   # final-project guidelines + 100 practice questions
 
 GUARD = re.compile(r'<script src="/auth\.js"></script>\s*|<script>document\.documentElement\.style\.visibility=\'hidden\';NGQAAuth\.guard\([^<]*</script>\s*')

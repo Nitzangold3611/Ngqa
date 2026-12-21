@@ -784,9 +784,12 @@ def L_table(s, sp, top, head=None, rows=None, qs=None):
     tw = X1 - X0 - (0.6 if nc <= 3 else 0.2)
     # first column wider
     cw = [tw * (1.4 if j == 0 else 1.0) for j in range(nc)]
+    if sp.get('cw'):
+        cw = list(sp['cw'])
     sc = tw / sum(cw)
     cw = [c * sc for c in cw]
-    rh = min(0.72, (bottom - top) / nr)
+    ln = sp.get('lines', 1)
+    rh = min(0.72 if ln == 1 else 0.3 + 0.32 * ln, (bottom - top) / nr)
     x0 = X0 + (X1 - X0 - tw) / 2
     y = top + max(0, (bottom - top - rh * nr) / 2) * 0.3
     for r in range(nr):
@@ -808,7 +811,7 @@ def L_table(s, sp, top, head=None, rows=None, qs=None):
                 col = GOOD if t == '✓' else BAD
                 b = True
             pt = 15 if nr <= 5 else 13
-            while pt > 9 and wlen(t, pt, b) > cw[j] - 0.2:
+            while pt > 9 and wlen(t, pt, b) > (cw[j] - 0.2) * (1 if ln == 1 or r == 0 else ln * 0.85):
                 pt -= 0.5
             if not t and r > 0:
                 s.box('Cell', x, y + r * rh, cw[j], rh, None, fill=fill, line=LINE, geom='rect')
@@ -1640,7 +1643,7 @@ def main():
     with zipfile.ZipFile(TPL) as z:
         z.extractall(work)
     sd = os.path.join(work, 'ppt/slides')
-    shutil.rmtree(sd)
+    shutil.rmtree(sd, ignore_errors=True)
     os.makedirs(sd + '/_rels')
     if os.path.exists(os.path.join(work, 'ppt/notesSlides')):
         shutil.rmtree(os.path.join(work, 'ppt/notesSlides'))
