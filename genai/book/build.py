@@ -6,7 +6,7 @@ import re, html, pathlib, markdown
 ROOT = pathlib.Path(__file__).resolve().parent
 SITE = ROOT.parents[1] / 'site' / 'courses' / 'genai'
 OUT = SITE / 'book'
-VER, DATE = '1.1', '23.11.2026'
+VER, DATE = '1.2', '21.12.2026'
 PDF = '../pdf/NGQA-CT-GenAI-book.pdf'
 
 def render(md_text, n):
