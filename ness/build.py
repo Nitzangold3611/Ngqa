@@ -11,7 +11,7 @@ import json, re, shutil, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / 'site' / 'courses' / 'genai'
 OUT = ROOT / 'ness' / 'site'
-VER, DATE = '1.3', '21.12.2026'
+VER, DATE = '1.4', '21.12.2026'
 DECKS = ('ch7', 'ch8')   # final-project guidelines + 100 practice questions
 
 GUARD = re.compile(r'<script src="/auth\.js"></script>\s*|<script>document\.documentElement\.style\.visibility=\'hidden\';NGQAAuth\.guard\([^<]*</script>\s*')
@@ -30,7 +30,7 @@ if OUT.exists(): shutil.rmtree(OUT)
 OUT.mkdir(parents=True)
 
 # ---- sub-pages, copied as is without the login guard ----
-for d in ['book', 'quiz', 'escape', 'puzzles', 'project']:
+for d in ['book', 'quiz', 'escape', 'puzzles', 'project', 'live']:
     shutil.copytree(SRC / d, OUT / d)
 for p in OUT.rglob('index.html'):
     p.write_text(unguard(p.read_text(encoding='utf-8')), encoding='utf-8')
@@ -49,6 +49,14 @@ decks = [d for d in json.loads((SRC / 'decks.json').read_text(encoding='utf-8'))
 (OUT / 'decks.json').write_text(json.dumps(decks, ensure_ascii=False), encoding='utf-8')
 shutil.copytree(ROOT / 'site' / 'accessibility', OUT / 'accessibility')   # the footer links to /accessibility/
 (OUT / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')
+# live classroom games (v1.4): player page, QR code, and the game function with its own Blobs store
+shutil.copytree(ROOT / 'site' / 'play', OUT / 'play')
+(OUT / 'vendor').mkdir(); shutil.copy(ROOT / 'site/vendor/qrcode.min.js', OUT / 'vendor'); shutil.copy(ROOT / 'site/vendor/qrcode-LICENSE.md', OUT / 'vendor')
+fn = OUT / 'netlify' / 'functions'; fn.mkdir(parents=True)
+for f in ['live.mjs', 'live_sets.json']: shutil.copy(ROOT / 'site/netlify/functions' / f, fn / f)
+(OUT / 'netlify.toml').write_text('[build]\n  publish = "."\n\n[functions]\n  directory = "netlify/functions"\n  node_bundler = "esbuild"\n')
+(OUT / '_redirects').write_text('/netlify/*  /404.html  404!\n')   # never serve the function source (it holds the answers)
+shutil.copy(ROOT / 'site/404.html', OUT / '404.html')
 
 # ---- home page ----
 t = (SRC / 'index.html').read_text(encoding='utf-8')
