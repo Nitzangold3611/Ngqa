@@ -1,0 +1,40 @@
+TC-001 | סל קניות | Failed
+TC-002 | התחברות | Passed
+TC-003 | פרופיל | Failed
+TC-004 | התחברות | Passed
+TC-005 | התחברות | Passed
+TC-006 | חיפוש | Failed
+TC-007 | סל קניות | Passed
+TC-008 | חיפוש | Passed
+TC-009 | פרופיל | Blocked
+TC-010 | התחברות | Passed
+TC-011 | חיפוש | Passed
+TC-012 | תשלומים | Failed
+TC-013 | תשלומים | Failed
+TC-014 | חיפוש | Blocked
+TC-015 | התחברות | Passed
+TC-016 | התחברות | Failed
+TC-017 | התחברות | Passed
+TC-018 | תשלומים | Failed
+TC-019 | סל קניות | Failed
+TC-020 | פרופיל | Passed
+TC-021 | פרופיל | Passed
+TC-022 | חיפוש | Failed
+TC-023 | חיפוש | Failed
+TC-024 | פרופיל | Passed
+TC-025 | חיפוש | Passed
+TC-026 | חיפוש | Failed
+TC-027 | חיפוש | Failed
+TC-028 | חיפוש | Blocked
+TC-029 | תשלומים | Passed
+TC-030 | תשלומים | Failed
+TC-031 | התחברות | Passed
+TC-032 | סל קניות | Failed
+TC-033 | התחברות | Failed
+TC-034 | תשלומים | Failed
+TC-035 | פרופיל | Passed
+TC-036 | תשלומים | Failed
+TC-037 | חיפוש | Passed
+TC-038 | התחברות | Passed
+TC-039 | סל קניות | Blocked
+TC-040 | חיפוש | Passed

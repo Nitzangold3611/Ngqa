@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>משחק כיתתי | NGQA</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem('ngqa-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;--navy:#121133;--teal:#14DACD;--teal-d:light-dark(#0b7c76,#0E9F97);--orange:#F38911;--orange-t:light-dark(#a75d08,#F38911);--red:light-dark(#c62f36,#ff8a8f);--green:light-dark(#0f7650,#3ddc97);
+--bg:light-dark(#f4f6fb,#0b0a24);--card:light-dark(#fff,#18173f);--ink:light-dark(#121133,#eef0ff);--mute:light-dark(#5d5c7c,#a9a8cf);--line:light-dark(#d5d8e8,#2a2960)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Heebo,Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}
+.bar{background:var(--navy);color:#fff;display:flex;gap:10px;align-items:center;padding:10px 16px}
+.bar img{height:30px}.bar b{flex:1}.bar .sc{font-weight:800;font-variant-numeric:tabular-nums}
+.wrap{max-width:760px;margin:auto;padding:18px 14px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px}
+h1{font-size:24px;margin:0 0 12px}h2{font-size:20px;margin:0 0 10px}
+label{display:block;font-weight:700;margin:12px 0 6px}
+input,select,textarea{width:100%;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 14px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+#code{letter-spacing:.35em;text-transform:uppercase;font-weight:800;font-size:24px;text-align:center;direction:ltr}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--orange);color:var(--navy);font-weight:800;padding:14px;margin-top:16px;cursor:pointer;font-size:18px}
+.btn[disabled]{opacity:.55;cursor:default}
+.mute{color:var(--mute)}.ok2{color:var(--green);font-weight:700;min-height:1.5em}.err{color:var(--red);font-weight:700;min-height:1.5em}
+.timer{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 14px}.timer i{display:block;height:100%;background:var(--teal);transition:width .9s linear}
+.head{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-weight:700;font-size:15px}
+.q{font-size:20px;font-weight:700;margin:4px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:start;border:0;border-radius:14px;padding:14px;color:#fff;font-weight:700;min-height:64px;cursor:pointer;width:100%}
+.opt .l{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.22);font-weight:800}
+.o0{background:#b4232c}.o1{background:#1559b8}.o2{background:#8a6100}.o3{background:#1b7a3d}
+.opt[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:2px}.opt[disabled]{cursor:default;filter:grayscale(.75)}.opt[aria-pressed=true][disabled]{filter:none}
+.ctx{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:15.5px}
+.ctx p{margin:3px 0}
+.lines{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ln{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.ln .tx{font-weight:600;margin-bottom:8px}.ln .tx b{color:var(--teal-d);margin-inline-end:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:14.5px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--navy)}
+.ln.f{border-color:var(--orange)}
+.ln.ok{border-color:var(--green)}.ln.no{border-color:var(--red)}
+.ln .why{margin-top:6px;font-size:15px}
+pre{direction:ltr;text-align:left;white-space:pre-wrap;background:#0f1b2e;color:#e7f0ff;border-radius:12px;padding:12px;font:14px/1.5 Consolas,monospace;max-height:340px;overflow:auto}
+.copy{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer}
+.res{font-size:22px;font-weight:800;text-align:center;margin:6px 0}
+.res.ok{color:var(--green)}.res.no{color:var(--red)}
+.big{font-size:44px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.center{text-align:center}
+.pill{display:inline-block;border-radius:999px;background:var(--teal);color:var(--navy);font-weight:800;padding:2px 12px;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:10px}
+</style>
+</head>
+<body>
+<div class="bar"><img src="/logo.png" alt="NGQA"><b id="ttl">משחק כיתתי</b><span class="sc" id="sc" aria-live="off"></span></div>
+<main class="wrap" id="main" tabindex="-1"></main>
+<div class="sr" aria-live="polite" id="say"></div>
+<footer>NGQA ייעוץ והדרכה בבדיקות תוכנה · <a href="/accessibility/">הצהרת נגישות</a></footer>
+<script>
+(()=>{
+const API='/api/live', $=s=>document.querySelector(s), M=$('#main');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TYPES={h:'הזיה',r:'שגיאת הסקה',b:'הטיה'}, L='אבגד';
+let room=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);
+let me=null, st=null, off=0, view='', flags={}, sent=false, raceRes=null, tick=null, poll=null, lastKey='';
+try{me=JSON.parse(sessionStorage.getItem('ngqa-live')||'null');if(me&&room&&me.room!==room)me=null;if(me&&!room)room=me.room}catch(e){}
+const say=t=>{$('#say').textContent='';setTimeout(()=>$('#say').textContent=t,60)};
+async function post(b){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({error:'שגיאת רשת'}));if(!r.ok)throw new Error(j.error||'שגיאה');return j}
+async function state(){const r=await fetch('/api/live/state/'+room+'?t='+Math.floor(Date.now()/1000),{cache:'no-store'});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'החדר לא נמצא');return j}
+function setScore(s){$('#sc').textContent=s==null?'':s+' נק׳'}
+
+function joinForm(err){
+  view='join';
+  M.innerHTML=`<div class="card"><h1>הצטרפות למשחק</h1><form id="jf" novalidate>
+  <label for="code">קוד החדר</label><input id="code" inputmode="text" autocomplete="off" maxlength="5" value="${esc(room)}" aria-describedby="jerr">
+  <label for="nm">כינוי</label><input id="nm" maxlength="20" autocomplete="nickname" aria-describedby="jerr">
+  <div id="tw" hidden><label for="tm">קבוצה</label><select id="tm"></select></div>
+  <p class="err" id="jerr" role="alert">${esc(err||'')}</p>
+  <button class="btn" type="submit">הצטרפות</button></form></div>`;
+  const code=$('#code');
+  const loadTeams=async()=>{const c=code.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==5)return;room=c;try{const s=await state();$('#ttl').textContent=s.title;if(s.teams&&s.teams.length){$('#tm').innerHTML='<option value="">בחרו קבוצה</option>'+s.teams.map(t=>`<option>${esc(t)}</option>`).join('');$('#tw').hidden=false}else $('#tw').hidden=true;$('#jerr').textContent=''}catch(e){$('#jerr').textContent=e.message}};
+  code.addEventListener('input',loadTeams);if(room.length===5)loadTeams();
+  (room.length===5?$('#nm'):code).focus();
+  $('#jf').onsubmit=async e=>{e.preventDefault();const b=e.submitter||$('#jf .btn');b.disabled=true;
+    try{room=code.value.toUpperCase().replace(/[^A-Z0-9]/g,'');const j=await post({op:'join',room,name:$('#nm').value,team:$('#tm').value});
+      me={room,pid:j.pid,t:j.t,name:j.name,team:j.team};sessionStorage.setItem('ngqa-live',JSON.stringify(me));history.replaceState(null,'','?room='+room);start()}
+    catch(err){$('#jerr').textContent=err.message;b.disabled=false}};
+}
+
+function timer(){clearInterval(tick);const upd=()=>{const el=$('#tbar');if(!el||!st||st.phase!=='open')return;const left=Math.max(0,st.openedAt+st.limit*1000-(Date.now()+off));const pct=Math.max(0,Math.min(100,left/(st.limit*10)));el.querySelector('i').style.width=pct+'%';const s=Math.ceil(left/1000);$('#tleft').textContent=s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s+' שנ׳'};upd();tick=setInterval(upd,1000)}
+
+function render(){
+  if(st.phase==='open'&&view==='open:'+st.i){timer();return}
+  const key=st.phase+':'+st.i+':'+st.v;
+  if(key===lastKey)return; const prevPhase=view; lastKey=key;
+  $('#ttl').textContent=st.title;
+  if(st.phase==='lobby'){view='lobby';M.innerHTML=`<div class="card center"><h1>נכנסתם! 🎉</h1><p class="big" style="font-size:28px">${esc(me.name)}</p>${me.team?`<p><span class="pill">${esc(me.team)}</span></p>`:''}<p class="mute">מחכים שהמנחה יתחיל…</p></div>`;say('נכנסתם למשחק. מחכים למנחה.');return}
+  if(st.phase==='open'){
+    if(view!=='open:'+st.i){flags={};sent=false;raceRes=null}
+    view='open:'+st.i; const it=st.item, n=st.i+1;
+    let h=`<div class="card"><div class="head"><span>${st.game==='quiz'?'שאלה':st.game==='hunt'?'סבב':'אתגר'} ${n} מתוך ${st.total}</span><span id="tleft"></span></div><div class="timer" id="tbar" aria-hidden="true"><i></i></div>`;
+    if(st.game==='quiz'){
+      h+=`<p class="q" id="qq">${esc(it.q)}</p><div class="opts" role="group" aria-labelledby="qq">${it.opts.map((o,k)=>`<button class="opt o${k}" data-c="${k}" aria-pressed="false"><span class="l">${L[k]}</span><span>${esc(o)}</span></button>`).join('')}</div><p class="err" id="aerr" role="alert"></p>`;
+    }else if(st.game==='hunt'){
+      h+=`<h2>${esc(it.t)}</h2><div class="ctx">${it.ctx.map(c=>`<p>${esc(c)}</p>`).join('')}</div><p class="mute">${esc(it.task)} — סמנו כל שורה שגויה ובחרו את סוג השגיאה. אפשר לשלוח שוב עד שהזמן נגמר.</p>
+      <ol class="lines">${it.lines.map((l,k)=>`<li class="ln" id="ln${k}"><div class="tx"><b>${k+1}.</b>${esc(l)}</div><div class="seg" role="group" aria-label="שורה ${k+1}: סוג השגיאה">${[['','תקינה'],['h','הזיה'],['r','שגיאת הסקה'],['b','הטיה']].map(([v,t])=>`<button type="button" data-l="${k}" data-v="${v}" aria-pressed="${(flags[k]||'')===v}">${t}</button>`).join('')}</div></li>`).join('')}</ol>
+      <button class="btn" id="hsend">שליחה</button><p class="ok2" id="aerr" role="status"></p>`;
+    }else{
+      h+=`<h2>${esc(it.t)}</h2><p>${esc(it.text)}</p>${it.data?`<pre id="dat" tabindex="0">${esc(it.data)}</pre><button class="copy" id="cp" type="button">העתקה</button>`:''}
+      <p class="mute">היעזרו ב-Claude, ב-ChatGPT או בכל כלי AI — אבל בדקו את התשובה! כל תשובה שגויה מורידה 150 נקודות.</p>
+      <form id="rf"><label for="ra">התשובה (${esc(it.hint)})</label><input id="ra" autocomplete="off" maxlength="40"><button class="btn" type="submit">בדיקה</button></form><p class="res" id="rres" role="status"></p>`;
+    }
+    M.innerHTML=h+'</div>'; timer(); bind(); say((st.game==='quiz'?'שאלה ':st.game==='hunt'?'סבב ':'אתגר ')+n+' נפתח'); M.focus(); return;
+  }
+  if(st.phase==='reveal'||st.phase==='end') return reveal();
+}
+
+function bind(){
+  M.querySelectorAll('.opt').forEach(b=>b.onclick=async()=>{if(sent)return;sent=true;M.querySelectorAll('.opt').forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');
+    try{await post({op:'answer',room,pid:me.pid,t:me.t,i:st.i,c:+b.dataset.c});$('#aerr').textContent='';say('התשובה נשלחה');b.insertAdjacentHTML('beforeend','<span class="sr"> (נשלחה)</span>')}
+    catch(e){$('#aerr').textContent=e.message}});
+  M.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const k=b.dataset.l,v=b.dataset.v;if(v)flags[k]=v;else delete flags[k];
+    b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#ln'+k).classList.toggle('f',!!v)});
+  const hs=$('#hsend');if(hs)hs.onclick=async()=>{hs.disabled=true;try{const j=await post({op:'answer',room,pid:me.pid,t:me.t,i:st.i,flags});$('#aerr').textContent=`נשלח — סימנתם ${j.n} שורות. אפשר לעדכן ולשלוח שוב.`}catch(e){$('#aerr').textContent=e.message}hs.disabled=false};
+  const cp=$('#cp');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(st.item.data);cp.textContent='הועתק ✓'}catch(e){const r=document.createRange();r.selectNodeContents($('#dat'));getSelection().removeAllRanges();getSelection().addRange(r);cp.textContent='סמנו והעתיקו'}};
+  const rf=$('#rf');if(rf)rf.onsubmit=async e=>{e.preventDefault();const v=$('#ra').value;if(!v.trim())return;const b=rf.querySelector('button');b.disabled=true;
+    try{const j=await post({op:'answer',room,pid:me.pid,t:me.t,i:st.i,text:v});setScore(j.score);
+      if(j.ok){$('#rres').className='res ok';$('#rres').textContent=`נכון! +${j.pts} נקודות`;$('#ra').disabled=true;return}
+      $('#rres').className='res no';$('#rres').textContent=`לא נכון (ניסיון ${j.tries}). בדקו שוב — אולי ה-AI טעה?`}
+    catch(err){$('#rres').className='res no';$('#rres').textContent=err.message}b.disabled=false};
+}
+
+async function reveal(){
+  clearInterval(tick); view=st.phase; let my=null;
+  try{my=await post({op:'me',room,pid:me.pid,t:me.t});setScore(my.score)}catch(e){}
+  const a=my&&my.ans?my.ans[st.i]:null, it=st.item, sol=st.sol;
+  const rank=(st.board||[]).findIndex(b=>b.name===me.name&&b.team===(me.team||''))+1;
+  let h='<div class="card">';
+  if(st.phase==='end')h+=`<h1 class="center">המשחק הסתיים!</h1>`;
+  if(it&&sol){
+    if(st.game==='quiz'){const ok=a&&a.ok;h+=`<p class="res ${ok?'ok':'no'}">${a?(ok?`נכון! +${a.pts}`:'לא נכון'):'לא עניתם'}</p><p class="q">${esc(it.q)}</p><p><b>התשובה הנכונה: ${L[sol.ans]}.</b> ${esc(it.opts[sol.ans])}</p><p class="mute">${esc(sol.why)}</p>`}
+    else if(st.game==='hunt'){const f=(a&&a.flags)||{};h+=`<p class="res">${a?`+${a.pts} נקודות`:'לא שלחתם תשובה'}</p><h2>${esc(it.t)}</h2><ol class="lines">${it.lines.map((l,k)=>{const e=sol.err[k],m=f[k];const cls=e?(m?'ok':'no'):(m?'no':'');return `<li class="ln ${cls}"><div class="tx"><b>${k+1}.</b>${esc(l)}</div>${e?`<div class="why"><b>${TYPES[e.type]}:</b> ${esc(e.why.replace(/^[^:]+:\s*/,''))}${m?` <span class="mute">(סימנתם: ${TYPES[m]})</span>`:' <span class="mute">(לא סימנתם)</span>'}</div>`:m?`<div class="why mute">השורה תקינה — סימנתם אותה כ${TYPES[m]}</div>`:''}</li>`}).join('')}</ol>`}
+    else{h+=`<p class="res ${a&&a.ok?'ok':'no'}">${a&&a.ok?`פתרתם! +${a.pts}`:'לא נפתר'}</p><h2>${esc(it.t)}</h2><p><b>התשובה: ${esc(sol.accept)}</b></p><p class="mute">${esc(sol.why)}</p>`}
+  }
+  h+=`<p class="center">הניקוד שלכם: <b>${my?my.score:0}</b>${rank?` · מקום ${rank} מתוך ${st.board.length}`:''}</p></div>`;
+  M.innerHTML=h; say(st.phase==='end'?'המשחק הסתיים':'התשובה נחשפה'); M.focus();
+}
+
+async function loop(){try{const s=await state();off=s.now-Date.now();const changed=!st||s.v!==st.v||s.phase!==st.phase;st=s;if(changed)render()}catch(e){if(/לא נמצא|פג/.test(e.message)){clearInterval(poll);sessionStorage.removeItem('ngqa-live');me=null;joinForm(e.message)}}}
+function start(){lastKey='';clearInterval(poll);post({op:'me',room,pid:me.pid,t:me.t}).catch(()=>{});loop();poll=setInterval(loop,1500)}
+if(me&&room)start();else joinForm();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+
+<!--GUARD--><!--/GUARD-->
+<script>try{const t=localStorage.getItem('ngqa-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>משחקים כיתתיים חיים · CT-GenAI | NGQA</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="/vendor/qrcode.min.js"></script>
+<style>
+:root{color-scheme:light dark;--navy:#121133;--teal:#14DACD;--teal-d:light-dark(#0b7c76,#0E9F97);--orange:#F38911;--orange-t:light-dark(#a75d08,#F38911);--red:light-dark(#c62f36,#ff8a8f);--green:light-dark(#0f7650,#3ddc97);
+--bg:light-dark(#f4f6fb,#0b0a24);--card:light-dark(#fff,#18173f);--ink:light-dark(#121133,#eef0ff);--mute:light-dark(#5d5c7c,#a9a8cf);--line:light-dark(#d5d8e8,#2a2960)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Heebo,Arial,sans-serif}
+button,input,select{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.bar{background:var(--navy);color:#fff;display:flex;gap:10px;align-items:center;padding:10px max(3vw,14px);flex-wrap:wrap}
+.bar img{height:32px}.bar b{flex:1;font-size:18px}
+.bar a,.bar button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:6px 14px;text-decoration:none;font-size:15px;cursor:pointer}
+.wrap{max-width:1400px;margin:auto;padding:22px max(3vw,14px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.5vw,30px);margin-bottom:16px}
+h1{font-size:clamp(24px,3vw,34px);margin:0 0 10px}h2{font-size:22px;margin:0 0 10px}
+.mute{color:var(--mute)}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+.game{border:2px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);cursor:pointer;display:block}
+.game input{position:absolute;opacity:0}
+.game:has(input:checked){border-color:var(--orange);box-shadow:0 0 0 3px color-mix(in srgb,var(--orange) 30%,transparent)}
+.game:has(input:focus-visible){outline:3px solid var(--orange);outline-offset:2px}
+.game b{display:block;font-size:20px}.game span{display:block;color:var(--mute);font-size:15.5px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+.row>div{flex:1 1 220px}
+label.f{display:block;font-weight:700;margin:10px 0 6px}
+input[type=text],input[type=number],select{width:100%;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.btn{border:0;border-radius:14px;background:var(--orange);color:var(--navy);font-weight:800;padding:12px 22px;cursor:pointer;font-size:18px}
+.btn.sec{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:default}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.join{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+@media(max-width:800px){.join{grid-template-columns:1fr}}
+#qr{background:#fff;padding:12px;border-radius:14px;width:260px;height:260px}
+.code{font-size:clamp(56px,9vw,110px);font-weight:800;letter-spacing:.12em;direction:ltr;text-align:center;color:var(--teal-d);line-height:1}
+.url{direction:ltr;text-align:center;font-weight:700;font-size:20px;word-break:break-all}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700}
+.chip small{color:var(--mute);font-weight:500}
+.head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.clock{font-size:46px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--orange-t);min-width:110px;text-align:center}
+.cnt{font-weight:800;font-size:20px}
+.q{font-size:clamp(24px,2.8vw,34px);font-weight:800;line-height:1.35;margin:10px 0 18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:800px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:14px;align-items:center;border-radius:16px;padding:18px;color:#fff;font-weight:700;font-size:clamp(18px,2vw,24px);position:relative;overflow:hidden}
+.opt .l{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.22);font-weight:800}
+.o0{background:#b4232c}.o1{background:#1559b8}.o2{background:#8a6100}.o3{background:#1b7a3d}
+.opt.dim{background:var(--bg);color:var(--ink);border:2px solid var(--line)}.opt.dim .l{background:var(--line);color:var(--ink)}.opt.dim .n{background:var(--line)}.opt.win{outline:5px solid var(--ink);outline-offset:3px}
+.opt .n{margin-inline-start:auto;background:rgba(0,0,0,.25);border-radius:999px;padding:2px 12px;font-variant-numeric:tabular-nums}
+.why{background:var(--bg);border-inline-start:5px solid var(--teal);border-radius:10px;padding:12px 16px;margin-top:16px}
+.ctx{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin-bottom:12px}
+.ctx p{margin:3px 0}
+.lines{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ln{border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ln b.k{color:var(--teal-d)}.ln .t{flex:1 1 400px;font-weight:600}
+.ln.bad{border-color:var(--red)}.ln .tag{background:var(--red);color:#fff;border-radius:999px;padding:1px 10px;font-size:15px;font-weight:700}
+.ln .hits{color:var(--mute);font-size:15px}
+.ln .w{flex-basis:100%;font-size:16px}
+pre{direction:ltr;text-align:left;white-space:pre-wrap;background:#0f1b2e;color:#e7f0ff;border-radius:12px;padding:14px;font:16px/1.5 Consolas,monospace;max-height:420px;overflow:auto}
+.board{display:grid;gap:8px}
+.br{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:700}
+.br .p{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;flex:none}
+:root[data-theme=dark] .br .p{background:var(--teal);color:var(--navy)}
+.br .s{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+.br .tm{color:var(--mute);font-weight:500}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:20px 0}
+.pd{background:var(--teal);color:var(--navy);border-radius:14px 14px 0 0;width:min(30%,220px);text-align:center;padding:12px;font-weight:800}
+.pd .nm{font-size:22px}.pd .pl{font-size:42px}
+.err{color:var(--red);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:12px}
+/*a11y-c*/</style>
+</head>
+<body>
+<div class="bar"><img src="/logo.png" alt="NGQA"><b>משחקים כיתתיים חיים</b><button type="button" id="fs">מסך מלא</button><a href="../" id="back">חזרה לקורס</a></div>
+<main class="wrap" id="main" tabindex="-1"></main>
+<div class="sr" aria-live="polite" id="say"></div>
+<footer>כל הזכויות שמורות ל-NGQA ייעוץ והדרכה בבדיקות תוכנה · <a href="/accessibility/">הצהרת נגישות</a></footer>
+<script>
+(()=>{
+const API='/api/live', $=s=>document.querySelector(s), M=$('#main');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L='אבגד', TYPES={h:'הזיה',r:'שגיאת הסקה',b:'הטיה'};
+const GAMES={quiz:{t:'חידון חי — 40 שאלות',d:'שאלות אמריקאיות על כל חמשת הפרקים. נקודות על תשובה נכונה ובונוס על מהירות.',lim:25,u:'שניות לשאלה'},
+  hunt:{t:'ציד שגיאות AI',d:'6 סבבים: פלט של AI עם הזיות, שגיאות הסקה והטיות. מוצאים את השורות השגויות ומסווגים אותן.',lim:180,u:'שניות לסבב'},
+  race:{t:'מרוץ AI',d:'8 אתגרים שפותרים בעזרת Claude או ChatGPT. תשובה מדויקת — וכל טעות עולה 150 נקודות.',lim:480,u:'שניות לאתגר'}};
+let H=null, S=null, poll=null, tick=null, off=0, revealing=false, shown='';
+try{H=JSON.parse(sessionStorage.getItem('ngqa-live-host')||'null')}catch(e){}
+const say=t=>{$('#say').textContent='';setTimeout(()=>$('#say').textContent=t,60)};
+async function post(b){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({error:'שגיאת רשת'}));if(!r.ok)throw new Error(j.error||'שגיאה');return j}
+const act=(a,x)=>post({op:'act',room:H.room,host:H.host,a,...(x||{})});
+$('#fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+
+function setup(err){
+  clearInterval(poll);clearInterval(tick);
+  M.innerHTML=`<div class="card"><h1>פתיחת משחק לכיתה</h1><p class="mute">המרצה פותח חדר ומציג את המסך הזה בכיתה. הסטודנטים נכנסים מהטלפון או מהמחשב עם קוד החדר — בלי התחברות.</p>
+  <form id="sf"><fieldset style="border:0;padding:0;margin:0"><legend class="sr">בחירת משחק</legend><div class="games">${Object.entries(GAMES).map(([k,g],i)=>`<label class="game"><input type="radio" name="g" value="${k}" ${i?'':'checked'}><b>${g.t}</b><span>${g.d}</span></label>`).join('')}</div></fieldset>
+  <div class="row"><div><label class="f" for="md">איך משחקים?</label><select id="md"><option value="solo">כל אחד לעצמו</option><option value="teams">בקבוצות (כל אחד מהטלפון שלו, הניקוד של הקבוצה = ממוצע)</option></select></div>
+  <div><label class="f" for="lim" id="liml"></label><input type="number" id="lim" min="10" max="1800"></div></div>
+  <div id="tw" hidden><label class="f" for="tn">מספר קבוצות</label><select id="tn">${[2,3,4,5,6,7,8].map(n=>`<option ${n===4?'selected':''}>${n}</option>`).join('')}</select><div class="teams" id="tl"></div></div>
+  <p class="err" role="alert">${esc(err||'')}</p><button class="btn" type="submit">פתיחת חדר</button></form></div>`;
+  const g=()=>M.querySelector('input[name=g]:checked').value;
+  const upd=()=>{const x=GAMES[g()];$('#liml').textContent='זמן — '+x.u;$('#lim').value=x.lim};
+  M.querySelectorAll('input[name=g]').forEach(r=>r.onchange=upd);upd();
+  const names=['צוות כתום','צוות טורקיז','צוות כחול','צוות סגול','צוות ירוק','צוות אדום','צוות צהוב','צוות אפור'];
+  const drawTeams=()=>{const n=+$('#tn').value;$('#tl').innerHTML=Array.from({length:n},(_,k)=>`<input type="text" aria-label="שם קבוצה ${k+1}" maxlength="24" value="${names[k]}">`).join('')};
+  $('#md').onchange=()=>{$('#tw').hidden=$('#md').value!=='teams';drawTeams()};$('#tn').onchange=drawTeams;
+  $('#sf').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;
+    try{const teams=$('#md').value==='teams'?[...$('#tl').querySelectorAll('input')].map(i=>i.value.trim()).filter(Boolean):[];
+      const j=await post({op:'create',game:g(),teams,limit:+$('#lim').value});H={room:j.room,host:j.host};sessionStorage.setItem('ngqa-live-host',JSON.stringify(H));run()}
+    catch(err){setup(err.message)}};
+}
+
+function qr(el,text){const m=NGQAQR(text),n=m.length,s=el.width/(n+2),c=el.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,el.width,el.height);c.fillStyle='#121133';
+  m.forEach((r,y)=>r.forEach((d,x)=>{if(d)c.fillRect(Math.floor((x+1)*s),Math.floor((y+1)*s),Math.ceil(s),Math.ceil(s))}))}
+
+function clock(){clearInterval(tick);const u=()=>{if(!S||S.phase!=='open')return;const left=Math.max(0,S.openedAt+S.limit*1000-(Date.now()+off)),s=Math.ceil(left/1000);const el=$('#clk');if(el)el.textContent=s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s;
+  if(left<=0&&!revealing){revealing=true;act('reveal').then(refresh).catch(()=>{revealing=false})}};u();tick=setInterval(u,500)}
+
+function boardHtml(){const b=S.board||[],t=S.tboard||[];
+  const one=(arr,f)=>arr.length?`<div class="board">${arr.map((x,k)=>`<div class="br"><span class="p">${k+1}</span>${f(x)}</div>`).join('')}</div>`:'<p class="mute">עוד אין ניקוד</p>';
+  return `<div class="cols">${t.length?`<div><h2>קבוצות</h2>${one(t.slice(0,8),x=>`<span>${esc(x.team)} <span class="tm">(${x.n})</span></span><span class="s">${x.score}</span>`)}</div>`:''}<div><h2>מובילים</h2>${one(b.slice(0,t.length?5:8),x=>`<span>${esc(x.name)}${x.team?` <span class="tm">· ${esc(x.team)}</span>`:''}</span><span class="s">${x.score}</span>`)}</div></div>`}
+
+function draw(){
+  const key=S.phase+':'+S.i+':'+S.v; const it=S.item, last=S.i>=S.total-1;
+  if(S.phase==='lobby'){
+    const url=location.origin+'/play/?room='+S.room;
+    if(shown!==key){shown=key;M.innerHTML=`<div class="card"><h1>${esc(S.title)} — הצטרפו!</h1><div class="join"><canvas id="qr" width="260" height="260" role="img" aria-label="קוד QR לכתובת ההצטרפות"></canvas>
+      <div><p class="mute" style="margin:0">נכנסים לכתובת</p><p class="url">${esc(location.host)}/play</p><p class="mute" style="margin:0">ומקלידים את הקוד</p><p class="code" aria-label="קוד החדר ${[...S.room].join(' ')}">${S.room}</p></div></div>
+      <h2 style="margin-top:18px">מחוברים: <span id="cnt">${S.count||0}</span></h2><div class="chips" id="chips"></div>
+      <div class="ctrl" style="margin-top:16px"><button class="btn" id="go">התחלת המשחק</button><button class="btn sec" id="new">משחק חדש</button></div></div>`;
+      qr($('#qr'),url);$('#go').onclick=()=>act('open',{i:0}).then(refresh);$('#new').onclick=()=>{if(confirm('לסגור את החדר ולפתוח משחק חדש?')){sessionStorage.removeItem('ngqa-live-host');H=null;setup()}}}
+    $('#cnt').textContent=S.count||0;$('#chips').innerHTML=(S.roster||[]).map(p=>`<span class="chip">${esc(p.name)}${p.team?` <small>${esc(p.team)}</small>`:''}</span>`).join('');return}
+  const live=S.live||{};
+  if(S.phase==='open'){
+    if(shown!==key){shown=key;revealing=false;const lbl=S.game==='quiz'?'שאלה':S.game==='hunt'?'סבב':'אתגר';
+      let h=`<div class="card"><div class="head"><span class="mute" style="font-weight:700">${lbl} ${S.i+1} מתוך ${S.total}${S.game==='quiz'&&it.lo?` · סעיף ${esc(it.lo)}`:''}</span><span class="cnt" id="ans"></span><span class="clock" id="clk" aria-hidden="true"></span></div>`;
+      if(S.game==='quiz')h+=`<p class="q">${esc(it.q)}</p><div class="opts">${it.opts.map((o,k)=>`<div class="opt o${k}"><span class="l">${L[k]}</span><span>${esc(o)}</span></div>`).join('')}</div>`;
+      else if(S.game==='hunt')h+=`<h1>${esc(it.t)}</h1><div class="ctx">${it.ctx.map(c=>`<p>${esc(c)}</p>`).join('')}</div><h2>${esc(it.task)}</h2><ol class="lines">${it.lines.map((l,k)=>`<li class="ln"><b class="k">${k+1}.</b><span class="t">${esc(l)}</span></li>`).join('')}</ol>`;
+      else h+=`<h1>${esc(it.t)}</h1><p class="q" style="font-size:24px">${esc(it.text)}</p>${it.data?`<pre tabindex="0">${esc(it.data)}</pre>`:''}<p class="mute">פותרים בעזרת Claude, ChatGPT או כל כלי AI — ומקלידים את התשובה בטלפון (${esc(it.hint)}).</p>`;
+      h+=`<div class="ctrl" style="margin-top:18px"><button class="btn" id="rv">חשיפת התשובה</button><button class="btn sec" id="ex">+30 שניות</button><button class="btn sec" id="end">סיום המשחק</button></div></div>`;
+      M.innerHTML=h;$('#rv').onclick=()=>{revealing=true;act('reveal').then(refresh)};$('#ex').onclick=()=>act('extend',{sec:30}).then(refresh);$('#end').onclick=()=>{if(confirm('לסיים את המשחק עכשיו?'))act('end').then(refresh)};
+      say(lbl+' '+(S.i+1));clock()}
+    const n=live.n||0,of=S.count||0;$('#ans').textContent=(S.game==='race'?`פתרו ${live.solved||0} · `:'')+`${S.game==='race'?'ניסו':'ענו'} ${n} מתוך ${of}`;
+    if(S.game==='quiz'&&of&&n>=of&&!revealing){revealing=true;act('reveal').then(refresh)}
+    return}
+  if(shown===key)return; shown=key; clearInterval(tick);
+  const sol=S.sol, st=S.stats||{};
+  let h='<div class="card">';
+  if(S.phase==='end'){const b=S.board||[],t=S.tboard||[];h+=`<h1 style="text-align:center">🏆 סיום המשחק</h1>`;
+    if(t.length)h+=`<p style="text-align:center;font-size:26px;font-weight:800">הקבוצה המנצחת: ${esc(t[0].team)} (${t[0].score})</p>`;
+    const pod=[b[1],b[0],b[2]];h+=`<div class="podium">${pod.map((x,k)=>x?`<div class="pd" style="height:${[150,200,120][k]}px"><div class="pl">${[2,1,3][k]}</div><div class="nm">${esc(x.name)}</div><div>${x.score}</div></div>`:'').join('')}</div>`+boardHtml();
+    h+=`<div class="ctrl" style="margin-top:16px"><button class="btn" id="new">משחק חדש</button></div></div>`;M.innerHTML=h;$('#new').onclick=()=>{sessionStorage.removeItem('ngqa-live-host');H=null;setup()};say('המשחק הסתיים');return}
+  if(it&&sol){
+    if(S.game==='quiz'){const c=st.counts||[0,0,0,0];h+=`<p class="q">${esc(it.q)}</p><div class="opts">${it.opts.map((o,k)=>`<div class="opt o${k} ${k===sol.ans?'win':'dim'}"><span class="l">${k===sol.ans?'✓':L[k]}</span><span>${esc(o)}</span><span class="n" aria-label="${c[k]} בחרו">${c[k]}</span></div>`).join('')}</div><div class="why"><b>התשובה: ${L[sol.ans]}.</b> ${esc(sol.why)}</div>`}
+    else if(S.game==='hunt'){const per=st.per||{};h+=`<h1>${esc(it.t)} — התשובות</h1><ol class="lines">${it.lines.map((l,k)=>{const e=sol.err[k];return `<li class="ln ${e?'bad':''}"><b class="k">${k+1}.</b><span class="t">${esc(l)}</span>${e?`<span class="tag">${TYPES[e.type]}</span>`:''}<span class="hits">${per[k]||0} סימנו</span>${e?`<span class="w">${esc(e.why)}</span>`:''}</li>`}).join('')}</ol>`}
+    else h+=`<h1>${esc(it.t)} — התשובה: ${esc(sol.accept)}</h1><div class="why">${esc(sol.why)}</div><p class="cnt">פתרו ${st.solved||0} מתוך ${st.of||0} · ${st.tries||0} ניסיונות${(st.first||[]).length?` · ראשונים: ${st.first.map(esc).join('، ')}`:''}</p>`;
+  }
+  h+=`<div style="margin-top:20px">${boardHtml()}</div><div class="ctrl" style="margin-top:18px">${last?'':`<button class="btn" id="nx">${S.game==='quiz'?'לשאלה הבאה':S.game==='hunt'?'לסבב הבא':'לאתגר הבא'}</button>`}<button class="btn ${last?'':'sec'}" id="end">סיום והכרזת המנצחים</button></div></div>`;
+  M.innerHTML=h; const nx=$('#nx');if(nx){nx.onclick=()=>act('open').then(refresh);nx.focus()} $('#end').onclick=()=>act('end').then(refresh); say('התשובה נחשפה');
+}
+
+async function refresh(){try{const s=await post({op:'host',room:H.room,host:H.host});off=s.now-Date.now();S=s;draw()}catch(e){if(/לא נמצא|פג|רק המנחה/.test(e.message)){sessionStorage.removeItem('ngqa-live-host');H=null;setup(e.message)}}}
+function run(){shown='';refresh();clearInterval(poll);poll=setInterval(refresh,2500)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&H)refresh()});
+if(H)run();else setup();
+})();
+</script>
+</body>
+</html>
