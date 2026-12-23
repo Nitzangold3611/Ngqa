@@ -4,7 +4,7 @@
    New students get an invitation e-mail; existing students can get their access updated. */
 (() => {
   const $ = id => document.getElementById(id);
-  const NAMES = { ctfl: 'CTFL 4.0', genai: 'CT-GenAI', sql: 'SQL', ste: 'CT-STE', ai: 'CT-AI', mat: 'CT-MAT', jobs: 'מחפשי עבודה' };
+  const NAMES = { ctfl: 'CTFL 4.0', genai: 'CT-GenAI', sql: 'SQL', ste: 'CT-STE', ai: 'CT-AI', mat: 'CT-MAT', jobs: 'מחפשי עבודה', agents: 'AI Agents' };
   const CS = Object.keys(NAMES);
   const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const toast = (t, bad) => window.boToast && window.boToast(t, bad);
@@ -16,7 +16,7 @@
   const HEAD = { email: ['email', 'mail', 'דואל', 'מייל', 'אימייל', 'דואר', 'כתובתמייל'], name: ['name', 'fullname', 'שם', 'שםמלא'], phone: ['phone', 'mobile', 'טלפון', 'נייד', 'פלאפון'],
     until: ['until', 'expires', 'enddate', 'תוקף', 'תוקףעד', 'בתוקףעד', 'עדתאריך', 'תאריךסיום', 'סיום'] };
   for (const c of CS) HEAD[c] = [c, norm(NAMES[c])];
-  HEAD.ctfl.push('ctfl40', 'יסודות'); HEAD.genai.push('ctgenai', 'gen'); HEAD.ste.push('ctste', 'סייבר'); HEAD.ai.push('ctai'); HEAD.mat.push('ctmat', 'מובייל'); HEAD.jobs.push('סדנה', 'מחפשיעבודה');
+  HEAD.ctfl.push('ctfl40', 'יסודות'); HEAD.genai.push('ctgenai', 'gen'); HEAD.ste.push('ctste', 'סייבר'); HEAD.ai.push('ctai'); HEAD.mat.push('ctmat', 'מובייל'); HEAD.jobs.push('סדנה', 'מחפשיעבודה'); HEAD.agents.push('aiagents', 'סוכנים');
   const LV = { materials: ['חומרים', 'מצגות', 'מצגותוחומרים', 'materials', 'm', 'slides', '1', 'כן', 'yes', 'v', 'x', '✓'], full: ['מלא', 'full', 'f', 'הקלטות', 'כולל הקלטות', 'כוללהקלטות', 'recordings', '2'] };
   function level(v) { const n = norm(v); if (!n) return 'none'; for (const [k, a] of Object.entries(LV)) if (a.map(norm).includes(n)) return k; return null; }
   function date(v) {

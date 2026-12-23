@@ -3,7 +3,7 @@
 The lessons themselves come from the backoffice (Netlify Blobs) through /lessons.js."""
 import pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-NAMES = {'ctfl': 'CTFL 4.0', 'genai': 'CT-GenAI', 'sql': 'SQL', 'ste': 'CT-STE', 'ai': 'CT-AI', 'mat': 'CT-MAT', 'jobs': 'סדנת מחפשי עבודה'}
+NAMES = {'ctfl': 'CTFL 4.0', 'genai': 'CT-GenAI', 'sql': 'SQL', 'ste': 'CT-STE', 'ai': 'CT-AI', 'mat': 'CT-MAT', 'jobs': 'סדנת מחפשי עבודה', 'agents': 'AI Agents Professional'}
 T = '''<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>

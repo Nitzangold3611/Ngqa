@@ -2,7 +2,7 @@
    recorded-lessons tree. The users screen lives in index.html. API: /.netlify/functions/bo (admin only). */
 (() => {
   const A = window.NGQAAuth, $ = id => document.getElementById(id);
-  const NAMES = { ctfl: 'CTFL 4.0', genai: 'CT-GenAI', sql: 'SQL', ste: 'CT-STE', ai: 'CT-AI', mat: 'CT-MAT', jobs: 'מחפשי עבודה' };
+  const NAMES = { ctfl: 'CTFL 4.0', genai: 'CT-GenAI', sql: 'SQL', ste: 'CT-STE', ai: 'CT-AI', mat: 'CT-MAT', jobs: 'מחפשי עבודה', agents: 'AI Agents' };
   const CS = Object.keys(NAMES);
   const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const toast = (t, bad) => window.boToast ? window.boToast(t, bad) : alert(t);

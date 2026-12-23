@@ -13,12 +13,14 @@
 | CT-AI – בדיקות מערכות בינה מלאכותית (AI Testing) | `/courses/ai/` | `site/courses/ai/`, `ai/scripts/`, `scripts/build_course.py`, `scripts/course_ai.json` |
 | CT-MAT – בדיקות אפליקציות מובייל (Mobile Application Testing) | `/courses/mat/` | `site/courses/mat/`, `mat/scripts/`, `scripts/build_course.py`, `scripts/course_mat.json` |
 | סדנת מחפשי עבודה | `/courses/jobs/` | `site/courses/jobs/`, `jobs/scripts/` (כולל `links.py` למסמכי הקישורים), `scripts/course_jobs.json` |
+| AI Agents Professional – בניית סוכני AI ב-n8n | `/courses/agents/` | `site/courses/agents/`, `agents/spec/` (תוכן השקפים והערות המרצה), `agents/scripts/` (`build.sh N` בונה מפגש), `scripts/build_course.py`, `scripts/course_agents.json` |
 
 ## גרסאות
 כל גרסה מתועדת כאן בקצרה, ובפירוט ב-[CHANGELOG.md](CHANGELOG.md). הקומיט של כל גרסה נקרא `Release vX.Y.Z`.
 
 | גרסה | תאריך | מה כוללת |
 |---|---|---|
+| v3.23 | 23.12.2026 | קורס חדש: AI Agents Professional — 8 מצגות מפגש, חוברת תרגילים, מדריך הקמה וכלים, מדריך n8n וקבצי תרגול |
 | v3.22 | 21.12.2026 | CT-GenAI: משחקים כיתתיים חיים — חידון 40 שאלות, ציד שגיאות AI, מרוץ AI |
 | v3.21 | 21.12.2026 | CT-GenAI: השלמת פערים מול הסילבוס — פרק 2 (2.2, 2.3 חדש), פרק 3, ספר מסכם v1.2 |
 | v3.20 | 05.12.2026 | CTFL 4.0: מצגת 366 שאלות תרגול עם הסבר לכל תשובה |

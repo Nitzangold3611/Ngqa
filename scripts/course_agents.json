@@ -1,0 +1,75 @@
+{
+ "name": "AI-Agents",
+ "nch": 8,
+ "sub": {
+  "1": "Introduction to AI Agents",
+  "2": "Designing and Specifying an Agent",
+  "3": "Building Agents Without Code",
+  "4": "Connecting Agents to External Systems",
+  "5": "Memory, Knowledge Bases and RAG",
+  "6": "Multi-Agent Systems",
+  "7": "Testing, Security and Quality Control",
+  "8": "Deployment, Rollout and Final Project"
+ },
+ "lab": {
+  "1": "מפגש 1",
+  "2": "מפגש 2",
+  "3": "מפגש 3",
+  "4": "מפגש 4",
+  "5": "מפגש 5",
+  "6": "מפגש 6",
+  "7": "מפגש 7",
+  "8": "מפגש 8"
+ },
+ "desc": "מצגות, חוברת תרגילים ומדריכים לקורס AI Agents Professional של NGQA – בניית סוכני בינה מלאכותית ב-n8n.",
+ "ogdesc": "כל מפגשי הקורס AI Agents Professional, חוברת התרגילים והמדריכים במקום אחד.",
+ "tag": "NGQA · AI Agents Professional",
+ "h1": "בניית סוכני בינה מלאכותית",
+ "lead": "שמונה מפגשים: מהסוכן הראשון ב-n8n ועד מערכת מרובת סוכנים בייצור, עם בדיקות, אבטחה ובקרת איכות. בוחרים מפגש, עוברים על השקופיות ומורידים כ-PDF.",
+ "boxes": [],
+ "pdocs_title": "חוברות ומדריכים",
+ "docs": [
+  [
+   "exercises.pdf",
+   "📝 חוברת תרגילים (PDF)"
+  ],
+  [
+   "tools-setup-guide.pdf",
+   "🧰 מדריך הקמה וכלים (PDF)"
+  ],
+  [
+   "n8n-guide.pdf",
+   "⚙️ מדריך עבודה עם n8n (PDF)"
+  ],
+  [
+   "AI-Agents-student-files.zip",
+   "📦 קבצי תרגול (ZIP)"
+  ]
+ ],
+ "terms": [
+  [
+   "פרקי הקורס",
+   "מפגשי הקורס"
+  ],
+  [
+   "כל הפרקים",
+   "כל המפגשים"
+  ],
+  [
+   "את פרק ${cur.num}",
+   "את מפגש ${cur.num}"
+  ],
+  [
+   "לפרק הבא",
+   "למפגש הבא"
+  ],
+  [
+   "לפרק זה",
+   "למפגש זה"
+  ],
+  [
+   "תצוגת הפרק",
+   "תצוגת המפגש"
+  ]
+ ]
+}
