@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build search indexes: site/courses/<course>/search.json (slide text, no speaker notes; GenAI also exercise PDFs).
-usage: make_search.py  (paths below)"""
+usage: make_search.py [course ...]  (all courses if none given; paths below)"""
 import json, re, subprocess, glob, os
 SKILL = glob.glob('/root/.claude/skills/synced/*/pptx')[0]
 SITE = '/home/claude/ngqa/site'
@@ -10,7 +10,8 @@ SRC = {'ctfl': [f'/home/claude/work/d{n}_toc.pptx' for n in range(1, 7)] + [f'/h
        'ste': [f'/home/claude/ste/out/ch{n}.pptx' for n in range(1, 12)],
        'ai': [f'/home/claude/ai/out/ch{n}.pptx' for n in range(1, 11)],
        'mat': [f'/home/claude/mat/out/ch{n}.pptx' for n in range(1, 8)],
-       'jobs': [f'/home/claude/jobs/out/ch{n}.pptx' for n in range(1, 5)]}
+       'jobs': [f'/home/claude/jobs/out/ch{n}.pptx' for n in range(1, 5)],
+       'agents': [f'/home/claude/agents/out/ch{n}.pptx' for n in range(1, 9)]}
 DROP = re.compile(r'^(\d+\s*/\s*\d+|☰?\s*תוכן עניינים|כל הזכויות שמורות.*|לתרגיל .*←|לפתיחת התרגיל.*)$')
 
 def clean(block):
@@ -25,7 +26,10 @@ def clean(block):
         if l and not DROP.match(l): out.append(l)
     return out
 
+import sys
 for course, decks in SRC.items():
+    if len(sys.argv) > 1 and course not in sys.argv[1:]:
+        continue
     slides = []
     for n, pp in enumerate(decks, 1):
         txt = subprocess.run(['python3', SKILL + '/scripts/slide_text.py', pp], capture_output=True, text=True).stdout

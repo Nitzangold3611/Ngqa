@@ -1,4 +1,4 @@
-const COURSE_ROLES = ['ctfl', 'genai', 'sql', 'ste', 'ai', 'mat', 'jobs'];
+const COURSE_ROLES = ['ctfl', 'genai', 'sql', 'ste', 'ai', 'mat', 'jobs', 'agents'];
 // v3.13: which courses have recorded lessons is set in the backoffice (Blobs key "config"); default: genai.
 // Every course may carry a "<course>-rec" role (= full access incl. recordings).
 const DEFAULT_REC = ['genai'];

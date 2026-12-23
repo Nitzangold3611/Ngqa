@@ -30,7 +30,7 @@ for d in ('sp', 'img', 'pdf', 'dl'):
 for f in ('logo.png', 'favicon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'):
     shutil.copy(f'{GEN}/{f}', OUT)
 for f in os.listdir(DL):
-    if f.endswith(('.pdf', '.docx')):
+    if f.endswith(('.pdf', '.docx', '.zip')):
         shutil.copy(f'{DL}/{f}', f'{OUT}/dl/{f}')
 BACK = {'x': 86.12, 'y': 94.67, 'w': 11.62, 'h': 4.0}
 N = 6
@@ -127,7 +127,7 @@ if not CFG['boxes']:
     boxes = ''
 boxes += '    <div class="pdocs"><b>' + CFG['pdocs_title'] + '</b>\n'
 for d in CFG['docs']:
-    att = 'download' if d[0].endswith('.docx') else 'target="_blank" rel="noopener"'
+    att = 'download' if d[0].endswith(('.docx', '.zip')) else 'target="_blank" rel="noopener"'
     boxes += f'      <a href="dl/{d[0]}" {att}>{d[1]}</a>\n'
 boxes += '    </div>\n    <div class="hsr">'
 src = src.replace('<div class="hsr">', boxes, 1)

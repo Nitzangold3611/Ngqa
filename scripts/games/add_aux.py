@@ -87,7 +87,7 @@ REC_JS = '''<script>/* v3.13 site settings from the backoffice: recordings on/of
     if(cfg.pdf&&cfg.pdf[C]===false&&!(i&&i.admin)){const st=document.createElement('style');st.textContent='#pdf,a[href^="pdf/"],a[href*="/pdf/"]{display:none!important}';document.head.appendChild(st)}
     if(!A.REC_COURSES.includes(C))return;
     recCard(i);recTab()}));
-  function recCard(i){const c=document.getElementById('recCard');if(!c)return;c.hidden=false;
+  function recCard(i){const c=document.getElementById('recCard');if(!c)return;c.hidden=false;const sx=c.closest('section.aux');if(sx)sx.hidden=false;
     const q=new URLSearchParams(location.search),nr=q.get('norec');
     if(A.canRec(i,C)){const e=A.recEnd(i,C);if(e&&!i.admin)document.getElementById('recTxt').textContent+=' הגישה לשיעורים בתוקף עד '+A.dmy(e)+'.';return}
     c.classList.add('lockd');
@@ -165,9 +165,11 @@ def info_html(cid):
     decks = json.loads((base / 'decks.json').read_text(encoding='utf-8'))
     chs = [d for d in decks if not _is_exam(d) and not _is_proj(d)]
     exams = [d for d in decks if _is_exam(d)]; projs = [d for d in decks if _is_proj(d)]
+    if cid == 'agents':  # meeting 8 is a full meeting that also opens the final project — count it as a meeting
+        chs = [d for d in decks if not _is_exam(d)]; projs = []
     slides = sum(len(d.get('slides', [])) for d in decks)
     nex = sum(len(d.get('ex') or []) for d in decks)
-    unit = 'חלקים' if cid == 'jobs' else 'פרקים'
+    unit = {'jobs': 'חלקים', 'agents': 'מפגשים'}.get(cid, 'פרקים')
     # -- structure list
     lis = []
     for d in decks:
@@ -180,7 +182,7 @@ def info_html(cid):
         lis.append(f'<li class="{k}" data-id="{e(d["id"])}"><span class="n">{e(lab)}</span><span class="t">{e(d["title"])}</span>{x}<span class="b">{len(d.get("slides", []))} שקופיות</span></li>')
     # -- materials (computed from what is on the site)
     mats = [f'{len(chs)} {unit} במצגות — {slides:,} שקופיות, עם חיפוש בקורס, מסך מלא ותצוגת גלילה']
-    if (base / 'pdf').is_dir(): mats.append('PDF של כל פרק להורדה ולהדפסה')
+    if (base / 'pdf').is_dir(): mats.append('PDF של כל ' + ('מפגש' if cid == 'agents' else 'פרק') + ' להורדה ולהדפסה')
     if nex: mats.append(f'{nex} תרגילים מעשיים עם פתרונות')
     if exams: mats.append(f'{"מבחן לדוגמא" if len(exams) == 1 else str(len(exams)) + " מבחנים לדוגמא"} במבנה הבחינה הרשמית')
     if projs: mats.append('פרויקט גמר עם הנחיות' + (', מסמך אפיון וסביבת בדיקות להרצה ולמציאת באגים' if (base / 'project').is_dir() else ''))
@@ -194,6 +196,7 @@ def info_html(cid):
     if dl.is_dir() and any('Syllabus' in f.name for f in dl.iterdir()): mats.append('הסילבוס הרשמי להורדה')
     if dl.is_dir() and cid == 'sql': mats.append('דף עזר מסכם וקבצי מסד נתונים להתקנה')
     if dl.is_dir() and cid == 'jobs': mats.append('מסמכי קישורים לקבוצות ולאתרי חיפוש עבודה')
+    if dl.is_dir() and cid == 'agents': mats.append('חוברת תרגילים, מדריך הקמה וכלים, מדריך עבודה עם n8n וקבצי תרגול')
     kp = [(len(chs), unit), (f'{slides:,}', 'שקופיות')]
     if nex: kp.append((nex, 'תרגילים'))
     if exams: kp.append((len(exams), 'מבחנים לדוגמא' if len(exams) > 1 else 'מבחן לדוגמא'))
@@ -201,7 +204,7 @@ def info_html(cid):
     out = [f'<div class="ic2 wide"><h3><i></i>על הקורס</h3><p data-f="about">{e(cfg["about"])}</p><div class="kp">{kph}</div></div>',
            '<div class="ic2"><h3><i></i>למי הקורס מתאים</h3><ul data-f="audience">' + ''.join(f'<li>{e(a)}</li>' for a in cfg['audience']) + f'</ul><div class="pre"><b>דרישות קדם:</b> <span data-f="prereq">{e(cfg["prereq"])}</span></div></div>',
            '<div class="ic2"><h3><i></i>מה לומדים</h3><ul class="ok2" data-f="goals">' + ''.join(f'<li>{e(a)}</li>' for a in cfg['goals']) + '</ul></div>',
-           f'<div class="ic2 wide"><h3><i></i>מבנה הקורס</h3><ul class="chl">{"".join(lis)}</ul><p class="mu" style="margin:10px 0 0">לחיצה על פרק פותחת אותו.</p></div>',
+           f'<div class="ic2 wide"><h3><i></i>מבנה הקורס</h3><ul class="chl">{"".join(lis)}</ul><p class="mu" style="margin:10px 0 0">לחיצה על {"מפגש" if cid == "agents" else "פרק"} פותחת אותו.</p></div>',
            '<div class="ic2"><h3><i></i>מה כלול באתר</h3><ul class="ok2">' + ''.join(f'<li>{e(a)}</li>' for a in mats) + '</ul></div>']
     ex = INFO['exams'].get(cfg.get('exam') or '')
     if ex:
@@ -214,7 +217,7 @@ def info_html(cid):
                    f'המקור: <a href="{e(src["url"])}" target="_blank" rel="noopener">{e(src["label"])}</a>.</p></div>')
     out.append('<div class="ic2"><h3><i></i>שאלות, מועדים והרשמה</h3><p>לשאלות על הקורס, על הגישה לחומרים או על ההרשמה לבחינה — אפשר לפנות לניצן.</p>'
                '<a class="wa2" href="https://wa.me/972526718757" target="_blank" rel="noopener">וואטסאפ לניצן</a></div>')
-    tabs = (f'<nav class="ctabs" role="tablist" aria-label="תצוגת הקורס"><button type="button" role="tab" id="ctC" aria-selected="true">{TAB_ICONS[0]}פרקי הקורס</button>'
+    tabs = (f'<nav class="ctabs" role="tablist" aria-label="תצוגת הקורס"><button type="button" role="tab" id="ctC" aria-selected="true">{TAB_ICONS[0]}{"מפגשי" if cid == "agents" else "פרקי"} הקורס</button>'
             f'<button type="button" role="tab" id="ctI" aria-selected="false">{TAB_ICONS[1]}מידע על הקורס</button></nav>')
     return f'<!--info-->{tabs}\n    <section id="cinfo" aria-label="מידע על הקורס"><div class="ig">\n      ' + '\n      '.join(out) + f'\n    </div></section>\n    {INFO_JS}<!--/info-->\n    '
 
@@ -237,7 +240,8 @@ def apply(cid):
     src = src.replace('.hsr{display:flex', WIDE_CSS + '\n.hsr{display:flex', 1)
     if body:
         src = src.replace('.hsr{display:flex', CSS + '\n.hsr{display:flex', 1)
-        sec = f'<section class="aux" aria-labelledby="auxh"><h2 id="auxh">חומרי עזר</h2><div class="auxg">\n{body}\n    </div></section>\n    '
+        only_rec = body.count('class="ax"') == 1 and 'id="recCard"' in body  # nothing else to show: hidden until recordings exist
+        sec = f'<section class="aux"{" hidden" if only_rec else ""} aria-labelledby="auxh"><h2 id="auxh">חומרי עזר</h2><div class="auxg">\n{body}\n    </div></section>\n    '
         sec += REC_JS.replace('__C__', cid) + '\n    '
         m = re.search(r'<main class="band"><div class="wrap">\s*', src)
         assert m, cid
@@ -249,5 +253,5 @@ def apply(cid):
     print(cid, body.count('class="ax"'), 'cards')
 
 if __name__ == '__main__':
-    for c in (sys.argv[1:] or ['genai', 'ctfl', 'sql', 'ste', 'ai', 'mat', 'jobs']):
+    for c in (sys.argv[1:] or ['genai', 'ctfl', 'sql', 'ste', 'ai', 'mat', 'jobs', 'agents']):
         apply(c)
