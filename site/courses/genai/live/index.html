@@ -105,6 +105,8 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:12px}
 (()=>{
 const API='/api/live', $=s=>document.querySelector(s), M=$('#main');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// hunt lines mix English test-case ids with Hebrew ("TC3: 3 ניסיונות…", "T2, T3, T1"): isolate each id so numbers and lists keep the Hebrew reading order
+const lnx=s=>{s=String(s==null?'':s);if(!/[\u0590-\u05FF]/.test(s))return `<bdi dir="ltr">${esc(s)}</bdi>`;const ids=t=>esc(t).replace(/\b(TC?\d+)\b/g,'<bdi dir="ltr">$1</bdi>');const m=s.match(/^([A-Za-z][A-Za-z0-9_-]*):\s*/);return m?`<bdi dir="ltr">${esc(m[1])}</bdi>: ${ids(s.slice(m[0].length))}`:ids(s)};
 const L='אבגד', TYPES={h:'הזיה',r:'שגיאת הסקה',b:'הטיה'};
 const GAMES={quiz:{t:'חידון חי — 40 שאלות',d:'שאלות אמריקאיות על כל חמשת הפרקים. נקודות על תשובה נכונה ובונוס על מהירות.',lim:25,u:'שניות לשאלה'},
   hunt:{t:'ציד שגיאות AI',d:'6 סבבים: פלט של AI עם הזיות, שגיאות הסקה והטיות. מוצאים את השורות השגויות ומסווגים אותן.',lim:180,u:'שניות לסבב'},
@@ -161,7 +163,7 @@ function draw(){
     if(shown!==key){shown=key;revealing=false;const lbl=S.game==='quiz'?'שאלה':S.game==='hunt'?'סבב':'אתגר';
       let h=`<div class="card"><div class="head"><span class="mute" style="font-weight:700">${lbl} ${S.i+1} מתוך ${S.total}${S.game==='quiz'&&it.lo?` · סעיף ${esc(it.lo)}`:''}</span><span class="cnt" id="ans"></span><span class="clock" id="clk" aria-hidden="true"></span></div>`;
       if(S.game==='quiz')h+=`<p class="q">${esc(it.q)}</p><div class="opts">${it.opts.map((o,k)=>`<div class="opt o${k}"><span class="l">${L[k]}</span><span>${esc(o)}</span></div>`).join('')}</div>`;
-      else if(S.game==='hunt')h+=`<h1>${esc(it.t)}</h1><div class="ctx">${it.ctx.map(c=>`<p>${esc(c)}</p>`).join('')}</div><h2>${esc(it.task)}</h2><ol class="lines">${it.lines.map((l,k)=>`<li class="ln"><b class="k">${k+1}.</b><span class="t">${esc(l)}</span></li>`).join('')}</ol>`;
+      else if(S.game==='hunt')h+=`<h1>${esc(it.t)}</h1><div class="ctx">${it.ctx.map(c=>`<p>${esc(c)}</p>`).join('')}</div><h2>${esc(it.task)}</h2><ol class="lines">${it.lines.map((l,k)=>`<li class="ln"><b class="k">${k+1}.</b><span class="t">${lnx(l)}</span></li>`).join('')}</ol>`;
       else h+=`<h1>${esc(it.t)}</h1><p class="q" style="font-size:24px">${esc(it.text)}</p>${it.data?`<pre tabindex="0">${esc(it.data)}</pre>`:''}<p class="mute">פותרים בעזרת Claude, ChatGPT או כל כלי AI — ומקלידים את התשובה בטלפון (${esc(it.hint)}).</p>`;
       h+=`<div class="ctrl" style="margin-top:18px"><button class="btn" id="rv">חשיפת התשובה</button><button class="btn sec" id="ex">+30 שניות</button><button class="btn sec" id="end">סיום המשחק</button></div></div>`;
       M.innerHTML=h;$('#rv').onclick=()=>{revealing=true;act('reveal').then(refresh)};$('#ex').onclick=()=>act('extend',{sec:30}).then(refresh);$('#end').onclick=()=>{if(confirm('לסיים את המשחק עכשיו?'))act('end').then(refresh)};
@@ -180,7 +182,7 @@ function draw(){
     h+=`<div class="ctrl" style="margin-top:16px"><button class="btn" id="new">משחק חדש</button></div><section class="rep" id="rep" aria-labelledby="reph"><h2 id="reph">דוח תוצאות</h2><p class="mute">טוען…</p></section></div>`;M.innerHTML=h;$('#new').onclick=()=>{PREV=H;sessionStorage.removeItem('ngqa-live-host');H=null;setup()};say('המשחק הסתיים');loadReport();return}
   if(it&&sol){
     if(S.game==='quiz'){const c=st.counts||[0,0,0,0];h+=`<p class="q">${esc(it.q)}</p><div class="opts">${it.opts.map((o,k)=>`<div class="opt o${k} ${k===sol.ans?'win':'dim'}"><span class="l">${k===sol.ans?'✓':L[k]}</span><span>${esc(o)}</span><span class="n" aria-label="${c[k]} בחרו">${c[k]}</span></div>`).join('')}</div><div class="why"><b>התשובה: ${L[sol.ans]}.</b> ${esc(sol.why)}</div>`}
-    else if(S.game==='hunt'){const per=st.per||{};h+=`<h1>${esc(it.t)} — התשובות</h1><ol class="lines">${it.lines.map((l,k)=>{const e=sol.err[k];return `<li class="ln ${e?'bad':''}"><b class="k">${k+1}.</b><span class="t">${esc(l)}</span>${e?`<span class="tag">${TYPES[e.type]}</span>`:''}<span class="hits">${per[k]||0} סימנו</span>${e?`<span class="w">${esc(e.why)}</span>`:''}</li>`}).join('')}</ol>`}
+    else if(S.game==='hunt'){const per=st.per||{};h+=`<h1>${esc(it.t)} — התשובות</h1><ol class="lines">${it.lines.map((l,k)=>{const e=sol.err[k];return `<li class="ln ${e?'bad':''}"><b class="k">${k+1}.</b><span class="t">${lnx(l)}</span>${e?`<span class="tag">${TYPES[e.type]}</span>`:''}<span class="hits">${per[k]||0} סימנו</span>${e?`<span class="w">${esc(e.why)}</span>`:''}</li>`}).join('')}</ol>`}
     else h+=`<h1>${esc(it.t)} — התשובה: ${esc(sol.accept)}</h1><div class="why">${esc(sol.why)}</div><p class="cnt">פתרו ${st.solved||0} מתוך ${st.of||0} · ${st.tries||0} ניסיונות${(st.first||[]).length?` · ראשונים: ${st.first.map(esc).join('، ')}`:''}</p>`;
   }
   h+=`<div style="margin-top:20px">${boardHtml()}</div><div class="ctrl" style="margin-top:18px">${last?'':`<button class="btn" id="nx">${S.game==='quiz'?'לשאלה הבאה':S.game==='hunt'?'לסבב הבא':'לאתגר הבא'}</button>`}<button class="btn ${last?'':'sec'}" id="end">סיום והכרזת המנצחים</button></div></div>`;

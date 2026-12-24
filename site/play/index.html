@@ -68,6 +68,8 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:10px}
 (()=>{
 const API='/api/live', $=s=>document.querySelector(s), M=$('#main');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// hunt lines mix English test-case ids with Hebrew ("TC3: 3 ניסיונות…", "T2, T3, T1"): isolate each id so numbers and lists keep the Hebrew reading order
+const lnx=s=>{s=String(s==null?'':s);if(!/[\u0590-\u05FF]/.test(s))return `<bdi dir="ltr">${esc(s)}</bdi>`;const ids=t=>esc(t).replace(/\b(TC?\d+)\b/g,'<bdi dir="ltr">$1</bdi>');const m=s.match(/^([A-Za-z][A-Za-z0-9_-]*):\s*/);return m?`<bdi dir="ltr">${esc(m[1])}</bdi>: ${ids(s.slice(m[0].length))}`:ids(s)};
 const TYPES={h:'הזיה',r:'שגיאת הסקה',b:'הטיה'}, L='אבגד';
 let room=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);
 let lastName='', me=null, st=null, off=0, view='', flags={}, sent=false, raceRes=null, tick=null, poll=null, lastKey='';
@@ -111,7 +113,7 @@ function render(){
       h+=`<p class="q" id="qq">${esc(it.q)}</p><div class="opts" role="group" aria-labelledby="qq">${it.opts.map((o,k)=>`<button class="opt o${k}" data-c="${k}" aria-pressed="false"><span class="l">${L[k]}</span><span>${esc(o)}</span></button>`).join('')}</div><p class="err" id="aerr" role="alert"></p>`;
     }else if(st.game==='hunt'){
       h+=`<h2>${esc(it.t)}</h2><div class="ctx">${it.ctx.map(c=>`<p>${esc(c)}</p>`).join('')}</div><p class="mute">${esc(it.task)} — סמנו כל שורה שגויה ובחרו את סוג השגיאה. אפשר לשלוח שוב עד שהזמן נגמר.</p>
-      <ol class="lines">${it.lines.map((l,k)=>`<li class="ln" id="ln${k}"><div class="tx"><b>${k+1}.</b>${esc(l)}</div><div class="seg" role="group" aria-label="שורה ${k+1}: סוג השגיאה">${[['','תקינה'],['h','הזיה'],['r','שגיאת הסקה'],['b','הטיה']].map(([v,t])=>`<button type="button" data-l="${k}" data-v="${v}" aria-pressed="${(flags[k]||'')===v}">${t}</button>`).join('')}</div></li>`).join('')}</ol>
+      <ol class="lines">${it.lines.map((l,k)=>`<li class="ln" id="ln${k}"><div class="tx"><b>${k+1}.</b>${lnx(l)}</div><div class="seg" role="group" aria-label="שורה ${k+1}: סוג השגיאה">${[['','תקינה'],['h','הזיה'],['r','שגיאת הסקה'],['b','הטיה']].map(([v,t])=>`<button type="button" data-l="${k}" data-v="${v}" aria-pressed="${(flags[k]||'')===v}">${t}</button>`).join('')}</div></li>`).join('')}</ol>
       <button class="btn" id="hsend">שליחה</button><p class="ok2" id="aerr" role="status"></p>`;
     }else{
       h+=`<h2>${esc(it.t)}</h2><p>${esc(it.text)}</p>${it.data?`<pre id="dat" tabindex="0">${esc(it.data)}</pre><button class="copy" id="cp" type="button">העתקה</button>`:''}
@@ -147,7 +149,7 @@ async function reveal(){
   if(st.phase==='end')h+=`<h1 class="center">המשחק הסתיים!</h1>`;
   if(it&&sol){
     if(st.game==='quiz'){const ok=a&&a.ok;h+=`<p class="res ${ok?'ok':'no'}">${a?(ok?`נכון! +${a.pts}`:'לא נכון'):'לא עניתם'}</p><p class="q">${esc(it.q)}</p><p><b>התשובה הנכונה: ${L[sol.ans]}.</b> ${esc(it.opts[sol.ans])}</p><p class="mute">${esc(sol.why)}</p>`}
-    else if(st.game==='hunt'){const f=(a&&a.flags)||{};h+=`<p class="res">${a?`+${a.pts} נקודות`:'לא שלחתם תשובה'}</p><h2>${esc(it.t)}</h2><ol class="lines">${it.lines.map((l,k)=>{const e=sol.err[k],m=f[k];const cls=e?(m?'ok':'no'):(m?'no':'');return `<li class="ln ${cls}"><div class="tx"><b>${k+1}.</b>${esc(l)}</div>${e?`<div class="why"><b>${TYPES[e.type]}:</b> ${esc(e.why.replace(/^[^:]+:\s*/,''))}${m?` <span class="mute">(סימנתם: ${TYPES[m]})</span>`:' <span class="mute">(לא סימנתם)</span>'}</div>`:m?`<div class="why mute">השורה תקינה — סימנתם אותה כ${TYPES[m]}</div>`:''}</li>`}).join('')}</ol>`}
+    else if(st.game==='hunt'){const f=(a&&a.flags)||{};h+=`<p class="res">${a?`+${a.pts} נקודות`:'לא שלחתם תשובה'}</p><h2>${esc(it.t)}</h2><ol class="lines">${it.lines.map((l,k)=>{const e=sol.err[k],m=f[k];const cls=e?(m?'ok':'no'):(m?'no':'');return `<li class="ln ${cls}"><div class="tx"><b>${k+1}.</b>${lnx(l)}</div>${e?`<div class="why"><b>${TYPES[e.type]}:</b> ${esc(e.why.replace(/^[^:]+:\s*/,''))}${m?` <span class="mute">(סימנתם: ${TYPES[m]})</span>`:' <span class="mute">(לא סימנתם)</span>'}</div>`:m?`<div class="why mute">השורה תקינה — סימנתם אותה כ${TYPES[m]}</div>`:''}</li>`}).join('')}</ol>`}
     else{h+=`<p class="res ${a&&a.ok?'ok':'no'}">${a&&a.ok?`פתרתם! +${a.pts}`:'לא נפתר'}</p><h2>${esc(it.t)}</h2><p><b>התשובה: ${esc(sol.accept)}</b></p><p class="mute">${esc(sol.why)}</p>`}
   }
   h+=`<p class="center">הניקוד שלכם: <b>${my?my.score:0}</b>${rank?` · מקום ${rank} מתוך ${st.board.length}`:''}</p>`;
