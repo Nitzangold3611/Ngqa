@@ -64,7 +64,7 @@ const now = () => Date.now();
 
 function publicItem(game, it) {
   if (game === 'quiz') return { q: it.q, opts: it.opts, lo: it.lo };
-  if (game === 'hunt') return { t: it.t, task: it.task, ctx: it.ctx, lines: it.lines };
+  if (game === 'hunt') return { t: it.t, task: it.task, ctx: it.ctx, lines: it.lines, flow: !!it.flow };
   return { t: it.t, text: it.text, data: it.data || '', hint: it.hint };
 }
 function solution(game, it) {
