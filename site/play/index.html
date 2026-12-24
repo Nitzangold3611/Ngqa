@@ -158,6 +158,7 @@ async function reveal(){
     else{h+=`<p class="res ${a&&a.ok?'ok':'no'}">${a&&a.ok?`פתרתם! +${a.pts}`:'לא נפתר'}</p><h2>${esc(it.t)}</h2><p><b>התשובה: ${esc(sol.accept)}</b></p><p class="mute">${esc(sol.why)}</p>`}
   }
   h+=`<p class="center">הניקוד שלכם: <b>${my?my.score:0}</b>${rank?` · מקום ${rank} מתוך ${st.board.length}`:''}</p>`;
+  if(st.phase==='end'&&st.auto)h+=`<p class="center mute">המשחק נסגר אוטומטית — עברו 3 שעות מאז שנפתח.</p>`;
   if(st.phase==='end')h+=`<p class="center mute">כשהמרצה פותח משחק חדש מהמסך הזה, עוברים אליו לבד. אם זה לא קרה — מצטרפים עם הקוד החדש:</p><p class="center"><button class="btn" id="again">הצטרפות למשחק אחר עם קוד</button></p>`;
   h+=`</div>`;
   M.innerHTML=h;const ag=$('#again');if(ag)ag.onclick=leave; say(st.phase==='end'?'המשחק הסתיים':'התשובה נחשפה'); M.focus();

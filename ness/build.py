@@ -53,7 +53,7 @@ shutil.copytree(ROOT / 'site' / 'accessibility', OUT / 'accessibility')   # the 
 shutil.copytree(ROOT / 'site' / 'play', OUT / 'play')
 (OUT / 'vendor').mkdir(); shutil.copy(ROOT / 'site/vendor/qrcode.min.js', OUT / 'vendor'); shutil.copy(ROOT / 'site/vendor/qrcode-LICENSE.md', OUT / 'vendor')
 fn = OUT / 'netlify' / 'functions'; fn.mkdir(parents=True)
-for f in ['live.mjs', 'live_sets.json']: shutil.copy(ROOT / 'site/netlify/functions' / f, fn / f)
+for f in ['live.mjs', 'live-sweep.mjs', 'live_sets.json']: shutil.copy(ROOT / 'site/netlify/functions' / f, fn / f)
 (OUT / 'netlify.toml').write_text('[build]\n  publish = "."\n\n[functions]\n  directory = "netlify/functions"\n  node_bundler = "esbuild"\n')
 (OUT / '_redirects').write_text('/netlify/*  /404.html  404!\n')   # never serve the function source (it holds the answers)
 shutil.copy(ROOT / 'site/404.html', OUT / '404.html')

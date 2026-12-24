@@ -6,6 +6,8 @@
 // except the roster, which joins re-check and repair.
 // Players poll GET /api/live/state/<ROOM> (CDN-cached ~1 s, so a class costs about one call per second);
 // everything else is POST /api/live {op, ...}.
+// A game left open is closed after 3 hours (phase 'end', final boards saved, auto: true): on the next request to the
+// room, and by the hourly sweep in live-sweep.mjs, which walks the index of open rooms (live-index).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -59,6 +61,8 @@ const okPid = p => typeof p === 'string' && /^[a-z0-9]{8}$/.test(p);
 const clean = (s, n) => String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
 const K = room => 'live-' + String(room).toLowerCase();
 const TTL = 8 * 3600 * 1000;
+const OPEN_MAX = 3 * 3600 * 1000;   // games not closed by the host are closed automatically after this
+const IDX = 'live-index';
 const TYPES = ['h', 'r', 'b'];
 const now = () => Date.now();
 
@@ -93,6 +97,7 @@ function pubState(st) {
   const p = { room: st.room, game: st.game, title: set.title, mode: st.mode, teams: st.teams, phase: st.phase, i: st.i, total: set.items.length,
     openedAt: st.openedAt || 0, limit: st.limit || set.limit, now: now(), v: st.v, players: st.count || 0 };
   if (st.next) p.next = st.next;
+  if (st.auto) p.auto = true;
   if (it && st.phase !== 'lobby') p.item = publicItem(st.game, it);
   if (st.phase === 'reveal' || st.phase === 'end') { p.sol = it ? solution(st.game, it) : null; p.stats = st.stats || null; p.board = st.board || []; p.tboard = st.tboard || []; }
   return p;
@@ -127,6 +132,34 @@ function stats(st, players) {
   return { n: got.length, of: players.length, solved: solved.length, first: solved.slice(0, 5).map(a => { const p = players.find(x => (x.ans || {})[i] === a); return p ? (p.team ? `${p.name} (${p.team})` : p.name) : ''; }), tries: got.reduce((s, a) => s + (a.tries || 0), 0) };
 }
 
+// index of open rooms {r: {ROOM: created}} — lets the sweep find games nobody closed
+async function index(S, room, created) {
+  const ix = (await S.get(IDX)) || { r: {} };
+  if (created) ix.r[room] = created; else if (room in ix.r) delete ix.r[room]; else return;
+  await S.set(IDX, ix);
+}
+// close a game that was left open too long: save the final boards like a manual "end"
+async function closeIfStale(S, st) {
+  if (!st || st.phase === 'end' || now() - st.created <= OPEN_MAX) return st;
+  const players = await loadPlayers(S, st.room);
+  if (st.i >= 0) st.stats = stats(st, players);
+  Object.assign(st, boards(st, players));
+  Object.assign(st, { count: players.length, phase: 'end', auto: true, closedAt: now(), v: (st.v || 0) + 1 });
+  await S.set(K(st.room), st);
+  await index(S, st.room, 0).catch(() => {});
+  return st;
+}
+export async function sweep() {
+  const S = store(), ix = (await S.get(IDX)) || { r: {} };
+  let closed = 0, dropped = 0;
+  for (const room of Object.keys(ix.r)) {
+    const st = await S.get(K(room)).catch(() => null);
+    if (!st || st.phase === 'end') { await index(S, room, 0); dropped++; continue; }
+    if (now() - st.created > OPEN_MAX) { await closeIfStale(S, st); closed++; }
+  }
+  return { open: Object.keys(ix.r).length - closed - dropped, closed, dropped };
+}
+
 export default async (req, context) => {
   let S;
   try { S = store(); } catch (e) { return out(500, { error: e.message }); }
@@ -136,6 +169,7 @@ export default async (req, context) => {
       if (!okRoom(room)) return out(400, { error: 'קוד חדר לא תקין' });
       const st = await S.get(K(room));
       if (!st || now() - st.created > TTL) return out(404, { error: 'החדר לא נמצא או שפג תוקפו' });
+      await closeIfStale(S, st);
       return out(200, pubState(st), { 'Cache-Control': 'public, max-age=0, must-revalidate', 'Netlify-CDN-Cache-Control': 'public, max-age=1, stale-while-revalidate=1' });
     }
     if (req.method !== 'POST') return out(405, { error: 'method' });
@@ -152,11 +186,12 @@ export default async (req, context) => {
         limit: Math.min(1800, Math.max(10, parseInt(b.limit, 10) || SETS[game].limit)) };
       await S.set(K(room), st);
       await S.set(K(room) + '-r', { p: {} });
+      await index(S, room, st.created);
       // "new game" from an open room: point the old room at the new one, so players still on it move over by themselves
       const prev = String(b.prev || '').toUpperCase();
       if (okRoom(prev) && prev !== room) {
         const ps = await S.get(K(prev));
-        if (ps && ps.host === b.prevHost) { ps.next = room; ps.phase = 'end'; ps.v = (ps.v || 0) + 1; await S.set(K(prev), ps); }
+        if (ps && ps.host === b.prevHost) { ps.next = room; ps.phase = 'end'; ps.v = (ps.v || 0) + 1; await S.set(K(prev), ps); await index(S, prev, 0); }
       }
       return out(200, { room, host: st.host });
     }
@@ -165,6 +200,7 @@ export default async (req, context) => {
     if (!okRoom(room)) return out(400, { error: 'קוד חדר לא תקין' });
     const st = await S.get(K(room));
     if (!st || now() - st.created > TTL) return out(404, { error: 'החדר לא נמצא או שפג תוקפו' });
+    await closeIfStale(S, st);
     const set = SETS[st.game];
 
     if (op === 'join') {
@@ -286,6 +322,7 @@ export default async (req, context) => {
         Object.assign(st, boards(st, players));
         st.count = players.length;
         st.phase = a === 'end' ? 'end' : 'reveal';
+        if (a === 'end') await index(S, room, 0);
       } else if (a === 'lobby') {
         st.count = Object.keys((await roster(S, room)).p).length;
       } else return out(400, { error: 'פעולה לא מוכרת' });

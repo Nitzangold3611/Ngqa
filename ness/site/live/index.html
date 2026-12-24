@@ -182,7 +182,7 @@ function draw(){
   if(shown===key)return; shown=key; clearInterval(tick);
   const sol=S.sol, st=S.stats||{};
   let h='<div class="card">';
-  if(S.phase==='end'){const b=S.board||[],t=S.tboard||[];h+=`<h1 style="text-align:center">🏆 סיום המשחק</h1>`;
+  if(S.phase==='end'){const b=S.board||[],t=S.tboard||[];h+=`<h1 style="text-align:center">🏆 סיום המשחק</h1>`;if(S.auto)h+=`<p class="mute" style="text-align:center">המשחק נסגר אוטומטית — עברו 3 שעות מאז שנפתח.</p>`;
     if(t.length)h+=`<p style="text-align:center;font-size:26px;font-weight:800">הקבוצה המנצחת: ${esc(t[0].team)} (${t[0].score})</p>`;
     const pod=[b[1],b[0],b[2]];h+=`<div class="podium">${pod.map((x,k)=>x?`<div class="pd" style="min-height:${[170,215,145][k]}px"><div class="pl">${[2,1,3][k]}</div><div class="nm">${esc(x.name)}</div><div class="sc">${x.score} נק׳</div></div>`:'').join('')}</div>`+boardHtml();
     h+=`<div class="ctrl" style="margin-top:16px"><button class="btn" id="new">משחק חדש</button></div><section class="rep" id="rep" aria-labelledby="reph"><h2 id="reph">דוח תוצאות</h2><p class="mute">טוען…</p></section></div>`;M.innerHTML=h;$('#new').onclick=()=>{PREV=H;sessionStorage.removeItem('ngqa-live-host');H=null;setup()};say('המשחק הסתיים');loadReport();return}
