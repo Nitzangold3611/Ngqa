@@ -245,12 +245,37 @@ export default async (req, context) => {
       if (st.i >= 0) { p.sol = solution(st.game, set.items[st.i]); p.live = stats(st, players); }
       return out(200, p);
     }
+    // full results for the host: every player's answer to every item that was played (statistics + Excel export)
+    if (op === 'report') {
+      const players = await loadPlayers(S, room);
+      const played = new Set(st.opened || []);
+      players.forEach(p => Object.keys(p.ans || {}).forEach(k => played.add(+k)));
+      if (st.i >= 0) played.add(st.i);
+      const items = [...played].filter(i => i >= 0 && i < set.items.length).sort((a, b) => a - b).map(i => {
+        const it = set.items[i];
+        if (st.game === 'quiz') return { i, label: it.q, key: 'אבגד'[it.ans], opts: it.opts.length };
+        if (st.game === 'hunt') return { i, label: it.t, nerr: Object.keys(it.err).length };
+        return { i, label: it.t, key: it.accept[0] };
+      });
+      const rows = players.map(p => {
+        const ans = {};
+        for (const { i } of items) {
+          const a = (p.ans || {})[i]; if (!a) continue;
+          if (st.game === 'quiz') ans[i] = { c: a.c, ok: !!a.ok, pts: a.pts || 0, t: a.t };
+          else if (st.game === 'hunt') ans[i] = { found: a.sc ? a.sc.found : 0, typed: a.sc ? a.sc.typed : 0, wrong: a.sc ? a.sc.wrong : 0, pts: a.pts || 0 };
+          else ans[i] = { ok: !!a.ok, tries: a.tries || 0, last: a.last || '', pts: a.pts || 0 };
+        }
+        return { name: p.name, team: p.team || '', score: p.score || 0, ans };
+      }).sort((a, b) => b.score - a.score);
+      return out(200, { game: st.game, title: set.title, room, created: st.created, items, players: rows });
+    }
     if (op === 'act') {
       const a = b.a;
       if (a === 'open') {
         const i = b.i == null ? st.i + 1 : parseInt(b.i, 10);
         if (!(i >= 0 && i < set.items.length)) return out(400, { error: 'אין עוד פריטים' });
         Object.assign(st, { phase: 'open', i, openedAt: now(), stats: null, board: null, tboard: null });
+        st.opened = [...new Set([...(st.opened || []), i])];
         if (b.limit) st.limit = Math.min(1800, Math.max(10, parseInt(b.limit, 10)));
       } else if (a === 'extend') {
         if (st.phase !== 'open') return out(409, { error: 'אין שאלה פתוחה' });
