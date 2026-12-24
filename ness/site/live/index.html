@@ -80,8 +80,18 @@ pre{direction:ltr;text-align:left;white-space:pre-wrap;background:#0f1b2e;color:
 .br .tm{color:var(--mute);font-weight:500}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:900px){.cols{grid-template-columns:1fr}}
 .podium{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:20px 0}
-.pd{background:var(--teal);color:var(--navy);border-radius:14px 14px 0 0;width:min(30%,220px);text-align:center;padding:12px;font-weight:800}
-.pd .nm{font-size:22px}.pd .pl{font-size:42px}
+.pd{background:var(--teal);color:var(--navy);border-radius:14px 14px 0 0;width:min(30%,220px);text-align:center;padding:12px 10px 16px;font-weight:800;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;box-sizing:border-box}
+.pd .nm{font-size:22px;line-height:1.25;overflow-wrap:anywhere}.pd .pl{font-size:38px;line-height:1}.pd .sc{font-size:20px;font-variant-numeric:tabular-nums}
+.rep{margin-top:26px;border-top:2px solid var(--line);padding-top:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.kpi b{display:block;font-size:28px;font-variant-numeric:tabular-nums}.kpi span{color:var(--mute);font-size:15px}
+.tw{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+table.rt{border-collapse:collapse;width:100%;font-size:16px}
+.rt th,.rt td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:start;white-space:nowrap}
+.rt thead th{position:sticky;top:0;background:var(--card);z-index:1}
+.rt td.c{text-align:center}.rt .ok{color:#1b7a3d;font-weight:800}.rt .no{color:var(--red);font-weight:800}.rt .pa{color:#8a6100;font-weight:800}
+:root[data-theme=dark] .rt .ok{color:#5fd68e}:root[data-theme=dark] .rt .pa{color:#f0c15a}
+.bar2{height:10px;border-radius:6px;background:var(--line);min-width:90px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--teal)}
 .err{color:var(--red);font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:12px}
@@ -165,8 +175,8 @@ function draw(){
   let h='<div class="card">';
   if(S.phase==='end'){const b=S.board||[],t=S.tboard||[];h+=`<h1 style="text-align:center">🏆 סיום המשחק</h1>`;
     if(t.length)h+=`<p style="text-align:center;font-size:26px;font-weight:800">הקבוצה המנצחת: ${esc(t[0].team)} (${t[0].score})</p>`;
-    const pod=[b[1],b[0],b[2]];h+=`<div class="podium">${pod.map((x,k)=>x?`<div class="pd" style="height:${[150,200,120][k]}px"><div class="pl">${[2,1,3][k]}</div><div class="nm">${esc(x.name)}</div><div>${x.score}</div></div>`:'').join('')}</div>`+boardHtml();
-    h+=`<div class="ctrl" style="margin-top:16px"><button class="btn" id="new">משחק חדש</button></div></div>`;M.innerHTML=h;$('#new').onclick=()=>{PREV=H;sessionStorage.removeItem('ngqa-live-host');H=null;setup()};say('המשחק הסתיים');return}
+    const pod=[b[1],b[0],b[2]];h+=`<div class="podium">${pod.map((x,k)=>x?`<div class="pd" style="min-height:${[170,215,145][k]}px"><div class="pl">${[2,1,3][k]}</div><div class="nm">${esc(x.name)}</div><div class="sc">${x.score} נק׳</div></div>`:'').join('')}</div>`+boardHtml();
+    h+=`<div class="ctrl" style="margin-top:16px"><button class="btn" id="new">משחק חדש</button></div><section class="rep" id="rep" aria-labelledby="reph"><h2 id="reph">דוח תוצאות</h2><p class="mute">טוען…</p></section></div>`;M.innerHTML=h;$('#new').onclick=()=>{PREV=H;sessionStorage.removeItem('ngqa-live-host');H=null;setup()};say('המשחק הסתיים');loadReport();return}
   if(it&&sol){
     if(S.game==='quiz'){const c=st.counts||[0,0,0,0];h+=`<p class="q">${esc(it.q)}</p><div class="opts">${it.opts.map((o,k)=>`<div class="opt o${k} ${k===sol.ans?'win':'dim'}"><span class="l">${k===sol.ans?'✓':L[k]}</span><span>${esc(o)}</span><span class="n" aria-label="${c[k]} בחרו">${c[k]}</span></div>`).join('')}</div><div class="why"><b>התשובה: ${L[sol.ans]}.</b> ${esc(sol.why)}</div>`}
     else if(S.game==='hunt'){const per=st.per||{};h+=`<h1>${esc(it.t)} — התשובות</h1><ol class="lines">${it.lines.map((l,k)=>{const e=sol.err[k];return `<li class="ln ${e?'bad':''}"><b class="k">${k+1}.</b><span class="t">${esc(l)}</span>${e?`<span class="tag">${TYPES[e.type]}</span>`:''}<span class="hits">${per[k]||0} סימנו</span>${e?`<span class="w">${esc(e.why)}</span>`:''}</li>`}).join('')}</ol>`}
@@ -175,6 +185,41 @@ function draw(){
   h+=`<div style="margin-top:20px">${boardHtml()}</div><div class="ctrl" style="margin-top:18px">${last?'':`<button class="btn" id="nx">${S.game==='quiz'?'לשאלה הבאה':S.game==='hunt'?'לסבב הבא':'לאתגר הבא'}</button>`}<button class="btn ${last?'':'sec'}" id="end">סיום והכרזת המנצחים</button></div></div>`;
   M.innerHTML=h; const nx=$('#nx');if(nx){nx.onclick=()=>act('open').then(refresh);nx.focus()} $('#end').onclick=()=>act('end').then(refresh); say('התשובה נחשפה');
 }
+
+// ---- results report (end of game): statistics, a row per player, Excel (CSV) export
+let REP=null;
+function cell(g,a,it){ // -> [text, class, verdict] verdict: 1 correct, .5 partial, 0 wrong, null no answer
+  if(!a)return ['—','',null];
+  if(g==='quiz')return a.c>=0?[L[a.c]+(a.ok?' ✓':' ✗'),a.ok?'ok':'no',a.ok?1:0]:['—','',null];
+  if(g==='hunt'){const full=a.found===it.nerr&&!a.wrong;return [`${a.found}/${it.nerr}${a.wrong?` (+${a.wrong} שגויים)`:''}`,full?'ok':a.found?'pa':'no',full?1:a.found?.5:0]}
+  return [a.ok?`✓${a.tries>1?` (${a.tries} ניסיונות)`:''}`:`✗ ${a.last||''}`,a.ok?'ok':'no',a.ok?1:0]}
+function summarize(R){
+  const per=R.items.map(it=>{let n=0,ok=0,pa=0;R.players.forEach(p=>{const v=cell(R.game,p.ans[it.i],it)[2];if(v!==null){n++;if(v===1)ok++;else if(v===.5)pa++}});return {it,n,ok,pa}});
+  const rows=R.players.map(p=>{let ok=0,no=0,pa=0,none=0;R.items.forEach(it=>{const v=cell(R.game,p.ans[it.i],it)[2];if(v===null)none++;else if(v===1)ok++;else if(v===.5)pa++;else no++});return {p,ok,no,pa,none}});
+  return {per,rows}}
+function renderReport(){const R=REP,box=$('#rep');if(!box)return;
+  if(!R.players.length){box.innerHTML='<h2 id="reph">דוח תוצאות</h2><p class="mute">אף משתתף לא הצטרף למשחק.</p>';return}
+  const {per,rows}=summarize(R), lbl=R.game==='quiz'?'שאלה':R.game==='hunt'?'סבב':'אתגר', hunt=R.game==='hunt';
+  const scores=R.players.map(p=>p.score), avg=Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);
+  const tot=per.reduce((a,x)=>a+x.n,0), okAll=per.reduce((a,x)=>a+x.ok,0), pct=tot?Math.round(100*okAll/tot):0;
+  const answered=per.filter(x=>x.n), hard=answered.length?answered.reduce((a,b)=>b.ok/b.n<a.ok/a.n?b:a):null;
+  let h=`<h2 id="reph">דוח תוצאות</h2><div class="kpis"><div class="kpi"><b>${R.players.length}</b><span>משתתפים</span></div><div class="kpi"><b>${R.items.length}</b><span>${lbl==='שאלה'?'שאלות':lbl==='סבב'?'סבבים':'אתגרים'} ששוחקו</span></div><div class="kpi"><b>${avg}</b><span>ניקוד ממוצע</span></div><div class="kpi"><b>${pct}%</b><span>תשובות ${hunt?'מלאות':'נכונות'}</span></div>${hard?`<div class="kpi"><b>${lbl} ${hard.it.i+1}</b><span>הכי ${hunt?'מאתגר':'קשה'} (${Math.round(100*hard.ok/hard.n)}% ${hunt?'מלאות':'נכונות'})</span></div>`:''}</div>`;
+  h+=`<div class="ctrl"><button class="btn" id="csv">ייצוא לאקסל (CSV)</button><button class="btn sec" id="rld">רענון הדוח</button></div>`;
+  h+=`<h3>לפי ${lbl}</h3><div class="tw" tabindex="0" role="region" aria-label="סטטיסטיקה לפי ${lbl}"><table class="rt"><thead><tr><th scope="col">#</th><th scope="col">${lbl}</th>${R.game==='quiz'?'<th scope="col">תשובה נכונה</th>':R.game==='race'?'<th scope="col">תשובה</th>':'<th scope="col">טעויות בטקסט</th>'}<th scope="col">ענו</th><th scope="col">${hunt?'מצאו הכול':'נכון'}</th>${hunt?'<th scope="col">חלקי</th>':''}<th scope="col">אחוז</th></tr></thead><tbody>${per.map(x=>{const pc=x.n?Math.round(100*x.ok/x.n):0;return `<tr><td>${x.it.i+1}</td><td style="white-space:normal;min-width:260px">${esc(x.it.label)}</td><td class="c">${esc(R.game==='hunt'?x.it.nerr:x.it.key)}</td><td class="c">${x.n}</td><td class="c">${x.ok}</td>${hunt?`<td class="c">${x.pa}</td>`:''}<td><div style="display:flex;gap:8px;align-items:center"><div class="bar2" aria-hidden="true"><i style="width:${pc}%"></i></div>${pc}%</div></td></tr>`}).join('')}</tbody></table></div>`;
+  h+=`<h3>לפי משתתף</h3><div class="tw" tabindex="0" role="region" aria-label="תשובות כל משתתף"><table class="rt"><thead><tr><th scope="col">מקום</th><th scope="col">שם</th>${R.players.some(p=>p.team)?'<th scope="col">קבוצה</th>':''}<th scope="col">ניקוד</th><th scope="col">${hunt?'מלאות':'נכונות'}</th>${hunt?'<th scope="col">חלקיות</th>':''}<th scope="col">${hunt?'בלי מציאה':'שגויות'}</th><th scope="col">בלי תשובה</th>${R.items.map(it=>`<th scope="col" title="${esc(it.label)}">${lbl[0]}${it.i+1}</th>`).join('')}</tr></thead><tbody>${rows.map((r,k)=>`<tr><td class="c">${k+1}</td><th scope="row">${esc(r.p.name)}</th>${R.players.some(p=>p.team)?`<td>${esc(r.p.team)}</td>`:''}<td class="c">${r.p.score}</td><td class="c">${r.ok}</td>${hunt?`<td class="c">${r.pa}</td>`:''}<td class="c">${r.no}</td><td class="c">${r.none}</td>${R.items.map(it=>{const [t,c]=cell(R.game,r.p.ans[it.i],it);return `<td class="c ${c}">${esc(t)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+  h+=`<p class="mute">${R.game==='quiz'?'✓ נכון · ✗ שגוי (האות היא התשובה שנבחרה)':R.game==='hunt'?'מספר הטעויות שנמצאו מתוך כל הטעויות בטקסט, וכמה שורות תקינות סומנו בטעות':'✓ נפתר · ✗ לא נפתר (התשובה האחרונה שהוקלדה)'} · — לא ענה.</p>`;
+  box.innerHTML=h;$('#csv').onclick=exportCsv;$('#rld').onclick=loadReport}
+async function loadReport(){const box=$('#rep');try{REP=await post({op:'report',room:H.room,host:H.host});renderReport();say('דוח התוצאות מוכן')}catch(e){if(box)box.innerHTML=`<h2 id="reph">דוח תוצאות</h2><p class="err">לא הצלחנו לטעון את הדוח: ${esc(e.message)}</p><button class="btn sec" id="rld">נסו שוב</button>`;const r=$('#rld');if(r)r.onclick=loadReport}}
+function exportCsv(){const R=REP;if(!R)return;const {per,rows}=summarize(R),hunt=R.game==='hunt',lbl=R.game==='quiz'?'שאלה':R.game==='hunt'?'סבב':'אתגר',team=R.players.some(p=>p.team);
+  const q=v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const L2=[];const row=a=>L2.push(a.map(q).join(','));
+  row([R.title+' · חדר '+R.room+' · '+new Date(R.created||Date.now()).toLocaleString('he-IL')]);row([]);
+  row(['מקום','שם',...(team?['קבוצה']:[]),'ניקוד',hunt?'מלאות':'נכונות',...(hunt?['חלקיות']:[]),hunt?'בלי מציאה':'שגויות','בלי תשובה',...R.items.map(it=>lbl+' '+(it.i+1))]);
+  rows.forEach((r,k)=>row([k+1,r.p.name,...(team?[r.p.team]:[]),r.p.score,r.ok,...(hunt?[r.pa]:[]),r.no,r.none,...R.items.map(it=>cell(R.game,r.p.ans[it.i],it)[0])]));
+  row([]);row(['#',lbl,R.game==='hunt'?'טעויות בטקסט':'תשובה נכונה','ענו',hunt?'מצאו הכול':'נכון',...(hunt?['חלקי']:[]),'אחוז']);
+  per.forEach(x=>row([x.it.i+1,x.it.label,R.game==='hunt'?x.it.nerr:x.it.key,x.n,x.ok,...(hunt?[x.pa]:[]),(x.n?Math.round(100*x.ok/x.n):0)+'%']));
+  const blob=new Blob(['\ufeff'+L2.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=`NGQA-live-${R.game}-${R.room}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);say('הקובץ ירד')}
 
 async function refresh(){try{const s=await post({op:'host',room:H.room,host:H.host});off=s.now-Date.now();S=s;draw()}catch(e){if(/לא נמצא|פג|רק המנחה/.test(e.message)){sessionStorage.removeItem('ngqa-live-host');H=null;setup(e.message)}}}
 function run(){shown='';refresh();clearInterval(poll);poll=setInterval(refresh,2500)}
