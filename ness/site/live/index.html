@@ -168,7 +168,9 @@ function draw(){
       M.innerHTML=h;$('#rv').onclick=()=>{revealing=true;act('reveal').then(refresh)};$('#ex').onclick=()=>act('extend',{sec:30}).then(refresh);$('#end').onclick=()=>{if(confirm('לסיים את המשחק עכשיו?'))act('end').then(refresh)};
       say(lbl+' '+(S.i+1));clock()}
     const n=live.n||0,of=S.count||0;$('#ans').textContent=(S.game==='race'?`פתרו ${live.solved||0} · `:'')+`${S.game==='race'?'ניסו':'ענו'} ${n} מתוך ${of}`;
-    if(S.game==='quiz'&&of&&n>=of&&!revealing){revealing=true;act('reveal').then(refresh)}
+    // everyone is done (quiz/hunt: all answered · race: all solved) -> stop the clock and reveal right away
+    const done=S.game==='race'?(live.solved||0):n;
+    if(of&&done>=of&&!revealing){revealing=true;clearInterval(tick);$('#clk').textContent='✓';say('כולם סיימו — חושפים את התשובה');act('reveal').then(refresh).catch(()=>{revealing=false})}
     return}
   if(shown===key)return; shown=key; clearInterval(tick);
   const sol=S.sol, st=S.stats||{};

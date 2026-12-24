@@ -129,7 +129,7 @@ function bind(){
     catch(e){$('#aerr').textContent=e.message}});
   M.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const k=b.dataset.l,v=b.dataset.v;if(v)flags[k]=v;else delete flags[k];
     b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#ln'+k).classList.toggle('f',!!v)});
-  const hs=$('#hsend');if(hs)hs.onclick=async()=>{hs.disabled=true;try{const j=await post({op:'answer',room,pid:me.pid,t:me.t,i:st.i,flags});$('#aerr').textContent=`נשלח — סימנתם ${j.n} שורות. אפשר לעדכן ולשלוח שוב.`}catch(e){$('#aerr').textContent=e.message}hs.disabled=false};
+  const hs=$('#hsend');if(hs)hs.onclick=async()=>{hs.disabled=true;try{const j=await post({op:'answer',room,pid:me.pid,t:me.t,i:st.i,flags});$('#aerr').textContent=`נשלח — סימנתם ${j.n} שורות. אפשר לעדכן ולשלוח שוב — עד שהזמן נגמר או שכולם שלחו.`}catch(e){$('#aerr').textContent=e.message}hs.disabled=false};
   const cp=$('#cp');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(st.item.data);cp.textContent='הועתק ✓'}catch(e){const r=document.createRange();r.selectNodeContents($('#dat'));getSelection().removeAllRanges();getSelection().addRange(r);cp.textContent='סמנו והעתיקו'}};
   const rf=$('#rf');if(rf)rf.onsubmit=async e=>{e.preventDefault();const v=$('#ra').value;if(!v.trim())return;const b=rf.querySelector('button');b.disabled=true;
     try{const j=await post({op:'answer',room,pid:me.pid,t:me.t,i:st.i,text:v});setScore(j.score);
