@@ -334,7 +334,7 @@ a.chip:hover{background:light-dark(#dff5f3,#2f2e6a)}
     <div class="hsr"><h2>מצגות</h2></div>
     <div class="grid" id="grid"></div>
   </div></main>
-  <footer>כל הזכויות שמורות ל-NGQA ייעוץ והדרכה בבדיקות תוכנה · <a href="/accessibility/">הצהרת נגישות</a><span class="ver">גרסה <bdi dir="ltr">v1.4 · 21.12.2026</bdi></span></footer>
+  <footer>כל הזכויות שמורות ל-NGQA ייעוץ והדרכה בבדיקות תוכנה · <a href="/accessibility/">הצהרת נגישות</a><span class="ver">גרסה <bdi dir="ltr">v1.5 · 24.12.2026</bdi></span></footer>
 </div>
 
 <div id="viewer">
@@ -599,7 +599,7 @@ let fpT=0;addEventListener('scroll',()=>{if(!document.body.classList.contains('f
 
 /* ---- search ---- */
 
-async function srchCourses(){const all=[{id:'ctfl',name:'CTFL 4.0'},{id:'genai',name:'CT-GenAI'},{id:'sql',name:'SQL'},{id:'ste',name:'CT-STE'},{id:'ai',name:'CT-AI'},{id:'mat',name:'CT-MAT'},{id:'jobs',name:'מחפשי עבודה'}];
+async function srchCourses(){const all=[{id:'ctfl',name:'CTFL 4.0'},{id:'genai',name:'CT-GenAI'},{id:'sql',name:'SQL'},{id:'ste',name:'CT-STE'},{id:'ai',name:'CT-AI'},{id:'mat',name:'CT-MAT'},{id:'jobs',name:'מחפשי עבודה'},{id:'agents',name:'AI Agents'}];
   try{const A=window.NGQAAuth;if(A&&await A.isEnabled()){const i=A.info(await A.session());return all.filter(x=>A.can(i,x.id))}}catch(e){}return all}
 async function openSearch(){if(document.fullscreenElement)document.exitFullscreen();pfs(false);openToc(false);
   const inView=$('viewer').style.display==='block'&&cur;

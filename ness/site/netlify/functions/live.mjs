@@ -92,6 +92,7 @@ function pubState(st) {
   const set = SETS[st.game], it = st.i >= 0 ? set.items[st.i] : null;
   const p = { room: st.room, game: st.game, title: set.title, mode: st.mode, teams: st.teams, phase: st.phase, i: st.i, total: set.items.length,
     openedAt: st.openedAt || 0, limit: st.limit || set.limit, now: now(), v: st.v, players: st.count || 0 };
+  if (st.next) p.next = st.next;
   if (it && st.phase !== 'lobby') p.item = publicItem(st.game, it);
   if (st.phase === 'reveal' || st.phase === 'end') { p.sol = it ? solution(st.game, it) : null; p.stats = st.stats || null; p.board = st.board || []; p.tboard = st.tboard || []; }
   return p;
@@ -151,6 +152,12 @@ export default async (req, context) => {
         limit: Math.min(1800, Math.max(10, parseInt(b.limit, 10) || SETS[game].limit)) };
       await S.set(K(room), st);
       await S.set(K(room) + '-r', { p: {} });
+      // "new game" from an open room: point the old room at the new one, so players still on it move over by themselves
+      const prev = String(b.prev || '').toUpperCase();
+      if (okRoom(prev) && prev !== room) {
+        const ps = await S.get(K(prev));
+        if (ps && ps.host === b.prevHost) { ps.next = room; ps.phase = 'end'; ps.v = (ps.v || 0) + 1; await S.set(K(prev), ps); }
+      }
       return out(200, { room, host: st.host });
     }
 

@@ -70,7 +70,7 @@ const API='/api/live', $=s=>document.querySelector(s), M=$('#main');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TYPES={h:'הזיה',r:'שגיאת הסקה',b:'הטיה'}, L='אבגד';
 let room=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);
-let me=null, st=null, off=0, view='', flags={}, sent=false, raceRes=null, tick=null, poll=null, lastKey='';
+let lastName='', me=null, st=null, off=0, view='', flags={}, sent=false, raceRes=null, tick=null, poll=null, lastKey='';
 try{me=JSON.parse(sessionStorage.getItem('ngqa-live')||'null');if(me&&room&&me.room!==room)me=null;if(me&&!room)room=me.room}catch(e){}
 const say=t=>{$('#say').textContent='';setTimeout(()=>$('#say').textContent=t,60)};
 async function post(b){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({error:'שגיאת רשת'}));if(!r.ok)throw new Error(j.error||'שגיאה');return j}
@@ -81,12 +81,12 @@ function joinForm(err){
   view='join';
   M.innerHTML=`<div class="card"><h1>הצטרפות למשחק</h1><form id="jf" novalidate>
   <label for="code">קוד החדר</label><input id="code" inputmode="text" autocomplete="off" maxlength="5" value="${esc(room)}" aria-describedby="jerr">
-  <label for="nm">כינוי</label><input id="nm" maxlength="20" autocomplete="nickname" aria-describedby="jerr">
+  <label for="nm">כינוי</label><input id="nm" maxlength="20" autocomplete="nickname" aria-describedby="jerr" value="${esc(lastName)}">
   <div id="tw" hidden><label for="tm">קבוצה</label><select id="tm"></select></div>
   <p class="err" id="jerr" role="alert">${esc(err||'')}</p>
   <button class="btn" type="submit">הצטרפות</button></form></div>`;
   const code=$('#code');
-  const loadTeams=async()=>{const c=code.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==5)return;room=c;try{const s=await state();$('#ttl').textContent=s.title;if(s.teams&&s.teams.length){$('#tm').innerHTML='<option value="">בחרו קבוצה</option>'+s.teams.map(t=>`<option>${esc(t)}</option>`).join('');$('#tw').hidden=false}else $('#tw').hidden=true;$('#jerr').textContent=''}catch(e){$('#jerr').textContent=e.message}};
+  const loadTeams=async()=>{const c=code.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==5)return;room=c;try{const s=await state();if(s.next&&s.next!==c){code.value=s.next;await loadTeams();$('#jerr').textContent='המשחק בקוד '+c+' הסתיים — עדכנו לקוד של המשחק החדש';return}$('#ttl').textContent=s.title;if(s.teams&&s.teams.length){$('#tm').innerHTML='<option value="">בחרו קבוצה</option>'+s.teams.map(t=>`<option>${esc(t)}</option>`).join('');$('#tw').hidden=false}else $('#tw').hidden=true;$('#jerr').textContent=''}catch(e){$('#jerr').textContent=e.message}};
   code.addEventListener('input',loadTeams);if(room.length===5)loadTeams();
   (room.length===5?$('#nm'):code).focus();
   $('#jf').onsubmit=async e=>{e.preventDefault();const b=e.submitter||$('#jf .btn');b.disabled=true;
@@ -150,11 +150,19 @@ async function reveal(){
     else if(st.game==='hunt'){const f=(a&&a.flags)||{};h+=`<p class="res">${a?`+${a.pts} נקודות`:'לא שלחתם תשובה'}</p><h2>${esc(it.t)}</h2><ol class="lines">${it.lines.map((l,k)=>{const e=sol.err[k],m=f[k];const cls=e?(m?'ok':'no'):(m?'no':'');return `<li class="ln ${cls}"><div class="tx"><b>${k+1}.</b>${esc(l)}</div>${e?`<div class="why"><b>${TYPES[e.type]}:</b> ${esc(e.why.replace(/^[^:]+:\s*/,''))}${m?` <span class="mute">(סימנתם: ${TYPES[m]})</span>`:' <span class="mute">(לא סימנתם)</span>'}</div>`:m?`<div class="why mute">השורה תקינה — סימנתם אותה כ${TYPES[m]}</div>`:''}</li>`}).join('')}</ol>`}
     else{h+=`<p class="res ${a&&a.ok?'ok':'no'}">${a&&a.ok?`פתרתם! +${a.pts}`:'לא נפתר'}</p><h2>${esc(it.t)}</h2><p><b>התשובה: ${esc(sol.accept)}</b></p><p class="mute">${esc(sol.why)}</p>`}
   }
-  h+=`<p class="center">הניקוד שלכם: <b>${my?my.score:0}</b>${rank?` · מקום ${rank} מתוך ${st.board.length}`:''}</p></div>`;
-  M.innerHTML=h; say(st.phase==='end'?'המשחק הסתיים':'התשובה נחשפה'); M.focus();
+  h+=`<p class="center">הניקוד שלכם: <b>${my?my.score:0}</b>${rank?` · מקום ${rank} מתוך ${st.board.length}`:''}</p>`;
+  if(st.phase==='end')h+=`<p class="center mute">כשהמרצה פותח משחק חדש מהמסך הזה, עוברים אליו לבד. אם זה לא קרה — מצטרפים עם הקוד החדש:</p><p class="center"><button class="btn" id="again">הצטרפות למשחק אחר עם קוד</button></p>`;
+  h+=`</div>`;
+  M.innerHTML=h;const ag=$('#again');if(ag)ag.onclick=leave; say(st.phase==='end'?'המשחק הסתיים':'התשובה נחשפה'); M.focus();
 }
 
-async function loop(){try{const s=await state();off=s.now-Date.now();const changed=!st||s.v!==st.v||s.phase!==st.phase;st=s;if(changed)render()}catch(e){if(/לא נמצא|פג/.test(e.message)){clearInterval(poll);sessionStorage.removeItem('ngqa-live');me=null;joinForm(e.message)}}}
+// the host opened a new game: move to it, re-joining with the same nickname and team when possible
+async function follow(nr){clearInterval(poll);const old=me;room=nr;me=null;st=null;sessionStorage.removeItem('ngqa-live');history.replaceState(null,'','?room='+nr);
+  try{const s=await state();if(old&&old.name&&(!s.teams||!s.teams.length||s.teams.includes(old.team))){const j=await post({op:'join',room:nr,name:old.name,team:old.team||''});
+    me={room:nr,pid:j.pid,t:j.t,name:j.name,team:j.team};sessionStorage.setItem('ngqa-live',JSON.stringify(me));say('המרצה פתח משחק חדש — עברתם אליו');start();return}}catch(e){}
+  lastName=old?old.name:'';joinForm('המרצה פתח משחק חדש — הצטרפו אליו')}
+function leave(){clearInterval(poll);sessionStorage.removeItem('ngqa-live');lastName=me?me.name:'';me=null;st=null;room='';history.replaceState(null,'',location.pathname);joinForm()}
+async function loop(){try{const s=await state();off=s.now-Date.now();if(s.next&&s.next!==room)return follow(s.next);const changed=!st||s.v!==st.v||s.phase!==st.phase;st=s;if(changed)render()}catch(e){if(/לא נמצא|פג/.test(e.message)){clearInterval(poll);sessionStorage.removeItem('ngqa-live');me=null;joinForm(e.message)}}}
 function start(){lastKey='';clearInterval(poll);post({op:'me',room,pid:me.pid,t:me.t}).catch(()=>{});loop();poll=setInterval(loop,1500)}
 if(me&&room)start();else joinForm();
 })();
