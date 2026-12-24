@@ -99,7 +99,7 @@ const L='אבגד', TYPES={h:'הזיה',r:'שגיאת הסקה',b:'הטיה'};
 const GAMES={quiz:{t:'חידון חי — 40 שאלות',d:'שאלות אמריקאיות על כל חמשת הפרקים. נקודות על תשובה נכונה ובונוס על מהירות.',lim:25,u:'שניות לשאלה'},
   hunt:{t:'ציד שגיאות AI',d:'6 סבבים: פלט של AI עם הזיות, שגיאות הסקה והטיות. מוצאים את השורות השגויות ומסווגים אותן.',lim:180,u:'שניות לסבב'},
   race:{t:'מרוץ AI',d:'8 אתגרים שפותרים בעזרת Claude או ChatGPT. תשובה מדויקת — וכל טעות עולה 150 נקודות.',lim:480,u:'שניות לאתגר'}};
-let H=null, S=null, poll=null, tick=null, off=0, revealing=false, shown='';
+let PREV=null, H=null, S=null, poll=null, tick=null, off=0, revealing=false, shown='';
 try{H=JSON.parse(sessionStorage.getItem('ngqa-live-host')||'null')}catch(e){}
 const say=t=>{$('#say').textContent='';setTimeout(()=>$('#say').textContent=t,60)};
 async function post(b){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({error:'שגיאת רשת'}));if(!r.ok)throw new Error(j.error||'שגיאה');return j}
@@ -122,7 +122,7 @@ function setup(err){
   $('#md').onchange=()=>{$('#tw').hidden=$('#md').value!=='teams';drawTeams()};$('#tn').onchange=drawTeams;
   $('#sf').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;
     try{const teams=$('#md').value==='teams'?[...$('#tl').querySelectorAll('input')].map(i=>i.value.trim()).filter(Boolean):[];
-      const j=await post({op:'create',game:g(),teams,limit:+$('#lim').value});H={room:j.room,host:j.host};sessionStorage.setItem('ngqa-live-host',JSON.stringify(H));run()}
+      const j=await post({op:'create',game:g(),teams,limit:+$('#lim').value,prev:PREV&&PREV.room,prevHost:PREV&&PREV.host});PREV=null;H={room:j.room,host:j.host};sessionStorage.setItem('ngqa-live-host',JSON.stringify(H));run()}
     catch(err){setup(err.message)}};
 }
 
@@ -144,7 +144,7 @@ function draw(){
       <div><p class="mute" style="margin:0">נכנסים לכתובת</p><p class="url">${esc(location.host)}/play</p><p class="mute" style="margin:0">ומקלידים את הקוד</p><p class="code" aria-label="קוד החדר ${[...S.room].join(' ')}">${S.room}</p></div></div>
       <h2 style="margin-top:18px">מחוברים: <span id="cnt">${S.count||0}</span></h2><div class="chips" id="chips"></div>
       <div class="ctrl" style="margin-top:16px"><button class="btn" id="go">התחלת המשחק</button><button class="btn sec" id="new">משחק חדש</button></div></div>`;
-      qr($('#qr'),url);$('#go').onclick=()=>act('open',{i:0}).then(refresh);$('#new').onclick=()=>{if(confirm('לסגור את החדר ולפתוח משחק חדש?')){sessionStorage.removeItem('ngqa-live-host');H=null;setup()}}}
+      qr($('#qr'),url);$('#go').onclick=()=>act('open',{i:0}).then(refresh);$('#new').onclick=()=>{if(confirm('לסגור את החדר ולפתוח משחק חדש?')){PREV=H;sessionStorage.removeItem('ngqa-live-host');H=null;setup()}}}
     $('#cnt').textContent=S.count||0;$('#chips').innerHTML=(S.roster||[]).map(p=>`<span class="chip">${esc(p.name)}${p.team?` <small>${esc(p.team)}</small>`:''}</span>`).join('');return}
   const live=S.live||{};
   if(S.phase==='open'){
@@ -165,7 +165,7 @@ function draw(){
   if(S.phase==='end'){const b=S.board||[],t=S.tboard||[];h+=`<h1 style="text-align:center">🏆 סיום המשחק</h1>`;
     if(t.length)h+=`<p style="text-align:center;font-size:26px;font-weight:800">הקבוצה המנצחת: ${esc(t[0].team)} (${t[0].score})</p>`;
     const pod=[b[1],b[0],b[2]];h+=`<div class="podium">${pod.map((x,k)=>x?`<div class="pd" style="height:${[150,200,120][k]}px"><div class="pl">${[2,1,3][k]}</div><div class="nm">${esc(x.name)}</div><div>${x.score}</div></div>`:'').join('')}</div>`+boardHtml();
-    h+=`<div class="ctrl" style="margin-top:16px"><button class="btn" id="new">משחק חדש</button></div></div>`;M.innerHTML=h;$('#new').onclick=()=>{sessionStorage.removeItem('ngqa-live-host');H=null;setup()};say('המשחק הסתיים');return}
+    h+=`<div class="ctrl" style="margin-top:16px"><button class="btn" id="new">משחק חדש</button></div></div>`;M.innerHTML=h;$('#new').onclick=()=>{PREV=H;sessionStorage.removeItem('ngqa-live-host');H=null;setup()};say('המשחק הסתיים');return}
   if(it&&sol){
     if(S.game==='quiz'){const c=st.counts||[0,0,0,0];h+=`<p class="q">${esc(it.q)}</p><div class="opts">${it.opts.map((o,k)=>`<div class="opt o${k} ${k===sol.ans?'win':'dim'}"><span class="l">${k===sol.ans?'✓':L[k]}</span><span>${esc(o)}</span><span class="n" aria-label="${c[k]} בחרו">${c[k]}</span></div>`).join('')}</div><div class="why"><b>התשובה: ${L[sol.ans]}.</b> ${esc(sol.why)}</div>`}
     else if(S.game==='hunt'){const per=st.per||{};h+=`<h1>${esc(it.t)} — התשובות</h1><ol class="lines">${it.lines.map((l,k)=>{const e=sol.err[k];return `<li class="ln ${e?'bad':''}"><b class="k">${k+1}.</b><span class="t">${esc(l)}</span>${e?`<span class="tag">${TYPES[e.type]}</span>`:''}<span class="hits">${per[k]||0} סימנו</span>${e?`<span class="w">${esc(e.why)}</span>`:''}</li>`}).join('')}</ol>`}
