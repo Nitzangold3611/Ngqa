@@ -4,6 +4,12 @@
 # old Netlify address → own domain
 https://ngqa-ctfl40.netlify.app/*  https://courses.ngqa.net/:splat  301!
 
+# ---- v3.27: presenter mode and speaker notes — admins only; everyone else gets 404 / the login page ----
+/notes/*    /notes/:splat    200!  Role=admin
+/notes/*    /404.html        404!
+/present/*  /present/:splat  200!  Role=admin
+/present/*  /?login=1&next=/present/  302!
+
 # ---- server-side lock (v3.2): course files only for logged-in users with the course role ----
 # ---- v3.11/v3.13: recorded lessons need the "<course>-rec" role (on/off per course in the backoffice). Must come before the course rule. ----
 /courses/ctfl/lessons/*  /courses/ctfl/lessons/:splat  200!  Role=ctfl-rec,admin

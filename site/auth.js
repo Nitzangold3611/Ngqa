@@ -139,6 +139,21 @@
   }
   /* access lock date (v3.9): YYYY-MM-DD in app_metadata.expires, counted in Israel time; also enforced on the server */
   const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
+  /* v3.27: admins get a "present with notes" button on a course page whose decks have speaker notes (/notes/<course>.json, admin-only) */
+  function presentBtn(course) {
+    if (location.pathname !== '/courses/' + course + '/') return;
+    fetch('/notes/' + course + '.json', { method: 'HEAD', cache: 'no-cache' }).then(r => {
+      if (!r.ok || document.getElementById('ngpres')) return;
+      const a = document.createElement('a');
+      a.id = 'ngpres'; a.href = '/present/?c=' + course; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = '🎤 הצגה עם הערות מרצה';
+      a.title = 'נפתח בחלון חדש: השקף, ההערות והשקף הבא אצלך, וחלון נפרד עם השקף בלבד לסטודנטים';
+      a.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:60;background:#121133;color:#fff;border:2px solid #14DACD;border-radius:999px;padding:10px 16px;font:700 15px Heebo,Arial,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)';
+      a.addEventListener('click', () => { const m = location.hash.match(/^#(ch\d+)(?:\/(\d+))?/); a.href = '/present/?c=' + course + (m ? '&d=' + m[1] + (m[2] ? '&k=' + m[2] : '') : ''); });
+      const add = () => document.body.appendChild(a);
+      document.body ? add() : addEventListener('DOMContentLoaded', add);
+    }).catch(() => {});
+  }
   const can = (i, course) => !!i && !i.blocked && !i.expired && (i.admin || (i.roles.includes(course) && !cexpired(i, course)));
   const canRec = (i, course) => level(i, course) === 'full';
 
@@ -172,7 +187,7 @@
     async guard(course) {
       if (!(await isEnabled())) return true;
       const i = info(await fresh());
-      if (can(i, course)) { accessNote(i, course); keepAlive(); return true; }
+      if (can(i, course)) { accessNote(i, course); keepAlive(); if (i && i.admin) presentBtn(course); return true; }
       location.replace('/?' + (i ? (i.expired ? 'expired=' + i.expires : cexpired(i, course) ? 'cexp=' + course + ':' + acc(i, course).m : 'denied=' + course) : 'login=1&next=' + encodeURIComponent(location.pathname + location.hash)));
       return false;
     },

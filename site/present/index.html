@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>מצב מרצה · NGQA</title>
+<link rel="icon" href="/favicon.png">
+<script src="/auth.js"></script>
+<style>
+/* presenter mode (v3.27): this window = slide + notes for the lecturer; ?view=aud = the slide only, for the projector / screen share.
+   The two windows stay in step through BroadcastChannel (localStorage as a fallback). Notes come from /notes/<course>.json, admins only. */
+:root{--navy:#121133;--teal:#14DACD;--orange:#F38911;--bg:#0b0a24;--card:#17163d;--line:#2c2b5e;--tx:#f2f2fb;--mute:#b9b8d8}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:Heebo,Assistant,Arial,sans-serif}
+button,select,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.btn{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;min-height:40px}
+.btn:hover{border-color:var(--teal)}
+.btn.pri{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+.btn[aria-pressed=true]{background:var(--orange);color:#1b1000;border-color:var(--orange)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ---- presenter ---- */
+#app{display:grid;grid-template-rows:auto 1fr auto;height:100vh;gap:10px;padding:10px 14px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header .tt{font-weight:800;margin-inline-end:auto;display:flex;gap:10px;align-items:center;min-width:0}
+header .tt span{color:var(--teal)}
+select{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:7px 10px;max-width:340px;min-height:40px}
+.clk{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;padding:0 6px}
+main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:14px;min-height:0}
+.cur{display:flex;flex-direction:column;gap:8px;min-height:0}
+.frame{position:relative;background:#000;border-radius:12px;overflow:hidden;border:2px solid var(--line);aspect-ratio:16/9;max-height:100%;width:100%}
+.sl{background-repeat:no-repeat;background-color:#fff}
+.frame .sl{position:absolute;inset:0}
+.frame.black .sl{visibility:hidden}
+.frame .bl{position:absolute;inset:0;display:none;place-items:center;color:var(--mute);font-weight:700}
+.frame.black .bl{display:grid}
+.side{display:flex;flex-direction:column;gap:10px;min-height:0}
+.nx{display:flex;gap:10px;align-items:flex-start}
+.nx .frame{width:52%;flex:none;border-width:1px}
+.nx .lb{color:var(--mute);font-size:15px}
+.nx .lb b{display:block;color:var(--tx);font-size:16px;margin-top:4px;line-height:1.35}
+.notes{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.notes .hd{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.notes .hd h2{font-size:17px;margin:0;margin-inline-end:auto;color:var(--teal)}
+.notes .hd .btn{min-height:34px;padding:4px 10px}
+#nt{overflow:auto;padding:14px 16px;line-height:1.6;white-space:pre-wrap;font-size:var(--nf,22px)}
+#nt.none{color:var(--mute)}
+footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+footer .cnt{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;min-width:150px;text-align:center}
+footer input{width:70px;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:7px;min-height:40px;text-align:center}
+footer .sp{margin-inline-start:auto;color:var(--mute);font-size:14px}
+.big{font-size:22px;min-width:120px}
+#msg{position:fixed;inset:0;display:none;place-items:center;background:var(--bg);text-align:center;padding:20px;font-size:20px;line-height:1.6}
+@media (max-width:900px){main{grid-template-columns:1fr;overflow:auto}#app{height:auto;min-height:100vh}.notes{min-height:300px}}
+/* ---- audience ---- */
+body.aud{background:#000;overflow:hidden;cursor:none}
+body.aud.mv{cursor:default}
+#aud{position:fixed;inset:0;display:grid;place-items:center}
+#ia{width:min(100vw,calc(100vh * 16 / 9));aspect-ratio:16/9}
+#aud.black #ia{visibility:hidden}
+#hint{position:fixed;bottom:16px;inset-inline-start:16px;background:rgba(18,17,51,.92);color:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.5;transition:opacity .6s;display:flex;gap:10px;align-items:center}
+#hint.off{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="msg" role="alert"></div>
+
+<div id="app" hidden>
+  <header>
+    <div class="tt"><span>מצב מרצה</span><b id="ctitle"></b></div>
+    <label class="sr" for="deck">מצגת</label><select id="deck"></select>
+    <label class="sr" for="toc">נושא</label><select id="toc"></select>
+    <button class="btn pri" id="open" type="button">פתיחת חלון לסטודנטים</button>
+    <button class="btn" id="blk" type="button" aria-pressed="false" title="מסך שחור לסטודנטים (B)">מסך שחור</button>
+    <span class="clk" id="tm" title="זמן מתחילת ההצגה" aria-label="זמן מתחילת ההצגה">00:00</span>
+    <button class="btn" id="tgo" type="button" title="עצירה או המשך של השעון (T)">⏸</button>
+    <button class="btn" id="trs" type="button" title="איפוס השעון">איפוס</button>
+    <span class="clk" id="now" aria-label="השעה"></span>
+  </header>
+  <main>
+    <section class="cur" aria-label="השקף הנוכחי">
+      <div class="frame" id="f1"><div class="sl" id="i1" role="img"></div><div class="bl">הסטודנטים רואים מסך שחור</div></div>
+    </section>
+    <section class="side">
+      <div class="nx" aria-label="השקף הבא">
+        <div class="frame"><div class="sl" id="i2" role="img"></div></div>
+        <div class="lb">השקף הבא<b id="n2"></b></div>
+      </div>
+      <section class="notes" aria-labelledby="nth">
+        <div class="hd"><h2 id="nth">הערות למרצה</h2>
+          <button class="btn" id="fm" type="button" aria-label="הקטנת הטקסט">−A</button>
+          <button class="btn" id="fp" type="button" aria-label="הגדלת הטקסט">+A</button></div>
+        <div id="nt" tabindex="0"></div>
+      </section>
+    </section>
+  </main>
+  <footer>
+    <button class="btn big" id="prev" type="button">→ הקודם</button>
+    <span class="cnt" id="cnt" aria-live="polite"></span>
+    <button class="btn big pri" id="next" type="button">הבא ←</button>
+    <label for="go" class="sr">מעבר לשקף מספר</label><input id="go" type="number" min="1" inputmode="numeric" placeholder="שקף">
+    <span class="sp">מקשים: ← רווח PageDown = הבא · → PageUp = הקודם · B מסך שחור · T שעון</span>
+  </footer>
+</div>
+
+<div id="aud" hidden><div class="sl" id="ia" role="img"></div></div>
+<div id="hint" hidden><span>לחיצה כפולה או <b>F</b> — מסך מלא. החלפת שקפים מתוך חלון המרצה (או בחצים כאן).</span><button class="btn" id="fs" type="button">מסך מלא</button></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), Q=new URLSearchParams(location.search);
+const C=(Q.get('c')||'').replace(/[^a-z]/g,''), AUD=Q.get('view')==='aud';
+const NX=['ArrowLeft','PageDown',' ','Enter'], PV=['ArrowRight','PageUp','Backspace'];
+const KEY='ngqa-present', bc='BroadcastChannel' in window?new BroadcastChannel(KEY):null;
+let D=[], N={}, d=0, k=0, black=false;
+const fail=t=>{const m=$('#msg');m.textContent=t;m.style.display='grid'};
+const src=(deck,i)=>deck&&deck.slides[i]?'/courses/'+C+'/'+deck.slides[i].img:'';
+// slides come as vertical sprites of deck.per slides (like the course viewer): show slide i of the deck in element el
+const paint=(el,deck,i)=>{const s=deck&&deck.slides[i];if(!s){el.style.backgroundImage='none';el.setAttribute('aria-label','');return}
+  const per=deck.per||1;el.style.backgroundImage='url("'+src(deck,i)+'")';el.style.backgroundSize='100% '+(per*100)+'%';
+  el.style.backgroundPosition='0 '+(per>1?s.k*100/(per-1):0)+'%';el.setAttribute('aria-label',s.title||('שקף '+(i+1)))};
+const store=s=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+const send=m=>{if(bc)bc.postMessage(m);else store({...m,ts:Date.now()})};
+
+async function start(){
+  if(!C){fail('חסר קורס בכתובת.');return}
+  if(window.NGQAAuth&&!(await NGQAAuth.guard(C)))return;
+  const r=await fetch('/courses/'+C+'/decks.json',{cache:'no-cache'});
+  if(!r.ok){fail('לא הצלחנו לטעון את המצגות של הקורס.');return}
+  D=await r.json();
+  if(AUD)return audience();
+  const n=await fetch('/notes/'+C+'.json',{cache:'no-cache'});
+  if(n.ok)N=(await n.json()).decks||{};
+  else{fail('מצב מרצה זמין רק לחשבון מנהל שיש לו הערות למצגות של הקורס.');return}
+  presenter();
+}
+
+/* ---------------- audience window: the slide only ---------------- */
+function audience(){
+  document.body.classList.add('aud');$('#aud').hidden=false;const hint=$('#hint');hint.hidden=false;
+  document.title='מצגת · NGQA';
+  const show=s=>{if(!s||s.c!==C)return;const deck=D.find(x=>x.id===s.d)||D[0];paint($('#ia'),deck,s.k);$('#aud').classList.toggle('black',!!s.black)};
+  show(load());
+  if(bc)bc.onmessage=e=>{if(e.data.t==='show')show(e.data)};
+  addEventListener('storage',e=>{if(e.key===KEY){const s=load();if(s&&s.t==='show')show(s)}});
+  if(bc)bc.postMessage({t:'hello'});
+  const fsOn=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})};
+  $('#fs').onclick=fsOn;addEventListener('dblclick',fsOn);
+  let hideT;const wake=()=>{document.body.classList.add('mv');hint.classList.remove('off');clearTimeout(hideT);hideT=setTimeout(()=>{hint.classList.add('off');document.body.classList.remove('mv')},3000)};
+  addEventListener('mousemove',wake);wake();
+  addEventListener('keydown',e=>{
+    if(e.key==='f'||e.key==='F'||e.key==='כ'){fsOn();return}
+    if(NX.includes(e.key)){e.preventDefault();send({t:'nav',dir:1})}
+    else if(PV.includes(e.key)){e.preventDefault();send({t:'nav',dir:-1})}
+    else if(e.key==='b'||e.key==='B'||e.key==='נ')send({t:'nav',black:1})});
+}
+
+/* ---------------- presenter window ---------------- */
+function presenter(){
+  $('#app').hidden=false;
+  const sel=$('#deck');
+  D.forEach((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(x.lab||'פרק '+x.num)+' · '+x.title;sel.appendChild(o)});
+  const want=Q.get('d'), saved=load();
+  d=Math.max(0,D.findIndex(x=>x.id===want));
+  if(!want&&saved&&saved.c===C){d=Math.max(0,D.findIndex(x=>x.id===saved.d));k=saved.k||0}
+  if(Q.get('k'))k=Math.max(0,parseInt(Q.get('k'),10)-1||0);
+  $('#ctitle').textContent='';
+  let nf=+(localStorage.getItem(KEY+'-nf')||22);
+  const setNf=v=>{nf=Math.min(44,Math.max(14,v));document.documentElement.style.setProperty('--nf',nf+'px');try{localStorage.setItem(KEY+'-nf',nf)}catch(e){}};setNf(nf);
+  $('#fm').onclick=()=>setNf(nf-2);$('#fp').onclick=()=>setNf(nf+2);
+  sel.onchange=()=>{d=+sel.value;k=0;fillToc();render()};
+  $('#toc').onchange=()=>{const v=+$('#toc').value;if(v)go(v-1)};
+  function fillToc(){const t=$('#toc');t.innerHTML='<option value="">מעבר לנושא…</option>';(D[d].toc||[]).forEach(x=>{const o=document.createElement('option');o.value=x.slide;o.textContent=(x.lvl?'  ':'')+x.num+'  '+x.label;t.appendChild(o)})}
+  fillToc();
+  function go(i){const n=D[d].slides.length;k=Math.min(n-1,Math.max(0,i));render()}
+  function step(dir){const n=D[d].slides.length;
+    if(k+dir>=n&&d<D.length-1){d++;k=0;sel.value=d;fillToc()}else if(k+dir<0&&d>0){d--;k=D[d].slides.length-1;sel.value=d;fillToc()}else go(k+dir);render()}
+  function render(){const deck=D[d],n=deck.slides.length,s=deck.slides[k];
+    sel.value=d;paint($('#i1'),deck,k);
+    const nd=k+1<n?deck:D[d+1], ni=k+1<n?k+1:0;
+    paint($('#i2'),nd,ni);$('#n2').textContent=nd?(nd.slides[ni].title||''):'סוף המצגות';
+    const t=(N[deck.id]||[])[k]||'';$('#nt').textContent=t||'אין הערות לשקף הזה.';$('#nt').classList.toggle('none',!t);$('#nt').scrollTop=0;
+    $('#cnt').textContent='שקף '+(k+1)+' מתוך '+n;$('#prev').disabled=d===0&&k===0;$('#next').disabled=d===D.length-1&&k===n-1;
+    $('#f1').classList.toggle('black',black);
+    [1,deck.per||6].forEach(j=>{if(deck.slides[k+j]){const im=new Image();im.src=src(deck,k+j)}});
+    const st={t:'show',c:C,d:deck.id,k,black};store(st);if(bc)bc.postMessage(st);
+    history.replaceState(null,'','?c='+C+'&d='+deck.id+'&k='+(k+1))}
+  $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+  $('#go').onchange=()=>{const v=parseInt($('#go').value,10);if(v)go(v-1);$('#go').value=''};
+  const blk=()=>{black=!black;$('#blk').setAttribute('aria-pressed',black);render()};$('#blk').onclick=blk;
+  $('#open').onclick=()=>{const w=window.open('?c='+C+'&view=aud','ngqa-aud','popup,width=1280,height=760');if(!w)alert('הדפדפן חסם את החלון. אשרו חלונות קופצים לאתר ונסו שוב.');else setTimeout(render,400)};
+  if(bc)bc.onmessage=e=>{const m=e.data;if(m.t==='nav'){if(m.black)blk();else step(m.dir)}if(m.t==='hello')render()};
+  addEventListener('storage',e=>{if(e.key===KEY){const m=load();if(m&&m.t==='nav'){if(m.black)blk();else step(m.dir)}}});
+  // timer + clock
+  let t0=Date.now(),acc=0,run=true;
+  const tick=()=>{const ms=acc+(run?Date.now()-t0:0),s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60,ss=s%60;
+    $('#tm').textContent=(h?h+':':'')+String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');
+    $('#now').textContent=new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})};
+  const tgo=()=>{if(run){acc+=Date.now()-t0;run=false}else{t0=Date.now();run=true}$('#tgo').textContent=run?'⏸':'▶';$('#tgo').setAttribute('aria-label',run?'עצירת השעון':'המשך השעון')};
+  $('#tgo').onclick=tgo;$('#trs').onclick=()=>{acc=0;t0=Date.now();tick()};setInterval(tick,500);tick();
+  addEventListener('keydown',e=>{
+    const tg=e.target.tagName;if(tg==='INPUT'||tg==='SELECT'||(tg==='BUTTON'&&(e.key===' '||e.key==='Enter')))return;
+    if(NX.includes(e.key)){e.preventDefault();step(1)}
+    else if(PV.includes(e.key)){e.preventDefault();step(-1)}
+    else if(e.key==='Home'){e.preventDefault();go(0)}
+    else if(e.key==='End'){e.preventDefault();go(D[d].slides.length-1)}
+    else if(e.key==='b'||e.key==='B'||e.key==='נ')blk();
+    else if(e.key==='t'||e.key==='T'||e.key==='א')tgo()});
+  render();
+}
+start().catch(e=>fail('משהו השתבש: '+e.message));
+})();
+</script>
+</body>
+</html>
