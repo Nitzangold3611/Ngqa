@@ -13,7 +13,7 @@
 | CT-AI – בדיקות מערכות בינה מלאכותית (AI Testing) | `/courses/ai/` | `site/courses/ai/`, `ai/scripts/`, `scripts/build_course.py`, `scripts/course_ai.json` |
 | CT-MAT – בדיקות אפליקציות מובייל (Mobile Application Testing) | `/courses/mat/` | `site/courses/mat/`, `mat/scripts/`, `scripts/build_course.py`, `scripts/course_mat.json` |
 | סדנת מחפשי עבודה | `/courses/jobs/` | `site/courses/jobs/`, `jobs/scripts/` (כולל `links.py` למסמכי הקישורים), `scripts/course_jobs.json` |
-| מצב מרצה (הצגה עם הערות) | `/present/?c=<course>` | `site/present/`, `site/notes/<course>.json` (נוצר ב-`scripts/make_notes.py <course>` אחרי בניית הקורס; למנהל בלבד) |
+| מצב מרצה (הצגה עם הערות) | `/present/?c=<course>` | `site/present/`, `site/notes/<course>.json` (נוצר ב-`scripts/make_notes.py <course>` מהערות ה-PowerPoint, או ב-`scripts/build_notes.py <course>` מהערות שנכתבו ב-`notes_src/<course>/`; למנהל בלבד) |
 | AI Agents Professional – בניית סוכני AI ב-n8n | `/courses/agents/` | `site/courses/agents/`, `agents/spec/` (תוכן השקפים והערות המרצה), `agents/scripts/` (`build.sh N` בונה מפגש), `scripts/build_course.py`, `scripts/course_agents.json` |
 
 ## גרסאות
@@ -21,6 +21,9 @@
 
 | גרסה | תאריך | מה כוללת |
 |---|---|---|
+| v3.30 | 27.12.2026 | הערות מרצה ל-CT-MAT (פרקים 1–5 ופרויקט הגמר) |
+| v3.29 | 27.12.2026 | הערות מרצה ל-CT-AI (פרקים 1–9, פסקה לכל שקף) |
+| v3.28 | 27.12.2026 | הערות מרצה ל-CT-STE (פרקים 1–9 ופרויקט הקורס, פסקה לכל שקף) |
 | v3.27 | 27.12.2026 | מצב מרצה: הצגה מהאתר עם הערות שרק המרצה רואה (חלון מרצה + חלון לסטודנטים), הערות למנהל בלבד |
 | v3.26 | 24.12.2026 | משחקים כיתתיים: סבב הסקריפט מוצג כשלבים עם חצים; משחק שלא נסגר נסגר אוטומטית אחרי 3 שעות |
 | v3.25 | 24.12.2026 | משחקים כיתתיים: דוח תוצאות בסיום המשחק (סטטיסטיקה, תשובות כל משתתף) וייצוא לאקסל; חשיפת התשובה אוטומטית כשכולם סיימו; תיקון חיתוך הניקוד בפודיום |
