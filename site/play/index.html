@@ -45,7 +45,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .seg button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:14.5px;font-weight:700;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 :root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--navy)}
-.ln.f{border-color:var(--orange)}
+.ln.f{border-color:var(--orange)}.ln.v{border-color:var(--green)}
+.ln.snt.f .tx::after,.ln.snt.v .tx::after{content:' · נשלח ✓';color:var(--mute);font-size:13px;font-weight:700}
 .ln.ok{border-color:var(--green)}.ln.no{border-color:var(--red)}
 .ln .why{margin-top:6px;font-size:15px}
 pre{direction:ltr;text-align:left;white-space:pre-wrap;background:#0f1b2e;color:#e7f0ff;border-radius:12px;padding:12px;font:14px/1.5 Consolas,monospace;max-height:340px;overflow:auto}
@@ -96,7 +97,7 @@ const TYPES={h:'הזיה',r:'שגיאת הסקה',b:'הטיה'}, L='אבגדה';
 const LBL={quiz:'שאלה',hunt:'סבב',race:'אתגר',order:'סבב',words:'תפזורת'}, lblOf=x=>x.unit||LBL[x.type]||'שאלה';
 const DIRS=[[1,0],[0,1],[1,1]];
 let room=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);
-let lastName='', me=null, st=null, off=0, view='', flags={}, sent=false, raceRes=null, tick=null, poll=null, lastKey='', ord=[], wsel=null, wfound={};
+let lastName='', me=null, st=null, off=0, view='', flags={}, sent=false, raceRes=null, tick=null, poll=null, lastKey='', ord=[], wsel=null, wfound={}, marks={};
 try{me=JSON.parse(sessionStorage.getItem('ngqa-live')||'null');if(me&&room&&me.room!==room)me=null;if(me&&!room)room=me.room}catch(e){}
 const say=t=>{$('#say').textContent='';setTimeout(()=>$('#say').textContent=t,60)};
 async function post(b){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({error:'שגיאת רשת'}));if(!r.ok)throw new Error(j.error||'שגיאה');return j}
@@ -130,7 +131,7 @@ function render(){
   $('#ttl').textContent=st.title;
   if(st.phase==='lobby'){view='lobby';M.innerHTML=`<div class="card center"><h1>נכנסתם! 🎉</h1><p class="big" style="font-size:28px">${esc(me.name)}</p>${me.team?`<p><span class="pill">${esc(me.team)}</span></p>`:''}<p class="mute">מחכים שהמנחה יתחיל…</p></div>`;say('נכנסתם למשחק. מחכים למנחה.');return}
   if(st.phase==='open'){
-    if(view!=='open:'+st.i){flags={};sent=false;raceRes=null;ord=st.type==='order'?st.item.parts.map(p=>p.id):[];wsel=null;wfound={}}
+    if(view!=='open:'+st.i){flags={};marks={};sent=false;raceRes=null;ord=st.type==='order'?st.item.parts.map(p=>p.id):[];wsel=null;wfound={}}
     view='open:'+st.i; const it=st.item, n=st.i+1;
     let h=`<div class="card"><div class="head"><span>${lblOf(st)} ${n} מתוך ${st.total}</span><span id="tleft"></span></div><div class="timer" id="tbar" aria-hidden="true"><i></i></div>`;
     if(st.type==='quiz'){
@@ -144,7 +145,7 @@ function render(){
       <h2 style="margin-top:10px">ההגדרות (<span id="wcnt">0</span>/${it.defs.length})</h2><ol class="defs" id="defs">${it.defs.map((d,k)=>`<li id="d${k}">${esc(d.d)} <span class="mute">(${d.n} אותיות)</span></li>`).join('')}</ol>`;
     }else if(st.type==='hunt'){
       h+=`<h2>${esc(it.t)}</h2><div class="ctx">${it.ctx.map(c=>`<p>${esc(c)}</p>`).join('')}</div><p class="mute">${esc(it.task)} — סמנו כל שורה שגויה ובחרו את סוג השגיאה. אפשר לשלוח שוב עד שהזמן נגמר.</p>
-      <ol class="lines${it.flow?' flow':''}">${it.lines.map((l,k)=>`<li class="ln" id="ln${k}"><div class="tx"><b>${k+1}.</b>${lx(it,l)}</div><div class="seg" role="group" aria-label="שורה ${k+1}: סוג השגיאה">${[['','תקינה'],['h','הזיה'],['r','שגיאת הסקה'],['b','הטיה']].map(([v,t])=>`<button type="button" data-l="${k}" data-v="${v}" aria-pressed="${(flags[k]||'')===v}">${t}</button>`).join('')}</div></li>`).join('')}</ol>
+      <ol class="lines${it.flow?' flow':''}">${it.lines.map((l,k)=>`<li class="ln" id="ln${k}"><div class="tx"><b>${k+1}.</b>${lx(it,l)}</div><div class="seg" role="group" aria-label="שורה ${k+1}: סוג השגיאה">${[['','תקינה'],['h','הזיה'],['r','שגיאת הסקה'],['b','הטיה']].map(([v,t])=>`<button type="button" data-l="${k}" data-v="${v}" aria-pressed="${(marks[k]==null?null:marks[k])===v}">${t}</button>`).join('')}</div></li>`).join('')}</ol>
       <button class="btn" id="hsend">שליחה</button><p class="ok2" id="aerr" role="status"></p>`;
     }else if(it.scr){
       h+=`<h2>${esc(it.t)}</h2><div class="scr" aria-label="האותיות: ${esc(it.scr)}">${it.scr.split(' ').map(c=>`<span>${esc(c)}</span>`).join('')}</div><p><b>רמז:</b> ${esc(it.text)}</p>
@@ -163,9 +164,11 @@ function bind(){
   M.querySelectorAll('.opt').forEach(b=>b.onclick=async()=>{if(sent)return;sent=true;M.querySelectorAll('.opt').forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');
     try{await post({op:'answer',room,pid:me.pid,t:me.t,i:st.i,c:+b.dataset.c});$('#aerr').textContent='';say('התשובה נשלחה');b.insertAdjacentHTML('beforeend','<span class="sr"> (נשלחה)</span>')}
     catch(e){$('#aerr').textContent=e.message}});
-  M.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const k=b.dataset.l,v=b.dataset.v;if(v)flags[k]=v;else delete flags[k];
-    b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#ln'+k).classList.toggle('f',!!v)});
-  const hs=$('#hsend');if(hs)hs.onclick=async()=>{hs.disabled=true;try{const j=await post({op:'answer',room,pid:me.pid,t:me.t,i:st.i,flags});$('#aerr').textContent=`נשלח — סימנתם ${j.n} שורות. אפשר לעדכן ולשלוח שוב — עד שהזמן נגמר או שכולם שלחו.`}catch(e){$('#aerr').textContent=e.message}hs.disabled=false};
+  M.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const k=b.dataset.l,v=b.dataset.v;marks[k]=v;if(v)flags[k]=v;else delete flags[k];
+    b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const li=$('#ln'+k);li.classList.toggle('f',!!v);li.classList.toggle('v',!v);li.classList.remove('snt')});
+  const hs=$('#hsend');if(hs)hs.onclick=async()=>{hs.disabled=true;try{const j=await post({op:'answer',room,pid:me.pid,t:me.t,i:st.i,flags});const nl=st.item.lines.length,nv=Object.values(marks).filter(v=>v==='').length,nu=nl-Object.keys(marks).length;
+      M.querySelectorAll('.ln').forEach(li=>li.classList.add('snt'));
+      const na=j.n+nv;$('#aerr').textContent=`נשלח ✓ — שלחתם ${na===1?'תשובה אחת':na+' תשובות'} (שגויות: ${j.n}, תקינות: ${nv}).${nu?` לא סימנתם את הכל: ${nu===1?'שורה אחת בלי סימון נחשבת תקינה':nu+' שורות בלי סימון נחשבות תקינות'}.`:' סימנתם את כל השורות.'} אפשר לעדכן ולשלוח שוב — עד שהזמן נגמר או שכולם שלחו.`;say('התשובה נשלחה')}catch(e){$('#aerr').textContent=e.message}hs.disabled=false};
   if($('#ord'))drawOrd();
   const os=$('#osend');if(os)os.onclick=async()=>{if(sent)return;os.disabled=true;
     try{await post({op:'answer',room,pid:me.pid,t:me.t,i:st.i,order:ord});sent=true;$('#aerr').textContent='נשלח! מחכים לחשיפה.';drawOrd();say('הסדר נשלח')}catch(e){$('#aerr').textContent=e.message;os.disabled=false}};

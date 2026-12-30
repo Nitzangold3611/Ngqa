@@ -11,7 +11,7 @@ import json, re, shutil, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / 'site' / 'courses' / 'genai'
 OUT = ROOT / 'ness' / 'site'
-VER, DATE = '1.11', '30.12.2026'
+VER, DATE = '1.12', '30.12.2026'
 DECKS = ('ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8')   # v1.8: all course decks (no presenter mode / speaker notes)
 
 GUARD = re.compile(r'<script src="/auth\.js"></script>\s*|<script>document\.documentElement\.style\.visibility=\'hidden\';NGQAAuth\.guard\([^<]*</script>\s*')
