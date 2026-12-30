@@ -1,4 +1,5 @@
 // Live classroom games (v3.22): quiz (Kahoot-style), hunt (find the AI's errors), race (solve with an AI tool).
+// v3.34: each set has an engine (type): quiz, hunt, race, order (put parts in order), words (word search).
 // A Functions-v2 function: only v2 functions get the uncached Blobs URL, so reads here are strongly consistent
 // (Lambda-style functions read an edge copy that can lag up to a minute — far too slow for a live game).
 // One room = Blobs keys  live-<room> (state, written by the host only), live-<room>-r (roster),
@@ -65,15 +66,23 @@ const OPEN_MAX = 3 * 3600 * 1000;   // games not closed by the host are closed a
 const IDX = 'live-index';
 const TYPES = ['h', 'r', 'b'];
 const now = () => Date.now();
+const TY = g => (SETS[g] && SETS[g].type) || g;
+const wnorm = s => String(s || '').toUpperCase().replace(/[^A-Z]/g, '');
 
 function publicItem(game, it) {
-  if (game === 'quiz') return { q: it.q, opts: it.opts, lo: it.lo };
-  if (game === 'hunt') return { t: it.t, task: it.task, ctx: it.ctx, lines: it.lines, flow: !!it.flow };
-  return { t: it.t, text: it.text, data: it.data || '', hint: it.hint };
+  const t = TY(game);
+  if (t === 'quiz') return { q: it.q, opts: it.opts, lo: it.lo };
+  if (t === 'hunt') return { t: it.t, task: it.task, ctx: it.ctx, lines: it.lines, flow: !!it.flow };
+  if (t === 'order') return { t: it.t, text: it.text, parts: it.perm.map(k => ({ id: k, x: it.parts[k] })) };
+  if (t === 'words') return { t: it.t, grid: it.grid, defs: it.words.map(w => ({ d: w.d, n: w.w.length })) };
+  return { t: it.t, text: it.text, data: it.data || '', hint: it.hint, scr: it.scr || '' };
 }
 function solution(game, it) {
-  if (game === 'quiz') return { ans: it.ans, why: it.why };
-  if (game === 'hunt') return { err: it.err };
+  const t = TY(game);
+  if (t === 'quiz') return { ans: it.ans, why: it.why };
+  if (t === 'hunt') return { err: it.err };
+  if (t === 'order') return { parts: it.parts, lbl: it.lbl || null };
+  if (t === 'words') return { words: it.words };
   return { accept: it.accept[0], why: it.why };
 }
 const norm = s => String(s || '').trim().toLowerCase().replace(/[\s$₪"'׳״]/g, '').replace(/,/g, '.').replace(/\.$/, '');
@@ -94,7 +103,7 @@ function huntScore(it, flags) {
 
 function pubState(st) {
   const set = SETS[st.game], it = st.i >= 0 ? set.items[st.i] : null;
-  const p = { room: st.room, game: st.game, title: set.title, mode: st.mode, teams: st.teams, phase: st.phase, i: st.i, total: set.items.length,
+  const p = { room: st.room, game: st.game, type: TY(st.game), unit: set.unit || '', title: set.title, mode: st.mode, teams: st.teams, phase: st.phase, i: st.i, total: set.items.length,
     openedAt: st.openedAt || 0, limit: st.limit || set.limit, now: now(), v: st.v, players: st.count || 0 };
   if (st.next) p.next = st.next;
   if (st.auto) p.auto = true;
@@ -122,8 +131,17 @@ function boards(st, players) {
 function stats(st, players) {
   const it = SETS[st.game].items[st.i], i = String(st.i);
   const got = players.map(p => (p.ans || {})[i]).filter(Boolean);
-  if (st.game === 'quiz') { const c = [0, 0, 0, 0]; got.forEach(a => { if (a.c >= 0 && a.c < 4) c[a.c]++; }); return { n: got.length, of: players.length, counts: c }; }
-  if (st.game === 'hunt') {
+  const ty = TY(st.game);
+  if (ty === 'quiz') { const c = it.opts.map(() => 0); got.forEach(a => { if (a.c >= 0 && a.c < c.length) c[a.c]++; }); return { n: got.length, of: players.length, counts: c }; }
+  if (ty === 'order') {
+    const per = it.parts.map(() => 0); got.forEach(a => (a.ord || []).forEach((id, k) => { if (id === k) per[k]++; }));
+    return { n: got.length, of: players.length, perfect: got.filter(a => a.ok === it.parts.length).length, per };
+  }
+  if (ty === 'words') {
+    const per = it.words.map(() => 0); got.forEach(a => (a.f || []).forEach(k => { per[k]++; }));
+    return { n: got.length, of: players.length, all: got.filter(a => (a.f || []).length === it.words.length).length, per };
+  }
+  if (ty === 'hunt') {
     const per = {}; got.forEach(a => Object.keys(a.flags || {}).forEach(l => { per[l] = (per[l] || 0) + 1; }));
     return { n: got.length, of: players.length, per };
   }
@@ -243,14 +261,34 @@ export default async (req, context) => {
       me.ans = me.ans || {};
       const prev = me.ans[i];
       let res;
-      if (st.game === 'quiz') {
+      const ty = TY(st.game);
+      if (ty === 'quiz') {
         if (prev) return out(409, { error: 'כבר עניתם' });
         const c = parseInt(b.c, 10);
         if (!(c >= 0 && c < it.opts.length)) return out(400, { error: 'בחירה לא תקינה' });
         const ok = c === it.ans, pts = ok ? Math.round(500 + 500 * Math.max(0, 1 - el / lim)) : 0;
         me.ans[i] = { c, ok, pts, t: el };
         res = { got: true };
-      } else if (st.game === 'hunt') {
+      } else if (ty === 'order') {
+        if (prev) return out(409, { error: 'כבר שלחתם' });
+        const n = it.parts.length, ord = (Array.isArray(b.order) ? b.order : []).map(x => parseInt(x, 10));
+        if (ord.length !== n || new Set(ord).size !== n || ord.some(x => !(x >= 0 && x < n))) return out(400, { error: 'סדר לא תקין' });
+        const ok = ord.filter((id, k) => id === k).length;
+        const pts = 100 * ok + (ok === n ? Math.round(300 + 500 * Math.max(0, 1 - el / lim)) : 0);
+        me.ans[i] = { ord, ok, pts, t: el };
+        res = { got: true };
+      } else if (ty === 'words') {
+        const a = prev || { f: [], pts: 0, miss: 0 }, w = wnorm(b.word);
+        const k = it.words.findIndex(x => x.w === w);
+        if (k < 0) { a.miss = (a.miss || 0) + 1; me.ans[i] = { ...a, t: el }; res = { ok: false }; }
+        else if (a.f.includes(k)) return out(409, { error: 'כבר מצאתם את המילה הזאת' });
+        else {
+          a.f.push(k);
+          a.pts += Math.round(100 + 50 * Math.max(0, 1 - el / lim)) + (a.f.length === it.words.length ? 300 : 0);
+          me.ans[i] = { ...a, t: el };
+          res = { ok: true, k, w: it.words[k].w, cells: it.words[k].cells, found: a.f.length, all: a.f.length === it.words.length };
+        }
+      } else if (ty === 'hunt') {
         const flags = {};
         for (const [ln, ty] of Object.entries(b.flags || {})) {
           const n = parseInt(ln, 10);
@@ -289,21 +327,27 @@ export default async (req, context) => {
       if (st.i >= 0) played.add(st.i);
       const items = [...played].filter(i => i >= 0 && i < set.items.length).sort((a, b) => a - b).map(i => {
         const it = set.items[i];
-        if (st.game === 'quiz') return { i, label: it.q, key: 'אבגד'[it.ans], opts: it.opts.length };
-        if (st.game === 'hunt') return { i, label: it.t, nerr: Object.keys(it.err).length };
+        const ty = TY(st.game);
+        if (ty === 'quiz') return { i, label: it.q, key: 'אבגדה'[it.ans], opts: it.opts.length };
+        if (ty === 'hunt') return { i, label: it.t, nerr: Object.keys(it.err).length };
+        if (ty === 'order') return { i, label: it.t, nerr: it.parts.length };
+        if (ty === 'words') return { i, label: it.t, nerr: it.words.length };
         return { i, label: it.t, key: it.accept[0] };
       });
       const rows = players.map(p => {
         const ans = {};
         for (const { i } of items) {
           const a = (p.ans || {})[i]; if (!a) continue;
-          if (st.game === 'quiz') ans[i] = { c: a.c, ok: !!a.ok, pts: a.pts || 0, t: a.t };
-          else if (st.game === 'hunt') ans[i] = { found: a.sc ? a.sc.found : 0, typed: a.sc ? a.sc.typed : 0, wrong: a.sc ? a.sc.wrong : 0, pts: a.pts || 0 };
+          const ty = TY(st.game);
+          if (ty === 'quiz') ans[i] = { c: a.c, ok: !!a.ok, pts: a.pts || 0, t: a.t };
+          else if (ty === 'order') ans[i] = { found: a.ok || 0, typed: 0, wrong: 0, pts: a.pts || 0 };
+          else if (ty === 'words') ans[i] = { found: (a.f || []).length, typed: 0, wrong: 0, pts: a.pts || 0 };
+          else if (ty === 'hunt') ans[i] = { found: a.sc ? a.sc.found : 0, typed: a.sc ? a.sc.typed : 0, wrong: a.sc ? a.sc.wrong : 0, pts: a.pts || 0 };
           else ans[i] = { ok: !!a.ok, tries: a.tries || 0, last: a.last || '', pts: a.pts || 0 };
         }
         return { name: p.name, team: p.team || '', score: p.score || 0, ans };
       }).sort((a, b) => b.score - a.score);
-      return out(200, { game: st.game, title: set.title, room, created: st.created, items, players: rows });
+      return out(200, { game: st.game, type: TY(st.game), unit: set.unit || '', title: set.title, room, created: st.created, items, players: rows });
     }
     if (op === 'act') {
       const a = b.a;

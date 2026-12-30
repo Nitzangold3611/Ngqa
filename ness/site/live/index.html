@@ -98,6 +98,22 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:12px}
 .lines.flow{gap:26px}.lines.flow .ln{position:relative}
 .lines.flow .ln:not(:last-child)::after{content:'↓';position:absolute;inset-inline-start:50%;bottom:-25px;transform:translateX(50%);font-size:20px;line-height:22px;font-weight:800;color:var(--teal-d,#0b8f86)}
 .stp{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}.stp .arg{background:var(--card,#fff);border:1px solid var(--line);border-radius:8px;padding:1px 8px;font-weight:600;font-family:Consolas,monospace;font-size:.92em}
+.o4{background:#6b3fa0}
+.opts.n5{grid-template-columns:1fr 1fr 1fr}@media(max-width:800px){.opts.n5{grid-template-columns:1fr}}
+.opts.long .opt{font-size:clamp(16px,1.6vw,20px);align-items:flex-start}
+.scr{direction:ltr;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}.scr span{width:clamp(44px,5vw,64px);height:clamp(52px,6vw,74px);display:grid;place-items:center;background:var(--navy);color:#fff;border-radius:12px;font-size:clamp(26px,3.4vw,42px);font-weight:800}
+:root[data-theme=dark] .scr span{background:var(--teal);color:var(--navy)}
+.ord{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:o}
+.ord li{border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg);font-weight:600;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.ord li .k{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:800}
+:root[data-theme=dark] .ord li .k{background:var(--teal);color:var(--navy)}
+.ord li .lb{background:var(--teal);color:var(--navy);border-radius:999px;padding:0 10px;font-size:15px;font-weight:800}
+.ord li .t{flex:1 1 300px}.ord li .hits{color:var(--mute);font-size:15px}
+.ws{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start}@media(max-width:900px){.ws{grid-template-columns:1fr}}
+.grid{direction:ltr;display:grid;gap:3px;width:max-content;max-width:100%;font-family:Consolas,monospace;font-weight:800}
+.grid span{width:clamp(26px,3vw,40px);height:clamp(26px,3vw,40px);display:grid;place-items:center;border-radius:6px;background:var(--bg);border:1px solid var(--line);font-size:clamp(15px,1.8vw,22px)}
+.grid span.on{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+.defs{margin:0;padding-inline-start:22px;display:grid;gap:6px}.defs li{font-size:17px}.defs b{direction:ltr;unicode-bidi:isolate;color:var(--teal-d)}
 /*a11y-c*/</style>
 </head>
 <body>
@@ -113,10 +129,22 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const lnx=s=>{s=String(s==null?'':s);if(!/[\u0590-\u05FF]/.test(s))return `<bdi dir="ltr">${esc(s)}</bdi>`;const ids=t=>esc(t).replace(/\b(TC?\d+)\b/g,'<bdi dir="ltr">$1</bdi>');const m=s.match(/^([A-Za-z][A-Za-z0-9_-]*):\s*/);return m?`<bdi dir="ltr">${esc(m[1])}</bdi>: ${ids(s.slice(m[0].length))}`:ids(s)};
 const stx=s=>{const [k,...a]=String(s).split('|').map(x=>x.trim());return `<bdi dir="ltr" class="stp"><b>${esc(k)}</b>${a.map(x=>`<span class="arg">${esc(x)}</span>`).join('')}</bdi>`};
 const lx=(it,l)=>it.flow?stx(l):lnx(l);
-const L='אבגד', TYPES={h:'הזיה',r:'שגיאת הסקה',b:'הטיה'};
+const L='אבגדה', TYPES={h:'הזיה',r:'שגיאת הסקה',b:'הטיה'};
 const GAMES={quiz:{t:'חידון חי — 40 שאלות',d:'שאלות אמריקאיות על כל חמשת הפרקים. נקודות על תשובה נכונה ובונוס על מהירות.',lim:25,u:'שניות לשאלה'},
   hunt:{t:'ציד שגיאות AI',d:'6 סבבים: פלט של AI עם הזיות, שגיאות הסקה והטיות. מוצאים את השורות השגויות ומסווגים אותן.',lim:180,u:'שניות לסבב'},
-  race:{t:'מרוץ AI',d:'8 אתגרים שפותרים בעזרת Claude או ChatGPT. תשובה מדויקת — וכל טעות עולה 150 נקודות.',lim:480,u:'שניות לאתגר'}};
+  race:{t:'מרוץ AI',d:'8 אתגרים שפותרים בעזרת Claude או ChatGPT. תשובה מדויקת — וכל טעות עולה 150 נקודות.',lim:480,u:'שניות לאתגר'},
+  hunt2:{t:'צייד הזיות',d:'4 סבבים חדשים: פלט של AI עם הזיות, שגיאות הסקה והטיות — חיפוש, סיכום ריצה, נתוני בדיקה וצ׳אטבוט.',lim:180,u:'שניות לסבב'},
+  prompt:{t:'פרומפט טוב או גרוע?',d:'8 משימות, שני פרומפטים לכל אחת. בוחרים את הפרומפט הטוב יותר — וההסבר נחשף אחרי כל סבב.',lim:40,u:'שניות לשאלה'},
+  tech:{t:'מה הטכניקה?',d:'10 פרומפטים בסבבים מהירים. בכל סבב מזהים איזו טכניקת פרומפטינג משמשת בפרומפט — מתוך 5 הטכניקות שלמדנו.',lim:15,u:'שניות לשאלה'},
+  send:{t:'לשלוח ל-AI או לא?',d:'10 תרחישים: מותר להדביק לכלי ציבורי, רק אחרי התממה, או אסור בכלל?',lim:20,u:'שניות לשאלה'},
+  output:{t:'אחד נגד הכיתה: איזה פלט?',d:'סטודנט אחד מקריא פרומפט, והכיתה מנחשת מהטלפון איזה מבין 4 הפלטים הפרומפט החזיר — רק אחד עומד בכל ההוראות.',lim:45,u:'שניות לשאלה'},
+  porder:{t:'פרומפט מבולגן',d:'5 פרומפטים שהחלקים שלהם התערבבו. מסדרים לפי המבנה: תפקיד, הקשר, הוראה, נתוני קלט, מגבלות, פורמט פלט.',lim:90,u:'שניות לסבב'},
+  steps:{t:'סדר את התהליך',d:'5 תהליכים מהקורס, כמו צנרת RAG ולולאת העבודה של סוכן AI. מסדרים את השלבים מהראשון לאחרון.',lim:75,u:'שניות לסבב'},
+  words:{t:'חפש את המילה',d:'3 תפזורות של מונחים באנגלית. מקבלים את ההגדרות בעברית ומחפשים את המונחים בלוח — הראשון שמוצא הכי מהר צובר הכי הרבה.',lim:240,u:'שניות לתפזורת'},
+  scramble:{t:'התבלבלו המילים',d:'10 מונחים שהאותיות שלהם התערבבו, עם רמז. מקלידים את המונח — כל טעות עולה 150 נקודות.',lim:60,u:'שניות למילה'}};
+const LBL={quiz:'שאלה',hunt:'סבב',race:'אתגר',order:'סבב',words:'תפזורת'}, PLU={'שאלה':'שאלות','סבב':'סבבים','אתגר':'אתגרים','תפזורת':'תפזורות','מילה':'מילים'}, NXT={'שאלה':'לשאלה הבאה','סבב':'לסבב הבא','אתגר':'לאתגר הבא','תפזורת':'לתפזורת הבאה','מילה':'למילה הבאה'};
+const lblOf=x=>x.unit||LBL[x.type]||'שאלה', PART=t=>t==='hunt'||t==='order'||t==='words';
+const gridHtml=(g,on)=>`<div class="grid" style="grid-template-columns:repeat(${g[0].length},auto)" role="img" aria-label="לוח התפזורת">${g.map((r,y)=>[...r].map((c,x)=>`<span class="${on&&on.has(x+','+y)?'on':''}">${c}</span>`).join('')).join('')}</div>`;
 let PREV=null, H=null, S=null, poll=null, tick=null, off=0, revealing=false, shown='';
 try{H=JSON.parse(sessionStorage.getItem('ngqa-live-host')||'null')}catch(e){}
 const say=t=>{$('#say').textContent='';setTimeout(()=>$('#say').textContent=t,60)};
@@ -166,17 +194,21 @@ function draw(){
     $('#cnt').textContent=S.count||0;$('#chips').innerHTML=(S.roster||[]).map(p=>`<span class="chip">${esc(p.name)}${p.team?` <small>${esc(p.team)}</small>`:''}</span>`).join('');return}
   const live=S.live||{};
   if(S.phase==='open'){
-    if(shown!==key){shown=key;revealing=false;const lbl=S.game==='quiz'?'שאלה':S.game==='hunt'?'סבב':'אתגר';
-      let h=`<div class="card"><div class="head"><span class="mute" style="font-weight:700">${lbl} ${S.i+1} מתוך ${S.total}${S.game==='quiz'&&it.lo?` · סעיף ${esc(it.lo)}`:''}</span><span class="cnt" id="ans"></span><span class="clock" id="clk" aria-hidden="true"></span></div>`;
-      if(S.game==='quiz')h+=`<p class="q">${esc(it.q)}</p><div class="opts">${it.opts.map((o,k)=>`<div class="opt o${k}"><span class="l">${L[k]}</span><span>${esc(o)}</span></div>`).join('')}</div>`;
-      else if(S.game==='hunt')h+=`<h1>${esc(it.t)}</h1><div class="ctx">${it.ctx.map(c=>`<p>${esc(c)}</p>`).join('')}</div><h2>${esc(it.task)}</h2><ol class="lines${it.flow?' flow':''}">${it.lines.map((l,k)=>`<li class="ln"><b class="k">${k+1}.</b><span class="t">${lx(it,l)}</span></li>`).join('')}</ol>`;
+    if(shown!==key){shown=key;revealing=false;const lbl=lblOf(S);
+      let h=`<div class="card"><div class="head"><span class="mute" style="font-weight:700">${lbl} ${S.i+1} מתוך ${S.total}${S.type==='quiz'&&it.lo?` · סעיף ${esc(it.lo)}`:''}</span><span class="cnt" id="ans"></span><span class="clock" id="clk" aria-hidden="true"></span></div>`;
+      const oc=it.opts?`opts${it.opts.length===5?' n5':''}${it.opts.some(o=>o.length>70)?' long':''}`:'';
+      if(S.type==='quiz')h+=`<p class="q">${esc(it.q)}</p><div class="${oc}">${it.opts.map((o,k)=>`<div class="opt o${k}"><span class="l">${L[k]}</span><span>${esc(o)}</span></div>`).join('')}</div>`;
+      else if(S.type==='order')h+=`<h1>${esc(it.t)}</h1><p class="mute">${esc(it.text)}</p><ol class="ord">${it.parts.map(p=>`<li><span class="t">${esc(p.x)}</span></li>`).join('')}</ol>`;
+      else if(S.type==='words')h+=`<h1>${esc(it.t)}</h1><div class="ws">${gridHtml(it.grid)}<ol class="defs">${it.defs.map(d=>`<li>${esc(d.d)} <span class="mute">(${d.n} אותיות)</span></li>`).join('')}</ol></div>`;
+      else if(it.scr)h+=`<h1>${esc(it.t)}</h1><div class="scr" aria-label="האותיות: ${esc(it.scr)}">${it.scr.split(' ').map(c=>`<span>${esc(c)}</span>`).join('')}</div><p class="q" style="font-size:24px;text-align:center">רמז: ${esc(it.text)} <span class="mute">(${esc(it.hint)})</span></p>`;
+      else if(S.type==='hunt')h+=`<h1>${esc(it.t)}</h1><div class="ctx">${it.ctx.map(c=>`<p>${esc(c)}</p>`).join('')}</div><h2>${esc(it.task)}</h2><ol class="lines${it.flow?' flow':''}">${it.lines.map((l,k)=>`<li class="ln"><b class="k">${k+1}.</b><span class="t">${lx(it,l)}</span></li>`).join('')}</ol>`;
       else h+=`<h1>${esc(it.t)}</h1><p class="q" style="font-size:24px">${esc(it.text)}</p>${it.data?`<pre tabindex="0">${esc(it.data)}</pre>`:''}<p class="mute">פותרים בעזרת Claude, ChatGPT או כל כלי AI — ומקלידים את התשובה בטלפון (${esc(it.hint)}).</p>`;
       h+=`<div class="ctrl" style="margin-top:18px"><button class="btn" id="rv">חשיפת התשובה</button><button class="btn sec" id="ex">+30 שניות</button><button class="btn sec" id="end">סיום המשחק</button></div></div>`;
       M.innerHTML=h;$('#rv').onclick=()=>{revealing=true;act('reveal').then(refresh)};$('#ex').onclick=()=>act('extend',{sec:30}).then(refresh);$('#end').onclick=()=>{if(confirm('לסיים את המשחק עכשיו?'))act('end').then(refresh)};
       say(lbl+' '+(S.i+1));clock()}
-    const n=live.n||0,of=S.count||0;$('#ans').textContent=(S.game==='race'?`פתרו ${live.solved||0} · `:'')+`${S.game==='race'?'ניסו':'ענו'} ${n} מתוך ${of}`;
+    const n=live.n||0,of=S.count||0;$('#ans').textContent=(S.type==='race'?`פתרו ${live.solved||0} · `:S.type==='words'?`מצאו הכול ${live.all||0} · `:'')+`${S.type==='race'||S.type==='words'?'ניסו':'ענו'} ${n} מתוך ${of}`;
     // everyone is done (quiz/hunt: all answered · race: all solved) -> stop the clock and reveal right away
-    const done=S.game==='race'?(live.solved||0):n;
+    const done=S.type==='race'?(live.solved||0):S.type==='words'?(live.all||0):n;
     if(of&&done>=of&&!revealing){revealing=true;clearInterval(tick);$('#clk').textContent='✓';say('כולם סיימו — חושפים את התשובה');act('reveal').then(refresh).catch(()=>{revealing=false})}
     return}
   if(shown===key)return; shown=key; clearInterval(tick);
@@ -187,11 +219,13 @@ function draw(){
     const pod=[b[1],b[0],b[2]];h+=`<div class="podium">${pod.map((x,k)=>x?`<div class="pd" style="min-height:${[170,215,145][k]}px"><div class="pl">${[2,1,3][k]}</div><div class="nm">${esc(x.name)}</div><div class="sc">${x.score} נק׳</div></div>`:'').join('')}</div>`+boardHtml();
     h+=`<div class="ctrl" style="margin-top:16px"><button class="btn" id="new">משחק חדש</button></div><section class="rep" id="rep" aria-labelledby="reph"><h2 id="reph">דוח תוצאות</h2><p class="mute">טוען…</p></section></div>`;M.innerHTML=h;$('#new').onclick=()=>{PREV=H;sessionStorage.removeItem('ngqa-live-host');H=null;setup()};say('המשחק הסתיים');loadReport();return}
   if(it&&sol){
-    if(S.game==='quiz'){const c=st.counts||[0,0,0,0];h+=`<p class="q">${esc(it.q)}</p><div class="opts">${it.opts.map((o,k)=>`<div class="opt o${k} ${k===sol.ans?'win':'dim'}"><span class="l">${k===sol.ans?'✓':L[k]}</span><span>${esc(o)}</span><span class="n" aria-label="${c[k]} בחרו">${c[k]}</span></div>`).join('')}</div><div class="why"><b>התשובה: ${L[sol.ans]}.</b> ${esc(sol.why)}</div>`}
-    else if(S.game==='hunt'){const per=st.per||{};h+=`<h1>${esc(it.t)} — התשובות</h1><ol class="lines${it.flow?' flow':''}">${it.lines.map((l,k)=>{const e=sol.err[k];return `<li class="ln ${e?'bad':''}"><b class="k">${k+1}.</b><span class="t">${lx(it,l)}</span>${e?`<span class="tag">${TYPES[e.type]}</span>`:''}<span class="hits">${per[k]||0} סימנו</span>${e?`<span class="w">${esc(e.why)}</span>`:''}</li>`}).join('')}</ol>`}
+    if(S.type==='quiz'){const c=st.counts||it.opts.map(()=>0);h+=`<p class="q">${esc(it.q)}</p><div class="opts${it.opts.length===5?' n5':''}${it.opts.some(o=>o.length>70)?' long':''}">${it.opts.map((o,k)=>`<div class="opt o${k} ${k===sol.ans?'win':'dim'}"><span class="l">${k===sol.ans?'✓':L[k]}</span><span>${esc(o)}</span><span class="n" aria-label="${c[k]} בחרו">${c[k]}</span></div>`).join('')}</div><div class="why"><b>התשובה: ${L[sol.ans]}.</b> ${esc(sol.why)}</div>`}
+    else if(S.type==='hunt'){const per=st.per||{};h+=`<h1>${esc(it.t)} — התשובות</h1><ol class="lines${it.flow?' flow':''}">${it.lines.map((l,k)=>{const e=sol.err[k];return `<li class="ln ${e?'bad':''}"><b class="k">${k+1}.</b><span class="t">${lx(it,l)}</span>${e?`<span class="tag">${TYPES[e.type]}</span>`:''}<span class="hits">${per[k]||0} סימנו</span>${e?`<span class="w">${esc(e.why)}</span>`:''}</li>`}).join('')}</ol>`}
+    else if(S.type==='order'){const per=st.per||[],n2=st.n||0;h+=`<h1>${esc(it.t)} — הסדר הנכון</h1><ol class="ord">${sol.parts.map((x,k)=>`<li><span class="k">${k+1}</span>${sol.lbl?`<span class="lb">${esc(sol.lbl[k])}</span>`:''}<span class="t">${esc(x)}</span><span class="hits">${per[k]||0} מתוך ${n2} במקום</span></li>`).join('')}</ol><p class="cnt" style="margin-top:12px">סידרו הכול נכון: ${st.perfect||0} מתוך ${n2}</p>`}
+    else if(S.type==='words'){const per=st.per||[],on=new Set();sol.words.forEach(w=>w.cells.forEach(([x,y])=>on.add(x+','+y)));h+=`<h1>${esc(it.t)} — הפתרון</h1><div class="ws">${gridHtml(it.grid,on)}<ol class="defs">${sol.words.map((w,k)=>`<li><b>${esc(w.w)}</b> — ${esc(w.d)} <span class="mute">(${per[k]||0} מצאו)</span></li>`).join('')}</ol></div><p class="cnt" style="margin-top:12px">מצאו את כל המילים: ${st.all||0} מתוך ${st.of||0}</p>`}
     else h+=`<h1>${esc(it.t)} — התשובה: ${esc(sol.accept)}</h1><div class="why">${esc(sol.why)}</div><p class="cnt">פתרו ${st.solved||0} מתוך ${st.of||0} · ${st.tries||0} ניסיונות${(st.first||[]).length?` · ראשונים: ${st.first.map(esc).join('، ')}`:''}</p>`;
   }
-  h+=`<div style="margin-top:20px">${boardHtml()}</div><div class="ctrl" style="margin-top:18px">${last?'':`<button class="btn" id="nx">${S.game==='quiz'?'לשאלה הבאה':S.game==='hunt'?'לסבב הבא':'לאתגר הבא'}</button>`}<button class="btn ${last?'':'sec'}" id="end">סיום והכרזת המנצחים</button></div></div>`;
+  h+=`<div style="margin-top:20px">${boardHtml()}</div><div class="ctrl" style="margin-top:18px">${last?'':`<button class="btn" id="nx">${NXT[lblOf(S)]}</button>`}<button class="btn ${last?'':'sec'}" id="end">סיום והכרזת המנצחים</button></div></div>`;
   M.innerHTML=h; const nx=$('#nx');if(nx){nx.onclick=()=>act('open').then(refresh);nx.focus()} $('#end').onclick=()=>act('end').then(refresh); say('התשובה נחשפה');
 }
 
@@ -199,34 +233,35 @@ function draw(){
 let REP=null;
 function cell(g,a,it){ // -> [text, class, verdict] verdict: 1 correct, .5 partial, 0 wrong, null no answer
   if(!a)return ['—','',null];
+  if(g==='order'||g==='words'){const full=a.found===it.nerr;return [`${a.found}/${it.nerr}`,full?'ok':a.found?'pa':'no',full?1:a.found?.5:0]}
   if(g==='quiz')return a.c>=0?[L[a.c]+(a.ok?' ✓':' ✗'),a.ok?'ok':'no',a.ok?1:0]:['—','',null];
   if(g==='hunt'){const full=a.found===it.nerr&&!a.wrong;return [`${a.found}/${it.nerr}${a.wrong?` (+${a.wrong} שגויים)`:''}`,full?'ok':a.found?'pa':'no',full?1:a.found?.5:0]}
   return [a.ok?`✓${a.tries>1?` (${a.tries} ניסיונות)`:''}`:`✗ ${a.last||''}`,a.ok?'ok':'no',a.ok?1:0]}
 function summarize(R){
-  const per=R.items.map(it=>{let n=0,ok=0,pa=0;R.players.forEach(p=>{const v=cell(R.game,p.ans[it.i],it)[2];if(v!==null){n++;if(v===1)ok++;else if(v===.5)pa++}});return {it,n,ok,pa}});
-  const rows=R.players.map(p=>{let ok=0,no=0,pa=0,none=0;R.items.forEach(it=>{const v=cell(R.game,p.ans[it.i],it)[2];if(v===null)none++;else if(v===1)ok++;else if(v===.5)pa++;else no++});return {p,ok,no,pa,none}});
+  const per=R.items.map(it=>{let n=0,ok=0,pa=0;R.players.forEach(p=>{const v=cell(R.type,p.ans[it.i],it)[2];if(v!==null){n++;if(v===1)ok++;else if(v===.5)pa++}});return {it,n,ok,pa}});
+  const rows=R.players.map(p=>{let ok=0,no=0,pa=0,none=0;R.items.forEach(it=>{const v=cell(R.type,p.ans[it.i],it)[2];if(v===null)none++;else if(v===1)ok++;else if(v===.5)pa++;else no++});return {p,ok,no,pa,none}});
   return {per,rows}}
 function renderReport(){const R=REP,box=$('#rep');if(!box)return;
   if(!R.players.length){box.innerHTML='<h2 id="reph">דוח תוצאות</h2><p class="mute">אף משתתף לא הצטרף למשחק.</p>';return}
-  const {per,rows}=summarize(R), lbl=R.game==='quiz'?'שאלה':R.game==='hunt'?'סבב':'אתגר', hunt=R.game==='hunt';
+  const {per,rows}=summarize(R), lbl=lblOf(R), hunt=PART(R.type);
   const scores=R.players.map(p=>p.score), avg=Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);
   const tot=per.reduce((a,x)=>a+x.n,0), okAll=per.reduce((a,x)=>a+x.ok,0), pct=tot?Math.round(100*okAll/tot):0;
   const answered=per.filter(x=>x.n), hard=answered.length?answered.reduce((a,b)=>b.ok/b.n<a.ok/a.n?b:a):null;
-  let h=`<h2 id="reph">דוח תוצאות</h2><div class="kpis"><div class="kpi"><b>${R.players.length}</b><span>משתתפים</span></div><div class="kpi"><b>${R.items.length}</b><span>${lbl==='שאלה'?'שאלות':lbl==='סבב'?'סבבים':'אתגרים'} ששוחקו</span></div><div class="kpi"><b>${avg}</b><span>ניקוד ממוצע</span></div><div class="kpi"><b>${pct}%</b><span>תשובות ${hunt?'מלאות':'נכונות'}</span></div>${hard?`<div class="kpi"><b>${lbl} ${hard.it.i+1}</b><span>הכי ${hunt?'מאתגר':'קשה'} (${Math.round(100*hard.ok/hard.n)}% ${hunt?'מלאות':'נכונות'})</span></div>`:''}</div>`;
+  let h=`<h2 id="reph">דוח תוצאות</h2><div class="kpis"><div class="kpi"><b>${R.players.length}</b><span>משתתפים</span></div><div class="kpi"><b>${R.items.length}</b><span>${PLU[lbl]} ששוחקו</span></div><div class="kpi"><b>${avg}</b><span>ניקוד ממוצע</span></div><div class="kpi"><b>${pct}%</b><span>תשובות ${hunt?'מלאות':'נכונות'}</span></div>${hard?`<div class="kpi"><b>${lbl} ${hard.it.i+1}</b><span>הכי ${hunt?'מאתגר':'קשה'} (${Math.round(100*hard.ok/hard.n)}% ${hunt?'מלאות':'נכונות'})</span></div>`:''}</div>`;
   h+=`<div class="ctrl"><button class="btn" id="csv">ייצוא לאקסל (CSV)</button><button class="btn sec" id="rld">רענון הדוח</button></div>`;
-  h+=`<h3>לפי ${lbl}</h3><div class="tw" tabindex="0" role="region" aria-label="סטטיסטיקה לפי ${lbl}"><table class="rt"><thead><tr><th scope="col">#</th><th scope="col">${lbl}</th>${R.game==='quiz'?'<th scope="col">תשובה נכונה</th>':R.game==='race'?'<th scope="col">תשובה</th>':'<th scope="col">טעויות בטקסט</th>'}<th scope="col">ענו</th><th scope="col">${hunt?'מצאו הכול':'נכון'}</th>${hunt?'<th scope="col">חלקי</th>':''}<th scope="col">אחוז</th></tr></thead><tbody>${per.map(x=>{const pc=x.n?Math.round(100*x.ok/x.n):0;return `<tr><td>${x.it.i+1}</td><td style="white-space:normal;min-width:260px">${esc(x.it.label)}</td><td class="c">${esc(R.game==='hunt'?x.it.nerr:x.it.key)}</td><td class="c">${x.n}</td><td class="c">${x.ok}</td>${hunt?`<td class="c">${x.pa}</td>`:''}<td><div style="display:flex;gap:8px;align-items:center"><div class="bar2" aria-hidden="true"><i style="width:${pc}%"></i></div>${pc}%</div></td></tr>`}).join('')}</tbody></table></div>`;
-  h+=`<h3>לפי משתתף</h3><div class="tw" tabindex="0" role="region" aria-label="תשובות כל משתתף"><table class="rt"><thead><tr><th scope="col">מקום</th><th scope="col">שם</th>${R.players.some(p=>p.team)?'<th scope="col">קבוצה</th>':''}<th scope="col">ניקוד</th><th scope="col">${hunt?'מלאות':'נכונות'}</th>${hunt?'<th scope="col">חלקיות</th>':''}<th scope="col">${hunt?'בלי מציאה':'שגויות'}</th><th scope="col">בלי תשובה</th>${R.items.map(it=>`<th scope="col" title="${esc(it.label)}">${lbl[0]}${it.i+1}</th>`).join('')}</tr></thead><tbody>${rows.map((r,k)=>`<tr><td class="c">${k+1}</td><th scope="row">${esc(r.p.name)}</th>${R.players.some(p=>p.team)?`<td>${esc(r.p.team)}</td>`:''}<td class="c">${r.p.score}</td><td class="c">${r.ok}</td>${hunt?`<td class="c">${r.pa}</td>`:''}<td class="c">${r.no}</td><td class="c">${r.none}</td>${R.items.map(it=>{const [t,c]=cell(R.game,r.p.ans[it.i],it);return `<td class="c ${c}">${esc(t)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
-  h+=`<p class="mute">${R.game==='quiz'?'✓ נכון · ✗ שגוי (האות היא התשובה שנבחרה)':R.game==='hunt'?'מספר הטעויות שנמצאו מתוך כל הטעויות בטקסט, וכמה שורות תקינות סומנו בטעות':'✓ נפתר · ✗ לא נפתר (התשובה האחרונה שהוקלדה)'} · — לא ענה.</p>`;
+  h+=`<h3>לפי ${lbl}</h3><div class="tw" tabindex="0" role="region" aria-label="סטטיסטיקה לפי ${lbl}"><table class="rt"><thead><tr><th scope="col">#</th><th scope="col">${lbl}</th>${R.type==='quiz'?'<th scope="col">תשובה נכונה</th>':R.type==='race'?'<th scope="col">תשובה</th>':`<th scope="col">${R.type==='hunt'?'טעויות בטקסט':R.type==='order'?'חלקים':'מילים'}</th>`}<th scope="col">ענו</th><th scope="col">${R.type==='order'?'סידרו הכול':hunt?'מצאו הכול':'נכון'}</th>${hunt?'<th scope="col">חלקי</th>':''}<th scope="col">אחוז</th></tr></thead><tbody>${per.map(x=>{const pc=x.n?Math.round(100*x.ok/x.n):0;return `<tr><td>${x.it.i+1}</td><td style="white-space:normal;min-width:260px">${esc(x.it.label)}</td><td class="c">${esc(PART(R.type)?x.it.nerr:x.it.key)}</td><td class="c">${x.n}</td><td class="c">${x.ok}</td>${hunt?`<td class="c">${x.pa}</td>`:''}<td><div style="display:flex;gap:8px;align-items:center"><div class="bar2" aria-hidden="true"><i style="width:${pc}%"></i></div>${pc}%</div></td></tr>`}).join('')}</tbody></table></div>`;
+  h+=`<h3>לפי משתתף</h3><div class="tw" tabindex="0" role="region" aria-label="תשובות כל משתתף"><table class="rt"><thead><tr><th scope="col">מקום</th><th scope="col">שם</th>${R.players.some(p=>p.team)?'<th scope="col">קבוצה</th>':''}<th scope="col">ניקוד</th><th scope="col">${hunt?'מלאות':'נכונות'}</th>${hunt?'<th scope="col">חלקיות</th>':''}<th scope="col">${R.type==='hunt'?'בלי מציאה':hunt?'אפס':'שגויות'}</th><th scope="col">בלי תשובה</th>${R.items.map(it=>`<th scope="col" title="${esc(it.label)}">${lbl[0]}${it.i+1}</th>`).join('')}</tr></thead><tbody>${rows.map((r,k)=>`<tr><td class="c">${k+1}</td><th scope="row">${esc(r.p.name)}</th>${R.players.some(p=>p.team)?`<td>${esc(r.p.team)}</td>`:''}<td class="c">${r.p.score}</td><td class="c">${r.ok}</td>${hunt?`<td class="c">${r.pa}</td>`:''}<td class="c">${r.no}</td><td class="c">${r.none}</td>${R.items.map(it=>{const [t,c]=cell(R.type,r.p.ans[it.i],it);return `<td class="c ${c}">${esc(t)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+  h+=`<p class="mute">${R.type==='quiz'?'✓ נכון · ✗ שגוי (האות היא התשובה שנבחרה)':R.type==='order'?'כמה חלקים הוצבו במקום הנכון':R.type==='words'?'כמה מילים נמצאו':R.type==='hunt'?'מספר הטעויות שנמצאו מתוך כל הטעויות בטקסט, וכמה שורות תקינות סומנו בטעות':'✓ נפתר · ✗ לא נפתר (התשובה האחרונה שהוקלדה)'} · — לא ענה.</p>`;
   box.innerHTML=h;$('#csv').onclick=exportCsv;$('#rld').onclick=loadReport}
 async function loadReport(){const box=$('#rep');try{REP=await post({op:'report',room:H.room,host:H.host});renderReport();say('דוח התוצאות מוכן')}catch(e){if(box)box.innerHTML=`<h2 id="reph">דוח תוצאות</h2><p class="err">לא הצלחנו לטעון את הדוח: ${esc(e.message)}</p><button class="btn sec" id="rld">נסו שוב</button>`;const r=$('#rld');if(r)r.onclick=loadReport}}
-function exportCsv(){const R=REP;if(!R)return;const {per,rows}=summarize(R),hunt=R.game==='hunt',lbl=R.game==='quiz'?'שאלה':R.game==='hunt'?'סבב':'אתגר',team=R.players.some(p=>p.team);
+function exportCsv(){const R=REP;if(!R)return;const {per,rows}=summarize(R),hunt=PART(R.type),lbl=lblOf(R),team=R.players.some(p=>p.team);
   const q=v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   const L2=[];const row=a=>L2.push(a.map(q).join(','));
   row([R.title+' · חדר '+R.room+' · '+new Date(R.created||Date.now()).toLocaleString('he-IL')]);row([]);
-  row(['מקום','שם',...(team?['קבוצה']:[]),'ניקוד',hunt?'מלאות':'נכונות',...(hunt?['חלקיות']:[]),hunt?'בלי מציאה':'שגויות','בלי תשובה',...R.items.map(it=>lbl+' '+(it.i+1))]);
-  rows.forEach((r,k)=>row([k+1,r.p.name,...(team?[r.p.team]:[]),r.p.score,r.ok,...(hunt?[r.pa]:[]),r.no,r.none,...R.items.map(it=>cell(R.game,r.p.ans[it.i],it)[0])]));
-  row([]);row(['#',lbl,R.game==='hunt'?'טעויות בטקסט':'תשובה נכונה','ענו',hunt?'מצאו הכול':'נכון',...(hunt?['חלקי']:[]),'אחוז']);
-  per.forEach(x=>row([x.it.i+1,x.it.label,R.game==='hunt'?x.it.nerr:x.it.key,x.n,x.ok,...(hunt?[x.pa]:[]),(x.n?Math.round(100*x.ok/x.n):0)+'%']));
+  row(['מקום','שם',...(team?['קבוצה']:[]),'ניקוד',hunt?'מלאות':'נכונות',...(hunt?['חלקיות']:[]),R.type==='hunt'?'בלי מציאה':hunt?'אפס':'שגויות','בלי תשובה',...R.items.map(it=>lbl+' '+(it.i+1))]);
+  rows.forEach((r,k)=>row([k+1,r.p.name,...(team?[r.p.team]:[]),r.p.score,r.ok,...(hunt?[r.pa]:[]),r.no,r.none,...R.items.map(it=>cell(R.type,r.p.ans[it.i],it)[0])]));
+  row([]);row(['#',lbl,R.type==='hunt'?'טעויות בטקסט':R.type==='order'?'חלקים':R.type==='words'?'מילים':'תשובה נכונה','ענו',R.type==='order'?'סידרו הכול':hunt?'מצאו הכול':'נכון',...(hunt?['חלקי']:[]),'אחוז']);
+  per.forEach(x=>row([x.it.i+1,x.it.label,PART(R.type)?x.it.nerr:x.it.key,x.n,x.ok,...(hunt?[x.pa]:[]),(x.n?Math.round(100*x.ok/x.n):0)+'%']));
   const blob=new Blob(['\ufeff'+L2.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download=`NGQA-live-${R.game}-${R.room}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);say('הקובץ ירד')}
 
