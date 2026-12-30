@@ -11,8 +11,8 @@ import json, re, shutil, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / 'site' / 'courses' / 'genai'
 OUT = ROOT / 'ness' / 'site'
-VER, DATE = '1.7', '24.12.2026'
-DECKS = ('ch7', 'ch8')   # final-project guidelines + 100 practice questions
+VER, DATE = '1.8', '30.12.2026'
+DECKS = ('ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8')   # v1.8: all course decks (no presenter mode / speaker notes)
 
 GUARD = re.compile(r'<script src="/auth\.js"></script>\s*|<script>document\.documentElement\.style\.visibility=\'hidden\';NGQAAuth\.guard\([^<]*</script>\s*')
 NOINDEX = '<meta name="robots" content="noindex, nofollow">\n'
@@ -43,9 +43,13 @@ for f in ['logo.png', 'favicon.png', 'apple-touch-icon.png', 'icon-192.png', 'ic
 for c in DECKS:
     for f in sorted(SRC.glob(f'sp/{c}_*.jpg')): shutil.copy(f, OUT / 'sp' / f.name)
 (OUT / 'pdf').mkdir()
-for f in ['NGQA-CT-GenAI-book.pdf', 'NGQA-CT-GenAI-ch7.pdf', 'NGQA-CT-GenAI-ch8.pdf', 'NGQA-CT-GenAI-escape-solutions.pdf']:
+for f in ['NGQA-CT-GenAI-book.pdf', 'NGQA-CT-GenAI-escape-solutions.pdf'] + [f'NGQA-CT-GenAI-{c}.pdf' for c in DECKS]:
     shutil.copy(SRC / 'pdf' / f, OUT / 'pdf' / f)
 decks = [d for d in json.loads((SRC / 'decks.json').read_text(encoding='utf-8')) if d['id'] in DECKS]
+for d in decks:   # the practical exercises (with solutions) stay on the main site only
+    d['ex'] = []
+    for sl in d['slides']:
+        if 'links' in sl: sl['links'] = [l for l in sl['links'] if 'ex' not in l]
 (OUT / 'decks.json').write_text(json.dumps(decks, ensure_ascii=False), encoding='utf-8')
 shutil.copytree(ROOT / 'site' / 'accessibility', OUT / 'accessibility')   # the footer links to /accessibility/
 (OUT / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')
@@ -72,14 +76,14 @@ t = t.replace('<meta property="og:image" content="img/ch1.jpg">', '<meta propert
 # hero
 t = t.replace('        <a class="allc" href="/">→ כל הקורסים</a>\n', '')
 t = re.sub(r'(<h1>בינה מלאכותית יוצרת בבדיקות תוכנה</h1>\s*<p>)[^<]*',
-           r'\1חומרי התרגול והחזרה של הקורס במקום אחד: ספר מסכם, שאלות חזרה לכל פרק, 100 שאלות תרגול, חדר בריחה, תשבץ ותשחץ — ופרויקט הגמר עם ההנחיות, מסמך האפיון וסביבת הבדיקות.', t)
+           r'\1כל חומרי הקורס במקום אחד: מצגות הקורס, ספר מסכם, שאלות חזרה לכל פרק, 100 שאלות תרגול, חדר בריחה, תשבץ ותשחץ — ופרויקט הגמר עם ההנחיות, מסמך האפיון וסביבת הבדיקות.', t)
 # no course-info tab, no recordings card, no backoffice settings script
 t = cut(t, '<!--info-->', '<!--/info-->')
 t = re.sub(r'\s*<div class="ax" id="recCard" hidden>.*?</div></div></div>', '', t, flags=re.S)
 t = cut(t, '    <script>/* v3.13 site settings', '})();</script>\n')
 # aux heading + deck section heading, no search
 t = t.replace('<h2 id="auxh">חומרי עזר</h2>', '<h2 id="auxh">חומרי הקורס</h2>')
-t = re.sub(r'<div class="hsr"><h2>פרקי הקורס</h2>.*?</button></div>', '<div class="hsr"><h2>מצגות</h2></div>', t, flags=re.S)
+t = re.sub(r'<div class="hsr"><h2>פרקי הקורס</h2>.*?</button></div>', '<div class="hsr"><h2>מצגות הקורס</h2></div>', t, flags=re.S)
 t = re.sub(r'\s*<button class="btn" id="srchb".*?</button>', '', t, flags=re.S)
 t = t.replace("$('srchb').onclick=openSearch;$('hsrch').onclick=openSearch;", '')
 t = re.sub(r"document\.addEventListener\('keydown',e=>\{if\(window\.NGQASearch&&NGQASearch\.isOpen\(\)\)return;const t=e\.target;.*?\},true\);\n", '', t, flags=re.S)
@@ -92,7 +96,7 @@ t = t.replace('aria-label="כל הפרקים"', 'aria-label="לעמוד הראש
 t = t.replace('</style>', '#tabE{display:none!important}.grid:has(> .ch:only-child){grid-template-columns:minmax(0,560px)}\n</style>', 1)
 # footer
 t = re.sub(r'(<span class="ver">גרסה <bdi dir="ltr">)v[\d.]+ · [\d.]+', rf'\1v{VER} · {DATE}', t)
-for bad in ['/auth.js', 'NGQAAuth.guard', 'recCard', 'id="cinfo"', 'srchb', 'hsrch', 'allc" href', 'wa.js']:
+for bad in ['/present/', 'notes/', '/auth.js', 'NGQAAuth.guard', 'recCard', 'id="cinfo"', 'srchb', 'hsrch', 'allc" href', 'wa.js']:
     assert bad not in t, bad
 (OUT / 'index.html').write_text(t, encoding='utf-8')
 
