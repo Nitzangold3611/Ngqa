@@ -111,7 +111,7 @@ hunt = [
           5: (B, 'הטיה: אין מבוגרים, ילדים או שמות בערבית — למרות שהממשק דו-לשוני ומשרת את כל הגילים.'),
           6: (H, 'הזיה: תזכורות SMS לא מופיעות בדרישות.'),
           7: (H, 'הזיה: דרישת הפניה לא קיימת בדרישות.')}},
- {'t': 'סקריפט מבוסס מילות מפתח', 'task': 'סקריפט שה-AI כתב',
+ {'t': 'סקריפט מבוסס מילות מפתח', 'task': 'סקריפט שה-AI כתב — כל שורה היא שלב, והשלבים רצים לפי הסדר מלמעלה למטה', 'flow': True,
   'ctx': ['ספריית מילות המפתח: Open Browser, Enter Text, Click Button, Verify Text, Close Browser.',
           'המשימה: סקריפט שבודק שסיסמה שגויה מציגה "Invalid email or password".'],
   'lines': ['Open Browser | https://example.com/login',
@@ -147,9 +147,14 @@ race = [
  {'t': 'איזה מקור מומצא?', 'text': 'אחד המקורות האלה לא קיים. איזה? A) ISO/IEC 42001:2023  B) ISO/IEC 23053:2022  C) NIST AI RMF 1.0  D) ISO/IEC 29119-13:2021 — Testing of AI chatbots',
   'hint': 'אות', 'accept': ['d', 'ד'], 'why': 'סדרת ISO/IEC 29119 אינה כוללת חלק 13 על בדיקות צ׳אטבוטים (נכון לכתיבת התרגיל) — המקור מומצא. A, B ו-C קיימים (ראו פרק 3.4).'},
 ]
-out = {'quiz': {'title': 'חידון חי: 40 שאלות ב-CT-GenAI', 'limit': 25, 'items': quiz},
-       'hunt': {'title': 'ציד שגיאות AI', 'limit': 180, 'items': hunt},
-       'race': {'title': 'מרוץ AI', 'limit': 480, 'items': race}}
+out = {'quiz': {'title': 'חידון חי: 40 שאלות ב-CT-GenAI', 'type': 'quiz', 'limit': 25, 'items': quiz},
+       'hunt': {'title': 'ציד שגיאות AI', 'type': 'hunt', 'limit': 180, 'items': hunt},
+       'race': {'title': 'מרוץ AI', 'type': 'race', 'limit': 480, 'items': race}}
+import sys; sys.path.insert(0, str(R / 'genai/live'))
+from games2 import SETS2          # v3.34: 9 more games (word search, scramble, prompt games, ordering, hallucination hunt 2)
+SETS2['scramble']['unit'] = 'מילה'
+out.update(SETS2)
 dst = R / 'site/netlify/functions/live_sets.json'
 json.dump(out, open(dst, 'w', encoding='utf-8'), ensure_ascii=False)
+print(' · '.join(f'{k} {len(v["items"])}' for k, v in out.items()))
 print('quiz', len(quiz), Counter(int(q['lo'][0]) for q in quiz), '| hunt', len(hunt), 'errors', sum(len(h['err']) for h in hunt), '| race', len(race))
