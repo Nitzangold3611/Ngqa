@@ -11,7 +11,7 @@ import json, re, shutil, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / 'site' / 'courses' / 'genai'
 OUT = ROOT / 'ness' / 'site'
-VER, DATE = '1.9', '30.12.2026'
+VER, DATE = '1.10', '30.12.2026'
 DECKS = ('ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8')   # v1.8: all course decks (no presenter mode / speaker notes)
 
 GUARD = re.compile(r'<script src="/auth\.js"></script>\s*|<script>document\.documentElement\.style\.visibility=\'hidden\';NGQAAuth\.guard\([^<]*</script>\s*')
@@ -96,6 +96,12 @@ t = t.replace('<small>סיימתם את כל הפרקים 🎉</small>חזרה �
 t = t.replace("lab:'חזרה לכל הפרקים'", "lab:'חזרה לעמוד הראשי'")
 t = t.replace('aria-label="כל הפרקים"', 'aria-label="לעמוד הראשי"').replace('<span class="lb">כל הפרקים</span>', '<span class="lb">לעמוד הראשי</span>')
 t = t.replace('</style>', '.grid:has(> .ch:only-child){grid-template-columns:minmax(0,560px)}\n</style>', 1)
+# v1.10: Ness logo at the right (start) side of the hero
+shutil.copy(ROOT / 'ness' / 'assets' / 'ness-logo.png', OUT / 'ness-logo.png')
+t, k = re.subn(r'(<header class="hero">.*?<div class="in">\n)', r'\1      <img class="ness" src="ness-logo.png" alt="Ness" width="136" height="136">\n', t, count=1, flags=re.S)
+assert k == 1, 'hero'
+t = t.replace('</style>', '.hero .in{grid-template-columns:auto minmax(0,1fr) auto}.hero img.ness{width:clamp(84px,10vw,136px)}'
+              '@media(max-width:600px){.hero .in{grid-template-columns:1fr 1fr;row-gap:18px}.hero .in>div{grid-column:1/-1}.hero img.ness{order:-2;width:84px;justify-self:start}.hero img:not(.ness){justify-self:end}}\n</style>', 1)
 # footer
 t = re.sub(r'(<span class="ver">גרסה <bdi dir="ltr">)v[\d.]+ · [\d.]+', rf'\1v{VER} · {DATE}', t)
 for bad in ['/present/', 'notes/', '/auth.js', 'NGQAAuth.guard', 'recCard', 'id="cinfo"', 'srchb', 'hsrch', 'allc" href', 'wa.js']:
