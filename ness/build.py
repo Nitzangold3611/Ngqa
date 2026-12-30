@@ -11,7 +11,7 @@ import json, re, shutil, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / 'site' / 'courses' / 'genai'
 OUT = ROOT / 'ness' / 'site'
-VER, DATE = '1.8', '30.12.2026'
+VER, DATE = '1.9', '30.12.2026'
 DECKS = ('ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8')   # v1.8: all course decks (no presenter mode / speaker notes)
 
 GUARD = re.compile(r'<script src="/auth\.js"></script>\s*|<script>document\.documentElement\.style\.visibility=\'hidden\';NGQAAuth\.guard\([^<]*</script>\s*')
@@ -46,10 +46,12 @@ for c in DECKS:
 for f in ['NGQA-CT-GenAI-book.pdf', 'NGQA-CT-GenAI-escape-solutions.pdf'] + [f'NGQA-CT-GenAI-{c}.pdf' for c in DECKS]:
     shutil.copy(SRC / 'pdf' / f, OUT / 'pdf' / f)
 decks = [d for d in json.loads((SRC / 'decks.json').read_text(encoding='utf-8')) if d['id'] in DECKS]
-for d in decks:   # the practical exercises (with solutions) stay on the main site only
-    d['ex'] = []
-    for sl in d['slides']:
-        if 'links' in sl: sl['links'] = [l for l in sl['links'] if 'ex' not in l]
+# v1.9: the hands-on exercise sheets (student worksheets, no solutions) with their slide buttons
+(OUT / 'ex').mkdir()
+for d in decks:
+    for e in d['ex']:
+        shutil.copytree(SRC / 'ex' / e['id'], OUT / 'ex' / e['id'])
+        shutil.copy(SRC / 'ex' / f"{e['id']}.pdf", OUT / 'ex' / f"{e['id']}.pdf")
 (OUT / 'decks.json').write_text(json.dumps(decks, ensure_ascii=False), encoding='utf-8')
 shutil.copytree(ROOT / 'site' / 'accessibility', OUT / 'accessibility')   # the footer links to /accessibility/
 (OUT / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')
@@ -93,7 +95,7 @@ assert k == 1, 'CHAPTERS'
 t = t.replace('<small>סיימתם את כל הפרקים 🎉</small>חזרה לכל הפרקים', '<small>סיימתם את כל המצגות 🎉</small>חזרה לעמוד הראשי')
 t = t.replace("lab:'חזרה לכל הפרקים'", "lab:'חזרה לעמוד הראשי'")
 t = t.replace('aria-label="כל הפרקים"', 'aria-label="לעמוד הראשי"').replace('<span class="lb">כל הפרקים</span>', '<span class="lb">לעמוד הראשי</span>')
-t = t.replace('</style>', '#tabE{display:none!important}.grid:has(> .ch:only-child){grid-template-columns:minmax(0,560px)}\n</style>', 1)
+t = t.replace('</style>', '.grid:has(> .ch:only-child){grid-template-columns:minmax(0,560px)}\n</style>', 1)
 # footer
 t = re.sub(r'(<span class="ver">גרסה <bdi dir="ltr">)v[\d.]+ · [\d.]+', rf'\1v{VER} · {DATE}', t)
 for bad in ['/present/', 'notes/', '/auth.js', 'NGQAAuth.guard', 'recCard', 'id="cinfo"', 'srchb', 'hsrch', 'allc" href', 'wa.js']:
